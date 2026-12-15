@@ -25,37 +25,37 @@
       id: 'about',
       keywords: ['who', 'about', 'yourself', 'summary', 'bio', 'background', 'intro', 'jared', 'krekeler', 'tell', 'story'],
       answer:
-        "I'm Jared Krekeler, a senior studying Computer Science at the University of Cincinnati with a minor in Statistics (graduating Fall 2026). I work as an Applied AI Engineer at GE Aerospace, where I build production ML and LLM systems. I like ML that actually ships — RAG assistants, agentic workflows, and full-stack apps like DraftVision.",
+        "I'm Jared Krekeler, a senior studying Computer Science at the University of Cincinnati with a minor in Statistics (graduating April 2027). I work as an Applied AI Engineer Intern at GE Aerospace, where I build production ML and LLM systems. I like ML that actually ships — RAG assistants, agentic workflows, and full-stack apps like DraftVision.",
     },
     {
       id: 'ge',
       keywords: ['ge', 'aerospace', 'current', 'job', 'work', 'metrology', 'applied', 'ai', 'engineer', 'intern', 'now'],
       answer:
-        "At GE Aerospace I'm an Applied AI Engineer on the Metrology team. I design, build, and own production AI: a RAG-backed Metrology AI Toolkit, agentic CMM automation, and analytics features that ship to internal users. I've earned 3 Corporate Impact Awards there.",
+        "I\u2019m an Applied AI Engineer Intern at GE Aerospace. I work on manufacturing automation and help engineers evaluate AI tools.",
     },
     {
       id: 'awards',
       keywords: ['award', 'awards', 'impact', 'recognition', 'achievement', 'achievements', 'honors', 'accomplishment'],
       answer:
-        "I've earned 3 GE Aerospace Corporate Impact Awards — for CMM Automation, Project Leadership, and a CMM Hackathon — all as an intern.",
+        "I\u2019ve received Corporate Impact Awards as a GE Aerospace intern. I\u2019m also certified as an AWS AI Practitioner and Cloud Practitioner.",
     },
     {
       id: 'toolkit',
       keywords: ['toolkit', 'rag', 'retrieval', 'llm', 'knowledge', 'assistant', 'drawings', 'inspection', 'metrology', 'rework'],
       answer:
-        "The Metrology AI Toolkit is a production RAG assistant I built and own end-to-end. It answers over engineering drawings and inspection instructions, and it cut CMM rework lead time by about 50%. It's deployed to GE's internal reusable-agent library.",
+        "My RAG work focuses on finding the right evidence and checking whether an answer is supported. My public RAG Evaluation Lab demonstrates both checks.",
     },
     {
       id: 'agents',
-      keywords: ['agent', 'agents', 'agentic', 'mcp', 'automation', 'cmm', 'orchestration', 'multi', 'autonomous', 'hpc', 'hypermesh'],
+      keywords: ['agent', 'agents', 'agentic', 'mcp', 'automation', 'cmm', 'orchestration', 'multi', 'autonomous'],
       answer:
-        "I built agentic CMM automation — an internal MCP server plus HyperMesh mesh-morphing on HPC, with multi-agent orchestration across defect types. It compressed roughly 6 months of work into 5 days and saved hundreds of labor hours.",
+        "I build AI workflows to automate repetitive engineering tasks. I\u2019m particularly interested in how to recover when one step fails.",
     },
     {
       id: 'tools',
-      keywords: ['calcite', 'pulse', 'production', 'users', 'tool', 'spc', 'process', 'sentry', 'monitoring', 'adoption', 'claude', 'onboard', 'mentor'],
+      keywords: ['production', 'users', 'tool', 'spc', 'process', 'sentry', 'monitoring', 'adoption', 'claude', 'onboard', 'mentor'],
       answer:
-        "I ship and maintain production tools: QC-Calcite serves 200+ internal users and runs error-free (Sentry-monitored), and Process Pulse is a statistical-process-control analytics feature live in GE's metrology AI assistant. I also drove Claude Code adoption across the org, onboarding 30+ engineers.",
+        "I build and maintain software for manufacturing teams and help engineers learn to use AI tools.",
     },
     {
       id: 'pg',
@@ -67,25 +67,25 @@
       id: 'tql',
       keywords: ['tql', 'total', 'quality', 'logistics', 'pricing', 'xgboost', 'databricks', 'azure', 'powerbi', 'dashboard', 'rate', 'analytics'],
       answer:
-        "At TQL I was a Data Science & Analytics Intern. I fine-tuned a production XGBoost pricing model (improving real-time rate-recommendation accuracy ~8%), migrated legacy workflows to Databricks on Azure, and built a PowerBI dashboard used by Sales VPs.",
+        "At TQL I fine-tuned a production XGBoost pricing model, migrated analytics workflows to Databricks and developed a Power BI dashboard.",
     },
     {
       id: 'draftvision',
       keywords: ['draftvision', 'draft', 'nfl', 'prospect', 'prospects', 'ensemble', 'catboost', 'flask', 'react', 'docker'],
       answer:
-        "DraftVision is my full-stack ML app that predicts NFL draft success for 9,000+ college and high-school prospects. It uses a calibrated XGBoost/CatBoost ensemble (~73% held-out accuracy), a React front end + Flask API, live sports data, and Claude Vision mock-draft import — deployed with Docker on Fly.io. Live at draft.jkrek.com.",
+        "DraftVision is my full-stack ML app that predicts NFL draft success for 15,000+ college prospects. It uses a calibrated XGBoost/CatBoost ensemble (0.81 ROC AUC for NFL success and 65% four-class draft-grade accuracy on 733 held-out players), a React front end + Flask API, live sports data, and Claude Vision mock-draft import — deployed with Docker on Fly.io. Live at draft.jkrek.com.",
     },
     {
       id: 'projects',
       keywords: ['project', 'projects', 'built', 'build', 'portfolio', 'side', 'made', 'create', 'created', 'work'],
       answer:
-        "My flagship projects: DraftVision — a full-stack ML app predicting NFL draft success for 9,000+ prospects (XGBoost/CatBoost ensemble, React/Flask/Docker) — and a model-based reinforcement-learning football play-caller with a world model trained on 116k real NFL plays. Ask about either one for details.",
+        "DraftVision scores 15,000+ college prospects. My other projects cover object detection in fog, industrial defect inspection, RAG evaluation, reinforcement learning and quantum optimization.",
     },
     {
       id: 'rl',
       keywords: ['reinforcement', 'rl', 'dqn', 'gymnasium', 'pytorch', 'world', 'playcaller', 'playcalling', 'bot'],
       answer:
-        "I built a deep reinforcement learning play-caller (Deep Q-Network in PyTorch + Gymnasium) and upgraded it into a model-based system with a football world model trained on 116k real NFL plays — it learns outcome distributions and plans plays by simulating imagined drives.",
+        "I tested a football DQN against four baselines on simulated drives using 2024 NFL play distributions. A situational rule scored on 64.1% of drives versus 51.5% for the DQN.",
     },
     {
       id: 'skills',
@@ -97,7 +97,7 @@
       id: 'education',
       keywords: ['education', 'school', 'college', 'university', 'cincinnati', 'uc', 'degree', 'study', 'major', 'minor', 'statistics', 'graduate', 'graduating', 'coursework', 'classes', 'gpa'],
       answer:
-        "I'm a B.S. Computer Science student at the University of Cincinnati with a minor in Statistics, graduating Fall 2026. Relevant coursework: Machine Learning, Deep Learning, Artificial Intelligence, Data Science, Data Structures, Web Development, Regression Analysis, Linear Algebra, and Computer Graphics.",
+        "I'm a B.S. Computer Science student at the University of Cincinnati with a minor in Statistics, graduating April 2027. Relevant coursework: Machine Learning, Deep Learning, Artificial Intelligence, Data Science, Data Structures, Web Development, Regression Analysis, Linear Algebra, and Computer Graphics.",
     },
     {
       id: 'certs',
@@ -115,13 +115,13 @@
       id: 'looking',
       keywords: ['looking', 'want', 'seeking', 'roles', 'role', 'hiring', 'opportunity', 'opportunities', 'fulltime', 'full', 'time', 'available', 'availability', 'interested', 'career'],
       answer:
-        "I'm targeting full-time new-grad roles in Machine Learning / Applied AI Engineering, Data Science, and Software Engineering, starting after I graduate in Fall 2026. I'm most excited about teams shipping production ML and LLM systems.",
+        "I'm targeting full-time new-grad roles in Machine Learning / Applied AI Engineering, Data Science, and Software Engineering, starting after I graduate in April 2027. I'm most excited about teams shipping production ML and LLM systems.",
     },
     {
       id: 'why',
       keywords: ['why', 'strength', 'strengths', 'best', 'stand', 'special', 'unique', 'value', 'great', 'impressive'],
       answer:
-        "What sets me apart: I ship ML to production and own it. At GE I've taken RAG and agentic systems from idea to deployed tools used by 200+ people, earned 3 impact awards as an intern, and on the side I built and deployed DraftVision. I move fast and I care about the last mile — monitoring, calibration, and real users.",
+        "My work combines applied AI with evaluation. For example, DraftVision publishes a backtest on 733 college players, and my fog study compares four detectors in both simulated and real conditions.",
     },
   ];
 
@@ -302,7 +302,7 @@
     function relatedChips(related) {
       const map = { ge: 'GE Aerospace work', draftvision: 'DraftVision', skills: 'Skills',
         contact: 'Contact', awards: 'Awards', tql: 'TQL', pg: 'P&G', looking: 'Roles I want',
-        toolkit: 'RAG toolkit', agents: 'Agentic automation', rl: 'RL / world model', projects: 'Projects',
+        toolkit: 'RAG toolkit', agents: 'Agentic automation', rl: 'RL play caller', projects: 'Projects',
         education: 'Education', certs: 'Certifications', about: 'About me', why: 'Why hire me' };
       return (related || []).filter(Boolean).map((e) => ({ label: map[e.id] || e.id, q: 'tell me about ' + e.id }));
     }
