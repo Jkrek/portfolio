@@ -25,37 +25,37 @@
       id: 'about',
       keywords: ['who', 'about', 'yourself', 'summary', 'bio', 'background', 'intro', 'jared', 'krekeler', 'tell', 'story'],
       answer:
-        "I'm Jared Krekeler, a senior studying Computer Science at the University of Cincinnati with a minor in Statistics (graduating April 2027). I work as an Applied AI Engineer Intern at GE Aerospace, where I build production ML and LLM systems. I like ML that actually ships — RAG assistants, agentic workflows, and full-stack apps like DraftVision.",
+        "I'm Jared Krekeler, a senior studying Computer Science at the University of Cincinnati with a minor in Statistics (graduating April 2027). I work full-time as an Applied AI Engineer at GE Aerospace, where I build production ML and LLM systems. I like ML that actually ships — RAG assistants, agentic workflows, and full-stack apps like DraftVision.",
     },
     {
       id: 'ge',
-      keywords: ['ge', 'aerospace', 'current', 'job', 'work', 'metrology', 'applied', 'ai', 'engineer', 'intern', 'now'],
+      keywords: ['ge', 'aerospace', 'current', 'job', 'work', 'metrology', 'applied', 'ai', 'engineer', 'intern', 'fulltime', 'full', 'title', 'position', 'now'],
       answer:
-        "I\u2019m an Applied AI Engineer Intern at GE Aerospace. I work on manufacturing automation and help engineers evaluate AI tools.",
+        "I\u2019m an Applied AI Engineer at GE Aerospace. I joined as an intern in December 2025 and now work there full-time. I build agents, MCP tools and RAG assistants for engineers: one agent cut a 6-month workflow to 5 days, and a process-control feature I built has 1,500+ users.",
     },
     {
       id: 'awards',
       keywords: ['award', 'awards', 'impact', 'recognition', 'achievement', 'achievements', 'honors', 'accomplishment'],
       answer:
-        "I\u2019ve received Corporate Impact Awards as a GE Aerospace intern. I\u2019m also certified as an AWS AI Practitioner and Cloud Practitioner.",
+        "I\u2019ve received three Corporate Impact Awards at GE Aerospace. I\u2019m also certified as an AWS AI Practitioner and Cloud Practitioner.",
     },
     {
       id: 'toolkit',
       keywords: ['toolkit', 'rag', 'retrieval', 'llm', 'knowledge', 'assistant', 'drawings', 'inspection', 'metrology', 'rework'],
       answer:
-        "My RAG work focuses on finding the right evidence and checking whether an answer is supported. My public RAG Evaluation Lab demonstrates both checks.",
+        "At GE Aerospace I designed and own a production RAG assistant over engineering documents. It scored 95% correct across thousands of test-user questions and cut rework lead time 50%. I check retrieval and answers separately on fixed test sets, and my public RAG Evaluation Lab shows both checks.",
     },
     {
       id: 'agents',
       keywords: ['agent', 'agents', 'agentic', 'mcp', 'automation', 'cmm', 'orchestration', 'multi', 'autonomous'],
       answer:
-        "I build AI workflows to automate repetitive engineering tasks. I\u2019m particularly interested in how to recover when one step fails.",
+        "I helped architect an MCP server over engineering data and built 7 of its 30+ tools. With a teammate I built a long-horizon agent that runs multi-hour simulation jobs on HPC and recovers when a step fails. It cut a 6-month workflow to 5 days.",
     },
     {
       id: 'tools',
       keywords: ['production', 'users', 'tool', 'spc', 'process', 'sentry', 'monitoring', 'adoption', 'claude', 'onboard', 'mentor'],
       answer:
-        "I build and maintain software for manufacturing teams and help engineers learn to use AI tools.",
+        "I built and own a process-control feature in the company\u2019s AI assistant, with 1,500+ users and 300+ tests in CI/CD. I\u2019ve also onboarded 30+ engineers to Claude Code and presented agentic workflows to 200+ engineers and executives.",
     },
     {
       id: 'pg',
@@ -67,7 +67,7 @@
       id: 'tql',
       keywords: ['tql', 'total', 'quality', 'logistics', 'pricing', 'xgboost', 'databricks', 'azure', 'powerbi', 'dashboard', 'rate', 'analytics'],
       answer:
-        "At TQL I fine-tuned a production XGBoost pricing model, migrated analytics workflows to Databricks and developed a Power BI dashboard.",
+        "At TQL I fine-tuned a production XGBoost pricing model that serves real-time rate recommendations from a live Kafka feed, cutting error 8% (relative). I also migrated analytics workflows to Databricks and built a Power BI dashboard Sales VPs use for coaching.",
     },
     {
       id: 'draftvision',
@@ -91,7 +91,7 @@
       id: 'skills',
       keywords: ['skill', 'skills', 'language', 'languages', 'stack', 'tech', 'technology', 'tools', 'python', 'java', 'sql', 'pytorch', 'tensorflow', 'ml', 'machine', 'learning', 'know', 'good'],
       answer:
-        "Languages: Python, Java, C++, SQL, JavaScript, R. ML/AI: PyTorch, TensorFlow, XGBoost, OpenCV, plus LLMs, RAG, agentic workflows, and MCP. Platforms: AWS, Docker, Git, React, Flask, Databricks, and HPC.",
+        "Languages: Python, SQL, TypeScript, JavaScript, C++, R. AI agents: MCP servers and tools, AWS Bedrock AgentCore, Claude Code (Skills, sub-agents, plugins), RAG, and LLM evaluation. ML: PyTorch, XGBoost, CatBoost. Cloud and tools: AWS (Bedrock, Lambda, S3, OpenSearch), Docker, CI/CD, Git, Kafka, Databricks, Azure.",
     },
     {
       id: 'education',
@@ -115,7 +115,7 @@
       id: 'looking',
       keywords: ['looking', 'want', 'seeking', 'roles', 'role', 'hiring', 'opportunity', 'opportunities', 'fulltime', 'full', 'time', 'available', 'availability', 'interested', 'career'],
       answer:
-        "I'm targeting full-time new-grad roles in Machine Learning / Applied AI Engineering, Data Science, and Software Engineering, starting after I graduate in April 2027. I'm most excited about teams shipping production ML and LLM systems.",
+        "I work full-time as an Applied AI Engineer at GE Aerospace while I finish my degree in April 2027. I'm most excited about teams shipping production ML and LLM systems, and I'm always glad to talk about that kind of work. Email or LinkedIn is the best way to reach me.",
     },
     {
       id: 'why',

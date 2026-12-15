@@ -1,35 +1,35 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jared Krekeler — Applied AI Engineer</title>
-  <meta name="description" content="Jared Krekeler — Applied AI Engineer building production ML &amp; LLM systems. GE Aerospace, P&amp;G, TQL. Creator of DraftVision.">
+  <meta name="description" content="Jared Krekeler — Applied AI Engineer at GE Aerospace building production ML &amp; LLM systems. Previously P&amp;G and TQL. Creator of DraftVision.">
+  <link rel="canonical" href="https://portfolio.jkrek.com/">
+  <meta name="theme-color" content="#05060d">
   <link rel="icon" href="favicon.ico">
   <meta property="og:title" content="Jared Krekeler — Applied AI Engineer">
   <meta property="og:description" content="I build production ML &amp; LLM systems that ship. GE Aerospace · DraftVision.">
-  <meta property="og:image" content="https://portfolio.jkrek.com/scene2.png">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://portfolio.jkrek.com/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jared Krekeler at his desk, coding in a headset under a neon JK sign">
   <meta property="og:url" content="https://portfolio.jkrek.com">
   <meta name="twitter:card" content="summary_large_image">
 <script src="./support.js"></script>
 <script defer src="./nebula.js"></script>
-<script defer src="./ask.js?v=20261215"></script>
+<script defer src="./ask.js?v=20261215c"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Jared Krekeler","jobTitle":"Applied AI Engineer","worksFor":{"@type":"Organization","name":"GE Aerospace"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Cincinnati"},"url":"https://portfolio.jkrek.com/","sameAs":["https://github.com/Jkrek","https://www.linkedin.com/in/jaredkrekeler/","https://youtube.com/@jkrek"]}
+</script>
 <style>
-@media(max-width:760px){#work div[style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}}
-#work [data-tilt] {min-width:0} #work [data-tilt]:last-child {grid-column:1/-1}
-#work p {line-height:1.6}
-</style>
-</head>
-<body>
-<canvas id="nebula-bg" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;display:block"></canvas>
-<x-dc>
-<helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<style>
+/* Base page styles live in <head> so the page is dark and typeset before the runtime boots. */
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;padding:0;background:#05060d;color:#eef1ff;font-family:'Inter',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
 a{color:#9aa3c7;text-decoration:none}
 a:hover{color:#22d3ee}
@@ -37,15 +37,78 @@ a:hover{color:#22d3ee}
 @keyframes blink{50%{opacity:0}}
 @keyframes jkBob{0%,100%{transform:translateY(0);opacity:.85}50%{transform:translateY(7px);opacity:.4}}
 body.intro-lock{overflow:hidden}
+
+/* Keyboard users: one visible focus ring everywhere, plus a skip link. */
+:focus-visible{outline:2px solid #22d3ee;outline-offset:3px;border-radius:6px}
+.skip-link{position:fixed;left:12px;top:-60px;z-index:200;padding:10px 16px;border-radius:10px;background:#22d3ee;color:#05060d;font-weight:600;font-size:14px;transition:top .15s}
+.skip-link:focus{top:12px;color:#05060d}
+h2,h3{margin-block:0}
+
+/* Work grid */
+#work [data-tilt]{min-width:0} #work [data-tilt]:last-child{grid-column:1/-1}
+#work p{line-height:1.6}
+.gh-meta{display:block;min-height:0;font-family:'JetBrains Mono',monospace;font-size:11px;color:#7f89ad;margin-top:8px}
+.gh-meta:empty{display:none}
+
+/* Project visuals: a small slide viewer per card, built from each repo's README figures. */
+.shots{margin:0 0 18px}
+.shots-view{position:relative;aspect-ratio:900/350;border-radius:12px;overflow:hidden;border:1px solid rgba(37,44,73,.9);background:#0c1420}
+.shots-view img,.shots-view video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .25s ease-out}
+.shots-view img.on,.shots-view video{opacity:1}
+.shots-view img.light{background:#fff}
+.shots-view img{cursor:zoom-in}
+.shots-bar{display:flex;align-items:center;gap:10px;margin-top:10px;min-height:24px}
+.shots-cap{flex:1;min-width:0;font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.4;color:#9aa3c7}
+.shots-nav{display:flex;gap:2px;flex:0 0 auto}
+.shots-nav button{width:24px;height:24px;padding:0;border:none;background:none;cursor:pointer;display:grid;place-items:center}
+.shots-nav button::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(154,163,199,.35);transition:background .15s,transform .15s}
+.shots-nav button:hover::before{background:#9aa3c7}
+.shots-nav button[aria-pressed="true"]::before{background:#22d3ee;transform:scale(1.25)}
+.shots-toggle{flex:0 0 auto;font-family:'JetBrains Mono',monospace;font-size:11px;color:#9aa3c7;background:none;border:1px solid rgba(37,44,73,.9);border-radius:6px;padding:3px 8px;cursor:pointer}
+.shots-toggle:hover{color:#eef1ff;border-color:#22d3ee}
+
+/* Phone nav: the seven desktop links need ~600px, so below 820px they collapse into a menu. */
+.nav-menu{display:none;position:relative}
+.nav-menu summary{list-style:none;cursor:pointer;font-size:14px;color:#eef1ff;padding:8px 14px;border:1px solid rgba(37,44,73,.9);border-radius:10px;background:rgba(11,13,23,.5);min-height:40px;display:flex;align-items:center;gap:8px}
+.nav-menu summary::-webkit-details-marker{display:none}
+.nav-menu[open] summary{border-color:#22d3ee}
+.nav-panel{position:absolute;right:0;top:calc(100% + 10px);min-width:220px;display:flex;flex-direction:column;padding:8px;border:1px solid rgba(37,44,73,.9);border-radius:14px;background:rgba(8,10,20,.97);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.nav-panel a,.nav-panel button{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:9px;font-size:15px;color:#c3cbe0;background:none;border:none;font-family:inherit;cursor:pointer}
+.nav-panel a:hover,.nav-panel button:hover{background:rgba(34,211,238,.08);color:#eef1ff}
+.nav-resume-sm{display:none}
+@media(max-width:820px){
+  .nav-links{display:none!important}
+  .nav-menu{display:block}
+  .nav-resume-sm{display:inline-flex}
+  .hud,.replay-fab{display:none!important}
+}
+@media(max-width:760px){
+  #work div[style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}
+  .hero{padding-top:64px!important}
+  .shots{margin:-12px -12px 16px}
+  #askme-fab{padding:11px 14px!important;font-size:13px!important}
+}
+
+/* Reduced motion: no smooth scroll, no looping or entrance animation. The script reads the same setting. */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  [data-reveal]{opacity:1!important;transform:none!important}
+}
 </style>
-</helmet>
+<noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="nebula-bg" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;display:block"></canvas>
+<x-dc>
 
 <canvas id="space-bg" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none"></canvas>
 <div style="position:fixed;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0px,rgba(255,255,255,.012) 1px,transparent 1px,transparent 3px)"></div>
 <div style="position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 50%,transparent 60%,rgba(3,4,10,.55) 100%)"></div>
 
 <sc-if value="{{ hudOn }}" hint-placeholder-val="{{ true }}">
-<div style="position:fixed;left:22px;bottom:20px;z-index:2;pointer-events:none;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;color:rgba(154,163,199,.85);text-transform:uppercase;display:flex;flex-direction:column;gap:4px">
+<div class="hud" aria-hidden="true" style="position:fixed;left:22px;bottom:20px;z-index:2;pointer-events:none;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;color:rgba(154,163,199,.85);text-transform:uppercase;display:flex;flex-direction:column;gap:4px">
   <div style="display:flex;align-items:center;gap:8px"><span style="width:7px;height:7px;border:1px solid #22d3ee;transform:rotate(45deg);display:inline-block"></span><span id="hud-phase" style="color:#22d3ee">HIGH ORBIT</span></div>
   <div>ALT <span id="hud-alt" style="color:#eef1ff">1,200.0</span> KM</div>
   <div style="width:120px;height:3px;background:rgba(37,44,73,.8);overflow:hidden"><div id="hud-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#8b5cf6,#22d3ee,#a3e635)"></div></div>
@@ -54,52 +117,67 @@ body.intro-lock{overflow:hidden}
 
 <div style="position:relative;z-index:3">
 
-<nav data-screen-label="Nav" style="position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:rgba(8,10,20,.55);border-bottom:1px solid rgba(37,44,73,.7)">
+<nav data-screen-label="Nav" aria-label="Primary" style="position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:rgba(8,10,20,.55);border-bottom:1px solid rgba(37,44,73,.7)">
   <div style="max-width:1080px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px">
-    <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:#eef1ff">JK<b style="color:#22d3ee">.</b></div>
-    <div style="display:flex;gap:26px;font-size:14px">
+    <a href="#top" aria-label="Jared Krekeler, back to top" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:#eef1ff">JK<b style="color:#22d3ee">.</b></a>
+    <div class="nav-links" style="display:flex;gap:26px;font-size:14px">
       <a href="#work" style="color:#9aa3c7;transition:color .2s" style-hover="color:#eef1ff">Work</a>
       <a href="#experience" style="color:#9aa3c7;transition:color .2s" style-hover="color:#eef1ff">Experience</a>
       <a href="#about" style="color:#9aa3c7;transition:color .2s" style-hover="color:#eef1ff">About</a>
-      <button onClick="{{ onReplay }}" title="Replay the intro" style="background:none;border:none;padding:0;color:#9aa3c7;font-family:'Inter',sans-serif;font-size:14px;cursor:pointer;transition:color .2s" style-hover="color:#eef1ff">↺ Intro</button>
-      <a href="https://draft.jkrek.com" target="_blank" style="color:#9aa3c7;transition:color .2s" style-hover="color:#eef1ff">DraftVision ↗</a>
+      <button type="button" onClick="{{ onReplay }}" title="Replay the intro" style="background:none;border:none;padding:0;color:#9aa3c7;font-family:'Inter',sans-serif;font-size:14px;cursor:pointer;transition:color .2s" style-hover="color:#eef1ff">↺ Intro</button>
+      <a href="https://draft.jkrek.com" target="_blank" rel="noopener" style="color:#9aa3c7;transition:color .2s" style-hover="color:#eef1ff">DraftVision ↗</a>
       <a href="coursework.html" style="color:#9aa3c7;transition:color .2s" style-hover="color:#eef1ff">Coursework</a>
-      <a href="Krekeler_Jared_Resume.pdf" target="_blank" style="color:#22d3ee;transition:color .2s" style-hover="color:#eef1ff">Résumé ↗</a>
+      <a href="Krekeler_Jared_Resume.pdf" target="_blank" rel="noopener" style="color:#22d3ee;transition:color .2s" style-hover="color:#eef1ff">Résumé ↗</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px">
+      <a class="nav-resume-sm" href="Krekeler_Jared_Resume.pdf" target="_blank" rel="noopener" style="color:#22d3ee;font-size:14px;font-weight:600;min-height:40px;align-items:center">Résumé ↗</a>
+      <details class="nav-menu">
+        <summary>Menu <span aria-hidden="true">☰</span></summary>
+        <div class="nav-panel">
+          <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
+          <a href="#about">About</a>
+          <a href="https://draft.jkrek.com" target="_blank" rel="noopener">DraftVision ↗</a>
+          <a href="coursework.html">Coursework</a>
+          <button type="button" onClick="{{ onReplay }}">↺ Replay intro</button>
+        </div>
+      </details>
     </div>
   </div>
 </nav>
 
-<header data-screen-label="Hero" style="padding:110px 0 80px;position:relative">
+<main id="main">
+<header id="top" class="hero" data-screen-label="Hero" style="padding:110px 0 80px;position:relative">
   <div style="max-width:1080px;margin:0 auto;padding:0 24px">
     <div style="display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:500;color:#c3cbe0;border:1px solid rgba(37,44,73,.9);border-radius:999px;padding:9px 20px;margin-bottom:26px;background:rgba(11,13,23,.4);backdrop-filter:blur(6px)">
       <span style="width:8px;height:8px;border-radius:50%;background:#a3e635;box-shadow:0 0 12px #a3e635;animation:pulse 2s infinite"></span>
-      Applied AI Engineer Intern @ GE Aerospace
+      Applied AI Engineer @ GE Aerospace
     </div>
     <h1 style="font-family:'Space Grotesk',sans-serif;line-height:1.1;letter-spacing:-.02em;font-size:clamp(44px,8vw,84px);font-weight:700;margin:0"><span style="background:linear-gradient(120deg,#8b5cf6,#22d3ee 55%,#a3e635);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">Jared Krekeler</span></h1>
-    <div style="font-size:clamp(20px,3.4vw,32px);font-family:'JetBrains Mono',monospace;font-weight:500;margin-top:10px;min-height:1.3em">I build <span id="typed" style="color:#22d3ee"></span><span style="display:inline-block;width:3px;background:#a3e635;margin-left:2px;animation:blink 1s steps(2) infinite">&nbsp;</span></div>
+    <div style="font-size:clamp(20px,3.4vw,32px);font-family:'JetBrains Mono',monospace;font-weight:500;margin-top:10px;min-height:1.3em">I build <span id="typed" style="color:#22d3ee">ML that ships.</span><span aria-hidden="true" style="display:inline-block;width:3px;background:#a3e635;margin-left:2px;animation:blink 1s steps(2) infinite">&nbsp;</span></div>
     <p style="color:#9aa3c7;max-width:560px;margin:22px 0 34px;font-size:17px">I build AI tools for manufacturing at GE Aerospace. Outside work, I built DraftVision to answer a question I had as a football fan. How well can college performance predict an NFL career?</p>
     <div style="display:flex;gap:14px;flex-wrap:wrap">
       <a href="#work" style="padding:13px 22px;border-radius:12px;font-weight:600;font-size:15px;transition:transform .15s,box-shadow .2s;display:inline-flex;align-items:center;gap:9px;background:linear-gradient(120deg,#8b5cf6,#22d3ee 55%,#a3e635);color:#0b0d17" style-hover="transform:translateY(-2px);box-shadow:0 12px 30px -8px #8b5cf6;color:#0b0d17">View my work →</a>
-      <a href="Krekeler_Jared_Resume.pdf" target="_blank" style="padding:13px 22px;border-radius:12px;font-weight:600;font-size:15px;transition:transform .15s,border-color .2s,background .2s;display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(34,211,238,.55);color:#d7f7ff;background:rgba(34,211,238,.08)" style-hover="border-color:#22d3ee;background:rgba(34,211,238,.16);transform:translateY(-2px);color:#eef1ff">📄 Résumé</a>
-      <a href="https://draft.jkrek.com" target="_blank" style="padding:13px 22px;border-radius:12px;font-weight:600;font-size:15px;transition:transform .15s,border-color .2s;display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(37,44,73,.9);color:#eef1ff;background:rgba(11,13,23,.35)" style-hover="border-color:#22d3ee;transform:translateY(-2px);color:#eef1ff">🏈 Live: DraftVision</a>
-      <a href="https://www.linkedin.com/in/jaredkrekeler/" target="_blank" style="padding:13px 22px;border-radius:12px;font-weight:600;font-size:15px;transition:transform .15s,border-color .2s;display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(37,44,73,.9);color:#eef1ff;background:rgba(11,13,23,.35)" style-hover="border-color:#22d3ee;transform:translateY(-2px);color:#eef1ff">LinkedIn</a>
-      <a href="https://github.com/Jkrek" target="_blank" style="padding:13px 22px;border-radius:12px;font-weight:600;font-size:15px;transition:transform .15s,border-color .2s;display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(37,44,73,.9);color:#eef1ff;background:rgba(11,13,23,.35)" style-hover="border-color:#22d3ee;transform:translateY(-2px);color:#eef1ff">GitHub</a>
+      <a href="Krekeler_Jared_Resume.pdf" target="_blank" rel="noopener" style="padding:13px 22px;border-radius:12px;font-weight:600;font-size:15px;transition:transform .15s,border-color .2s,background .2s;display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(34,211,238,.55);color:#d7f7ff;background:rgba(34,211,238,.08)" style-hover="border-color:#22d3ee;background:rgba(34,211,238,.16);transform:translateY(-2px);color:#eef1ff"><span aria-hidden="true">📄</span> Résumé</a>
+      <a href="https://draft.jkrek.com" target="_blank" rel="noopener" style="padding:13px 22px;border-radius:12px;font-weight:600;font-size:15px;transition:transform .15s,border-color .2s;display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(37,44,73,.9);color:#eef1ff;background:rgba(11,13,23,.35)" style-hover="border-color:#22d3ee;transform:translateY(-2px);color:#eef1ff">🏈 Live: DraftVision</a>
+      <a href="https://www.linkedin.com/in/jaredkrekeler/" target="_blank" rel="noopener" style="padding:13px 22px;border-radius:12px;font-weight:600;font-size:15px;transition:transform .15s,border-color .2s;display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(37,44,73,.9);color:#eef1ff;background:rgba(11,13,23,.35)" style-hover="border-color:#22d3ee;transform:translateY(-2px);color:#eef1ff">LinkedIn</a>
+      <a href="https://github.com/Jkrek" target="_blank" rel="noopener" style="padding:13px 22px;border-radius:12px;font-weight:600;font-size:15px;transition:transform .15s,border-color .2s;display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(37,44,73,.9);color:#eef1ff;background:rgba(11,13,23,.35)" style-hover="border-color:#22d3ee;transform:translateY(-2px);color:#eef1ff">GitHub</a>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;margin-top:70px">
       <div data-reveal="" style="border:1px solid rgba(37,44,73,.9);border-radius:16px;padding:22px 18px;background:rgba(15,18,35,.45);backdrop-filter:blur(8px);opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s">
-        <div class="stat-num" data-to="6" data-suffix="" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:34px">0</div>
+        <div class="stat-num" data-to="6" data-suffix="" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:34px">6</div>
         <div style="color:#9aa3c7;font-size:13px;margin-top:4px">Public projects</div>
       </div>
       <div data-reveal="" style="border:1px solid rgba(37,44,73,.9);border-radius:16px;padding:22px 18px;background:rgba(15,18,35,.45);backdrop-filter:blur(8px);opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s">
-        <div class="stat-num" data-to="733" data-suffix="" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:34px">0</div>
+        <div class="stat-num" data-to="733" data-suffix="" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:34px">733</div>
         <div style="color:#9aa3c7;font-size:13px;margin-top:4px">Players in the draft backtest</div>
       </div>
       <div data-reveal="" style="border:1px solid rgba(37,44,73,.9);border-radius:16px;padding:22px 18px;background:rgba(15,18,35,.45);backdrop-filter:blur(8px);opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s">
-        <div class="stat-num" data-to="15000" data-suffix="+" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:34px">0</div>
+        <div class="stat-num" data-to="15000" data-suffix="+" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:34px">15,000+</div>
         <div style="color:#9aa3c7;font-size:13px;margin-top:4px">prospects modeled (DraftVision)</div>
       </div>
       <div data-reveal="" style="border:1px solid rgba(37,44,73,.9);border-radius:16px;padding:22px 18px;background:rgba(15,18,35,.45);backdrop-filter:blur(8px);opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s">
-        <div class="stat-num" data-to="4" data-suffix="" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:34px">0</div>
+        <div class="stat-num" data-to="4" data-suffix="" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:34px">4</div>
         <div style="color:#9aa3c7;font-size:13px;margin-top:4px">Detectors tested in fog</div>
       </div>
     </div>
@@ -109,7 +187,7 @@ body.intro-lock{overflow:hidden}
 <section id="work" data-screen-label="Work" style="padding:72px 0">
   <div style="max-width:1080px;margin:0 auto;padding:0 24px">
     <div data-reveal="" style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#22d3ee;letter-spacing:.1em;text-transform:uppercase;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s">Selected work</div>
-    <div data-reveal="" style="font-family:'Space Grotesk',sans-serif;line-height:1.1;letter-spacing:-.02em;font-size:clamp(30px,5vw,44px);font-weight:700;margin:8px 0 34px;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s">Projects and research</div>
+    <h2 data-reveal="" style="font-family:'Space Grotesk',sans-serif;line-height:1.1;letter-spacing:-.02em;font-size:clamp(30px,5vw,44px);font-weight:700;margin:8px 0 34px;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s">Projects and research</h2>
     <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px">
 
       <div data-reveal="" data-tilt="" style="grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center;border:1px solid rgba(37,44,73,.9);border-radius:20px;padding:26px;background:rgba(15,18,35,.5);backdrop-filter:blur(10px);transition:transform .1s ease-out,border-color .25s;overflow:hidden;opacity:0;transform:translateY(24px)" style-hover="border-color:#8b5cf6">
@@ -122,15 +200,30 @@ body.intro-lock{overflow:hidden}
             <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#a3e635;border:1px solid rgba(37,44,73,.9);border-radius:6px;padding:3px 8px">Docker</span>
           </div>
           <h3 style="font-family:'Space Grotesk',sans-serif;line-height:1.1;letter-spacing:-.02em;font-size:24px;margin:12px 0 8px">DraftVision — NFL Draft Prediction Platform</h3>
-          <p style="color:#9aa3c7;font-size:15px;margin:0">DraftVision scores <b>15,000+ college prospects</b> weekly. Its XGBoost and CatBoost ensemble reached <b>0.81 ROC AUC</b> for NFL success and <b>65% draft-grade accuracy</b> across 733 players from the 2019 and 2020 drafts. <a style="color:#22d3ee" href="https://draft.jkrek.com/backtest">Explore the backtest ↗</a></p>
-          <div style="margin-top:16px;color:#22d3ee;font-weight:600;font-size:14px">Visit draft.jkrek.com ↗</div>
+          <p style="color:#9aa3c7;font-size:15px;margin:0">DraftVision scores <b>15,000+ college prospects</b> weekly. Its XGBoost and CatBoost ensemble reached <b>0.81 ROC AUC</b> for NFL success, versus 0.60 for a rules-based baseline and 0.64 for the prior model, and <b>65% draft-grade accuracy</b> across 733 players from the 2019 and 2020 drafts. <a style="color:#22d3ee" href="https://draft.jkrek.com/backtest" target="_blank" rel="noopener">Explore the backtest ↗</a></p>
+          <a href="https://draft.jkrek.com" target="_blank" rel="noopener" style="display:inline-block;margin-top:16px;color:#22d3ee;font-weight:600;font-size:14px">Visit draft.jkrek.com ↗</a>
         </div>
-        <a href="https://draft.jkrek.com" target="_blank" title="Open DraftVision" style="border-radius:14px;overflow:hidden;border:1px solid rgba(37,44,73,.9);aspect-ratio:16/10;background:#0b0d17;display:block">
-          <img src="img/draftvision.png" alt="DraftVision app screenshot" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block" />
+        <a href="https://draft.jkrek.com" target="_blank" rel="noopener" title="Open DraftVision" style="border-radius:14px;overflow:hidden;border:1px solid rgba(37,44,73,.9);aspect-ratio:16/10;background:#0b0d17;display:block">
+          <img src="img/draftvision.webp" alt="DraftVision prospect leaderboard" width="760" height="475" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block" />
         </a>
       </div>
 
       <div data-reveal="" data-tilt="" style="border:1px solid rgba(37,44,73,.9);border-radius:20px;padding:26px;background:rgba(15,18,35,.5);backdrop-filter:blur(10px);transition:transform .1s ease-out,border-color .25s;overflow:hidden;opacity:0;transform:translateY(24px)" style-hover="border-color:#8b5cf6">
+        <div class="shots" data-shots="quantum">
+          <div class="shots-view">
+            <img class="on" src="img/work/quantum-hero.webp" width="1400" height="644" alt="Bar chart: probability of sampling the optimal portfolio rises from 5% with textbook QAOA to 41% with a constraint-preserving mixer and CVaR objective" data-cap="Optimal-portfolio sample rate, 5% to 41%" loading="lazy" decoding="async" />
+            <img src="img/work/quantum-regimes.svg" width="840" height="290" alt="Table of QAOA picks and single-sample success rates for each macro regime" data-cap="QAOA pick and success rate by macro regime" loading="lazy" decoding="async" />
+            <img class="light" src="img/work/quantum-timeline.webp" width="1400" height="614" alt="Macro regimes detected since 1990 plotted against the S&amp;P 500 and NBER recessions" data-cap="Detected regimes since 1990 vs. S&amp;P 500 and recessions" loading="lazy" decoding="async" />
+          </div>
+          <div class="shots-bar">
+            <span class="shots-cap" aria-live="off">Optimal-portfolio sample rate, 5% to 41%</span>
+            <div class="shots-nav" role="group" aria-label="Quantum Macro Portfolio Optimizer figures">
+            <button type="button" aria-pressed="true" aria-label="Show figure 1 of 3: Optimal-portfolio sample rate, 5% to 41%"></button>
+            <button type="button" aria-pressed="false" aria-label="Show figure 2 of 3: QAOA pick and success rate by macro regime"></button>
+            <button type="button" aria-pressed="false" aria-label="Show figure 3 of 3: Detected regimes since 1990 vs. S&amp;P 500 and recessions"></button>
+            </div>
+          </div>
+        </div>
         <div style="display:flex;flex-wrap:wrap;gap:4px">
           <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#a3e635;border:1px solid rgba(37,44,73,.9);border-radius:6px;padding:3px 8px">Qiskit</span>
           <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#a3e635;border:1px solid rgba(37,44,73,.9);border-radius:6px;padding:3px 8px">QAOA</span>
@@ -138,11 +231,31 @@ body.intro-lock{overflow:hidden}
         </div>
         <h3 style="font-family:'Space Grotesk',sans-serif;line-height:1.1;letter-spacing:-.02em;font-size:24px;margin:12px 0 8px">Quantum Macro Portfolio Optimizer</h3>
         <p style="color:#9aa3c7;font-size:15px;margin:0">I compared QAOA with exact and simulated annealing solvers. A revised formulation raised the probability of sampling the optimal portfolio from 5% to 41% in simulation. <b>118 tests</b> cover the project, including transaction costs and checks for future data in the walk-forward evaluation.</p>
-        <a href="https://github.com/Jkrek/quantum-macro-portfolio" target="_blank" style="display:inline-block;margin-top:16px;color:#22d3ee;font-weight:600;font-size:14px">View on GitHub ↗</a>
+        <a href="https://github.com/Jkrek/quantum-macro-portfolio" target="_blank" rel="noopener" style="display:inline-block;margin-top:16px;color:#22d3ee;font-weight:600;font-size:14px">View on GitHub ↗</a>
+        <span class="gh-meta" data-gh="quantum-macro-portfolio"></span>
       </div>
 
 
       <div data-reveal="" data-tilt="" style="border:1px solid rgba(37,44,73,.9);border-radius:20px;padding:26px;background:rgba(15,18,35,.5);backdrop-filter:blur(10px);transition:transform .1s ease-out,border-color .25s;overflow:hidden;opacity:0;transform:translateY(24px)" style-hover="border-color:#8b5cf6">
+        <div class="shots" data-shots="fog">
+          <div class="shots-view">
+            <img class="on" src="img/work/fog-1.webp" width="900" height="350" alt="Average precision of four detectors on clean images: YOLO11s 47.1, YOLOv8s 45.8, Faster R-CNN 41, RetinaNet 39.9" data-cap="Clean images: AP for four detectors" loading="lazy" decoding="async" />
+            <img src="img/work/fog-2.webp" width="900" height="350" alt="Average precision under synthetic fog: YOLO11s 43.5, YOLOv8s 40.2, Faster R-CNN 33.5, RetinaNet 32.5" data-cap="Synthetic fog, five severities" loading="lazy" decoding="async" />
+            <img src="img/work/fog-3.webp" width="900" height="350" alt="Average precision on real fog (RTTS): YOLO11s 30.8, YOLOv8s 29.6, Faster R-CNN 27.2, RetinaNet 26.6" data-cap="Real fog (RTTS): same ranking, lower scores" loading="lazy" decoding="async" />
+            <img class="light" src="img/work/fog-severity.webp" width="1400" height="568" alt="Line charts of AP against synthetic fog severity for four pretrained detectors and for YOLOv8s before and after fine-tuning" data-cap="AP against fog severity, before and after fine-tuning" loading="lazy" decoding="async" />
+            <img class="light" src="img/work/fog-real.webp" width="1400" height="434" alt="The same real-fog street scene with detections from pretrained, clean fine-tuned and fog-mix fine-tuned YOLOv8s" data-cap="Real-fog detections from three YOLOv8s models" loading="lazy" decoding="async" />
+          </div>
+          <div class="shots-bar">
+            <span class="shots-cap" aria-live="off">Clean images: AP for four detectors</span>
+            <div class="shots-nav" role="group" aria-label="Synthetic Fog, Real Fog figures">
+            <button type="button" aria-pressed="true" aria-label="Show figure 1 of 5: Clean images: AP for four detectors"></button>
+            <button type="button" aria-pressed="false" aria-label="Show figure 2 of 5: Synthetic fog, five severities"></button>
+            <button type="button" aria-pressed="false" aria-label="Show figure 3 of 5: Real fog (RTTS): same ranking, lower scores"></button>
+            <button type="button" aria-pressed="false" aria-label="Show figure 4 of 5: AP against fog severity, before and after fine-tuning"></button>
+            <button type="button" aria-pressed="false" aria-label="Show figure 5 of 5: Real-fog detections from three YOLOv8s models"></button>
+            </div>
+          </div>
+        </div>
         <div style="display:flex;flex-wrap:wrap;gap:4px">
           <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#a3e635;border:1px solid rgba(37,44,73,.9);border-radius:6px;padding:3px 8px">PyTorch</span>
           <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#a3e635;border:1px solid rgba(37,44,73,.9);border-radius:6px;padding:3px 8px">YOLO</span>
@@ -150,9 +263,25 @@ body.intro-lock{overflow:hidden}
         </div>
         <h3 style="font-family:'Space Grotesk',sans-serif;line-height:1.1;letter-spacing:-.02em;font-size:24px;margin:12px 0 8px">Synthetic Fog, Real Fog</h3>
         <p style="color:#9aa3c7;font-size:15px;margin:0">Four detectors kept the same ranking in synthetic and real fog. On real images, all four retained just 65–67% of their clean scores. Training with fog improved YOLOv8s by 1.6 AP on real fog.</p>
-        <a href="https://github.com/Jkrek/synthetic-fog-real-fog" target="_blank" style="display:inline-block;margin-top:16px;color:#22d3ee;font-weight:600;font-size:14px">View on GitHub ↗</a>
+        <a href="https://github.com/Jkrek/synthetic-fog-real-fog" target="_blank" rel="noopener" style="display:inline-block;margin-top:16px;color:#22d3ee;font-weight:600;font-size:14px">View on GitHub ↗</a>
+        <span class="gh-meta" data-gh="synthetic-fog-real-fog"></span>
       </div>
       <div data-reveal="" data-tilt="" style="border:1px solid rgba(37,44,73,.9);border-radius:20px;padding:26px;background:rgba(15,18,35,.5);backdrop-filter:blur(10px);transition:transform .1s ease-out,border-color .25s;overflow:hidden;opacity:0;transform:translateY(24px)" style-hover="border-color:#8b5cf6">
+        <div class="shots" data-shots="defect">
+          <div class="shots-view">
+            <img class="on" src="img/work/defect-1.webp" width="900" height="350" alt="Clean reference panel and its patch-distance heatmap, within threshold" data-cap="Clean panel: within threshold" loading="lazy" decoding="async" />
+            <img src="img/work/defect-2.webp" width="900" height="350" alt="Panel with a visible scratch; the heatmap lights up along it and the panel is flagged for review" data-cap="Visible scratch: flagged for review" loading="lazy" decoding="async" />
+            <img src="img/work/defect-3.webp" width="900" height="350" alt="Panel with a faint scratch whose distance stays under the threshold, so the defect is missed" data-cap="Faint scratch: missed, stays under threshold" loading="lazy" decoding="async" />
+          </div>
+          <div class="shots-bar">
+            <span class="shots-cap" aria-live="off">Clean panel: within threshold</span>
+            <div class="shots-nav" role="group" aria-label="Industrial Defect Inspection figures">
+            <button type="button" aria-pressed="true" aria-label="Show figure 1 of 3: Clean panel: within threshold"></button>
+            <button type="button" aria-pressed="false" aria-label="Show figure 2 of 3: Visible scratch: flagged for review"></button>
+            <button type="button" aria-pressed="false" aria-label="Show figure 3 of 3: Faint scratch: missed, stays under threshold"></button>
+            </div>
+          </div>
+        </div>
         <div style="display:flex;flex-wrap:wrap;gap:4px">
           <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#a3e635;border:1px solid rgba(37,44,73,.9);border-radius:6px;padding:3px 8px">Vision</span>
           <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#a3e635;border:1px solid rgba(37,44,73,.9);border-radius:6px;padding:3px 8px">PatchCore</span>
@@ -160,9 +289,25 @@ body.intro-lock{overflow:hidden}
         </div>
         <h3 style="font-family:'Space Grotesk',sans-serif;line-height:1.1;letter-spacing:-.02em;font-size:24px;margin:12px 0 8px">Industrial Defect Inspection</h3>
         <p style="color:#9aa3c7;font-size:15px;margin:0">On 193 MVTec images, a PatchCore variant achieved 0.993 AUROC for bottles and 0.986 for hazelnuts. The dashboard shows how a faint scratch can slip below the review threshold.</p>
-        <a href="https://github.com/Jkrek/industrial-defect-inspection" target="_blank" style="display:inline-block;margin-top:16px;color:#22d3ee;font-weight:600;font-size:14px">View on GitHub ↗</a>
+        <a href="https://github.com/Jkrek/industrial-defect-inspection" target="_blank" rel="noopener" style="display:inline-block;margin-top:16px;color:#22d3ee;font-weight:600;font-size:14px">View on GitHub ↗</a>
+        <span class="gh-meta" data-gh="industrial-defect-inspection"></span>
       </div>
       <div data-reveal="" data-tilt="" style="border:1px solid rgba(37,44,73,.9);border-radius:20px;padding:26px;background:rgba(15,18,35,.5);backdrop-filter:blur(10px);transition:transform .1s ease-out,border-color .25s;overflow:hidden;opacity:0;transform:translateY(24px)" style-hover="border-color:#8b5cf6">
+        <div class="shots" data-shots="rag">
+          <div class="shots-view">
+            <img class="on" src="img/work/rag-1.webp" width="900" height="350" alt="Keyword search retrieves nothing for a synonym question and the answer is graded incomplete" data-cap="BM25 misses a synonym" loading="lazy" decoding="async" />
+            <img src="img/work/rag-2.webp" width="900" height="350" alt="Hybrid retrieval finds the source and the answer is graded correct" data-cap="Hybrid retrieval recovers the source" loading="lazy" decoding="async" />
+            <img src="img/work/rag-3.webp" width="900" height="350" alt="A two-source question where both sources are retrieved but only one is quoted, graded incomplete" data-cap="Two sources found, one quoted" loading="lazy" decoding="async" />
+          </div>
+          <div class="shots-bar">
+            <span class="shots-cap" aria-live="off">BM25 misses a synonym</span>
+            <div class="shots-nav" role="group" aria-label="RAG Evaluation Lab figures">
+            <button type="button" aria-pressed="true" aria-label="Show figure 1 of 3: BM25 misses a synonym"></button>
+            <button type="button" aria-pressed="false" aria-label="Show figure 2 of 3: Hybrid retrieval recovers the source"></button>
+            <button type="button" aria-pressed="false" aria-label="Show figure 3 of 3: Two sources found, one quoted"></button>
+            </div>
+          </div>
+        </div>
         <div style="display:flex;flex-wrap:wrap;gap:4px">
           <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#a3e635;border:1px solid rgba(37,44,73,.9);border-radius:6px;padding:3px 8px">Python</span>
           <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#a3e635;border:1px solid rgba(37,44,73,.9);border-radius:6px;padding:3px 8px">BM25</span>
@@ -170,9 +315,19 @@ body.intro-lock{overflow:hidden}
         </div>
         <h3 style="font-family:'Space Grotesk',sans-serif;line-height:1.1;letter-spacing:-.02em;font-size:24px;margin:12px 0 8px">RAG Evaluation Lab</h3>
         <p style="color:#9aa3c7;font-size:15px;margin:0">Trace a wrong answer back to retrieval or generation. On 100 SQuAD questions, both search methods retrieved the source in the top two 87% of the time. FLAN-T5 Small answered 50% exactly.</p>
-        <a href="https://github.com/Jkrek/rag-evaluation-lab" target="_blank" style="display:inline-block;margin-top:16px;color:#22d3ee;font-weight:600;font-size:14px">View on GitHub ↗</a>
+        <a href="https://github.com/Jkrek/rag-evaluation-lab" target="_blank" rel="noopener" style="display:inline-block;margin-top:16px;color:#22d3ee;font-weight:600;font-size:14px">View on GitHub ↗</a>
+        <span class="gh-meta" data-gh="rag-evaluation-lab"></span>
       </div>
       <div data-reveal="" data-tilt="" style="border:1px solid rgba(37,44,73,.9);border-radius:20px;padding:26px;background:rgba(15,18,35,.5);backdrop-filter:blur(10px);transition:transform .1s ease-out,border-color .25s;overflow:hidden;opacity:0;transform:translateY(24px)" style-hover="border-color:#8b5cf6">
+        <div class="shots" data-clip="">
+          <div class="shots-view" style="aspect-ratio:776/232">
+            <video src="img/work/playcaller.mp4" poster="img/work/playcaller-poster.webp" width="776" height="232" muted loop playsinline preload="none" aria-label="A simulated drive from the training run: the line of scrimmage moves downfield play by play"></video>
+          </div>
+          <div class="shots-bar">
+            <span class="shots-cap">A simulated drive from the training run</span>
+            <button type="button" class="shots-toggle" aria-pressed="false">Play</button>
+          </div>
+        </div>
         <div style="display:flex;flex-wrap:wrap;gap:4px">
           <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#a3e635;border:1px solid rgba(37,44,73,.9);border-radius:6px;padding:3px 8px">DQN</span>
           <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#a3e635;border:1px solid rgba(37,44,73,.9);border-radius:6px;padding:3px 8px">Gymnasium</span>
@@ -180,7 +335,8 @@ body.intro-lock{overflow:hidden}
         </div>
         <h3 style="font-family:'Space Grotesk',sans-serif;line-height:1.1;letter-spacing:-.02em;font-size:24px;margin:12px 0 8px">NFL Play Caller</h3>
         <p style="color:#9aa3c7;font-size:15px;margin:0">I compared a trained policy with four baselines over 1,000 simulated drives each using 2024 NFL plays. A situational rule scored more often than the DQN, 64.1% versus 51.5%.</p>
-        <a href="https://github.com/Jkrek/rl-football-play-caller" target="_blank" style="display:inline-block;margin-top:16px;color:#22d3ee;font-weight:600;font-size:14px">View on GitHub ↗</a>
+        <a href="https://github.com/Jkrek/rl-football-play-caller" target="_blank" rel="noopener" style="display:inline-block;margin-top:16px;color:#22d3ee;font-weight:600;font-size:14px">View on GitHub ↗</a>
+        <span class="gh-meta" data-gh="rl-football-play-caller"></span>
       </div>
 
     </div>
@@ -190,49 +346,54 @@ body.intro-lock{overflow:hidden}
 <section id="experience" data-screen-label="Experience" style="padding:72px 0">
   <div style="max-width:1080px;margin:0 auto;padding:0 24px">
     <div data-reveal="" style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#22d3ee;letter-spacing:.1em;text-transform:uppercase;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s">Where I've worked</div>
-    <div data-reveal="" style="font-family:'Space Grotesk',sans-serif;line-height:1.1;letter-spacing:-.02em;font-size:clamp(30px,5vw,44px);font-weight:700;margin:8px 0 34px;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s">Experience</div>
+    <h2 data-reveal="" style="font-family:'Space Grotesk',sans-serif;line-height:1.1;letter-spacing:-.02em;font-size:clamp(30px,5vw,44px);font-weight:700;margin:8px 0 34px;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s">Experience</h2>
     <div style="border-left:2px solid rgba(37,44,73,.9);margin-left:8px;padding-left:26px;display:flex;flex-direction:column;gap:30px">
       <div data-reveal="" style="position:relative;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s">
         <span style="position:absolute;left:-33px;top:6px;width:12px;height:12px;border-radius:50%;background:linear-gradient(120deg,#8b5cf6,#22d3ee 55%,#a3e635)"></span>
         <div style="display:flex;align-items:center;gap:14px">
-          <div style="flex:0 0 auto;width:46px;height:46px;border-radius:12px;background:#ffffff;box-shadow:0 0 0 1px rgba(139,92,246,.35),0 4px 14px rgba(0,0,0,.35);padding:7px;box-sizing:border-box;display:flex;align-items:center;justify-content:center"><img src="img/ge.png" alt="GE Aerospace logo" style="width:100%;height:100%;object-fit:contain"></div>
+          <div style="flex:0 0 auto;width:46px;height:46px;border-radius:12px;background:#ffffff;box-shadow:0 0 0 1px rgba(139,92,246,.35),0 4px 14px rgba(0,0,0,.35);padding:7px;box-sizing:border-box;display:flex;align-items:center;justify-content:center"><img src="img/ge.png" width="256" height="144" loading="lazy" decoding="async" alt="GE Aerospace logo" style="width:100%;height:100%;object-fit:contain"></div>
           <div>
-            <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:19px"><span style="color:#22d3ee">GE Aerospace</span> — Applied AI Engineer Intern</div>
-            <div style="color:#9aa3c7;font-size:13px;font-family:'JetBrains Mono',monospace">Dec 2025 – Present · Cincinnati, OH</div>
+            <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:19px"><span style="color:#22d3ee">GE Aerospace</span> — Applied AI Engineer</h3>
+            <div style="color:#9aa3c7;font-size:13px;font-family:'JetBrains Mono',monospace">Dec 2025 – Present · Cincinnati, OH · Full-time, started as an intern</div>
           </div>
         </div>
         <ul style="color:#9aa3c7;font-size:15px;margin:8px 0 0;padding-left:18px">
-          <li style="margin-bottom:4px">Build AI tools that help engineers find information and automate repetitive manufacturing tasks.</li>
-          <li style="margin-bottom:4px">Work with engineers to evaluate model responses and improve the tools based on their feedback.</li>
-          <li style="margin-bottom:4px">Lead practical workshops on using AI in engineering workflows.</li>
+          <li style="margin-bottom:4px">Helped architect the MCP server that gives AI agents access to engineering data and built <b>7 of its 30+ tools</b>, which other teams' agents call.</li>
+          <li style="margin-bottom:4px">Built, with a teammate, a long-horizon agent that plans and runs multi-hour simulation jobs on HPC, with test-based fallbacks and live recovery when a step fails. It cut a <b>6-month workflow to 5 days</b> and earned a Corporate Impact Award.</li>
+          <li style="margin-bottom:4px">Designed and own a production RAG assistant over engineering documents, scoped with its engineer users: <b>95% correct</b> across thousands of test-user questions, and rework lead time cut <b>50%</b>.</li>
+          <li style="margin-bottom:4px">Developed and validated an agent that classifies software and documents by regulatory status: <b>90%+ accuracy</b> on a 500-document sample, versus 73% for human reviewers.</li>
+          <li style="margin-bottom:4px">Evaluate both on fixed, version-controlled test sets with automated grading, rerun as regression tests on every prompt, model or retrieval change.</li>
+          <li style="margin-bottom:4px">Built and own a process-control feature in the company's AI assistant: <b>1,500+ users</b> and 300+ tests in CI/CD.</li>
+          <li style="margin-bottom:4px">Onboarded <b>30+ engineers</b> to Claude Code and presented agentic workflows to <b>200+ engineers and executives</b>.</li>
         </ul>
       </div>
       <div data-reveal="" style="position:relative;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s">
         <span style="position:absolute;left:-33px;top:6px;width:12px;height:12px;border-radius:50%;background:linear-gradient(120deg,#8b5cf6,#22d3ee 55%,#a3e635)"></span>
         <div style="display:flex;align-items:center;gap:14px">
-          <div style="flex:0 0 auto;width:46px;height:46px;border-radius:12px;background:#ffffff;box-shadow:0 0 0 1px rgba(139,92,246,.35),0 4px 14px rgba(0,0,0,.35);padding:8px;box-sizing:border-box;display:flex;align-items:center;justify-content:center"><img src="img/pg.png" alt="P&amp;G logo" style="width:100%;height:100%;object-fit:contain"></div>
+          <div style="flex:0 0 auto;width:46px;height:46px;border-radius:12px;background:#ffffff;box-shadow:0 0 0 1px rgba(139,92,246,.35),0 4px 14px rgba(0,0,0,.35);padding:8px;box-sizing:border-box;display:flex;align-items:center;justify-content:center"><img src="img/pg.png" width="320" height="148" loading="lazy" decoding="async" alt="P&amp;G logo" style="width:100%;height:100%;object-fit:contain"></div>
           <div>
-            <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:19px"><span style="color:#22d3ee">P&amp;G Digital Accelerator</span> — Data Science Intern</div>
+            <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:19px"><span style="color:#22d3ee">P&amp;G Digital Accelerator</span> — Data Science Intern</h3>
             <div style="color:#9aa3c7;font-size:13px;font-family:'JetBrains Mono',monospace">Aug 2025 – Dec 2025 · Cincinnati, OH</div>
           </div>
         </div>
         <ul style="color:#9aa3c7;font-size:15px;margin:8px 0 0;padding-left:18px">
-          <li style="margin-bottom:4px">Built a computer-vision → surrogate-NN pipeline: <b>+30%</b> KPI-prediction speed, <b>−15%</b> downtime.</li>
+          <li style="margin-bottom:4px">Built a computer-vision → surrogate-NN pipeline: <b>+30%</b> KPI-prediction speed, <b>−15%</b> downtime, measured on the line.</li>
+          <li style="margin-bottom:4px">Automated modeling-and-simulation workflows by integrating HEEDS with JMP, cutting manual setup and design-space exploration by <b>50%</b>.</li>
           <li style="margin-bottom:4px">AI-agent workflows that saved ~10 hrs/week and lifted throughput 18%.</li>
         </ul>
       </div>
       <div data-reveal="" style="position:relative;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s">
         <span style="position:absolute;left:-33px;top:6px;width:12px;height:12px;border-radius:50%;background:linear-gradient(120deg,#8b5cf6,#22d3ee 55%,#a3e635)"></span>
         <div style="display:flex;align-items:center;gap:14px">
-          <div style="flex:0 0 auto;width:46px;height:46px;border-radius:12px;background:#ffffff;box-shadow:0 0 0 1px rgba(139,92,246,.35),0 4px 14px rgba(0,0,0,.35);padding:8px;box-sizing:border-box;display:flex;align-items:center;justify-content:center"><img src="img/tql.png" alt="TQL logo" style="width:100%;height:100%;object-fit:contain"></div>
+          <div style="flex:0 0 auto;width:46px;height:46px;border-radius:12px;background:#ffffff;box-shadow:0 0 0 1px rgba(139,92,246,.35),0 4px 14px rgba(0,0,0,.35);padding:8px;box-sizing:border-box;display:flex;align-items:center;justify-content:center"><img src="img/tql.png" width="256" height="103" loading="lazy" decoding="async" alt="TQL logo" style="width:100%;height:100%;object-fit:contain"></div>
           <div>
-            <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:19px"><span style="color:#22d3ee">TQL</span> — Data Science &amp; Analytics Intern</div>
+            <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:19px"><span style="color:#22d3ee">TQL</span> — Data Science &amp; Analytics Intern</h3>
             <div style="color:#9aa3c7;font-size:13px;font-family:'JetBrains Mono',monospace">Jan 2025 – Aug 2025 · Cincinnati, OH</div>
           </div>
         </div>
         <ul style="color:#9aa3c7;font-size:15px;margin:8px 0 0;padding-left:18px">
-          <li style="margin-bottom:4px">Fine-tuned a production XGBoost pricing model, helping brokers price shipments in real time.</li>
-          <li style="margin-bottom:4px">Built a PowerBI dashboard used by Sales VPs to guide coaching &amp; strategy.</li>
+          <li style="margin-bottom:4px">Fine-tuned a production XGBoost pricing model that consumes a live Kafka feed and serves real-time rate recommendations, cutting error <b>8%</b> (relative). Brokers use its output to quote loads.</li>
+          <li style="margin-bottom:4px">Migrated legacy data workflows to Databricks on Azure and built a PowerBI dashboard used by Sales VPs to guide coaching &amp; strategy.</li>
         </ul>
       </div>
     </div>
@@ -242,37 +403,40 @@ body.intro-lock{overflow:hidden}
 <section id="about" data-screen-label="About" style="padding:72px 0">
   <div style="max-width:1080px;margin:0 auto;padding:0 24px">
     <div data-reveal="" style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#22d3ee;letter-spacing:.1em;text-transform:uppercase;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s">About</div>
-    <div data-reveal="" style="font-family:'Space Grotesk',sans-serif;line-height:1.1;letter-spacing:-.02em;font-size:clamp(30px,5vw,44px);font-weight:700;margin:8px 0 34px;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s">A bit about me</div>
+    <h2 data-reveal="" style="font-family:'Space Grotesk',sans-serif;line-height:1.1;letter-spacing:-.02em;font-size:clamp(30px,5vw,44px);font-weight:700;margin:8px 0 34px;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s">A bit about me</h2>
     <p data-reveal="" style="color:#9aa3c7;max-width:640px;font-size:17px;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s;margin:0">
-      I’m finishing a BS in Computer Science with a Statistics minor at the University of Cincinnati in <b>April 2027</b>. My internships have taken me from logistics and simulation to applied AI in manufacturing. I also run a football analytics channel on YouTube with over 15,000 views.
+      I’m finishing a BS in Computer Science with a Statistics minor at the University of Cincinnati in <b>April 2027</b>. My internships took me from logistics and simulation to applied AI in manufacturing, where I now work full-time at GE Aerospace. I also run a football analytics channel on YouTube with over 15,000 views.
     </p>
     <p data-reveal="" style="color:#9aa3c7;max-width:640px;font-size:17px;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s;margin:18px 0 0">
       Outside the day to day, I get genuinely excited about where all of this is heading. I'm a <b>futurist at heart</b>, and the mentors who shaped me most were always the ones who could think on a bigger scale than the room they were in, so I push myself to stretch my own thinking the same way. I also like aiming at <b>hard things</b>, even the ones I don't get right the first time, which is how I've found myself pulled into quantum computing, solution architecting, and the surprisingly deep world of manufacturing.
     </p>
     <div data-reveal="" style="margin-top:52px;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s">
       <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#22d3ee;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px">Certifications</div>
-      <div style="font-family:'Space Grotesk',sans-serif;line-height:1.1;letter-spacing:-.02em;font-size:clamp(24px,3.6vw,34px);font-weight:700;margin:0 0 22px">Certified &amp; verified</div>
+      <h3 style="font-family:'Space Grotesk',sans-serif;line-height:1.1;letter-spacing:-.02em;font-size:clamp(24px,3.6vw,34px);font-weight:700;margin:0 0 22px">Certified &amp; verified</h3>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:20px">
-        <a href="https://www.credly.com/badges/e85cae56-3a7a-4301-aa83-f7de1cb31d0c/public_url" target="_blank" rel="noopener" title="AWS Certified AI Practitioner — verify on Credly" style="display:inline-flex;transition:transform .18s,filter .18s" style-hover="transform:translateY(-3px) scale(1.04);filter:drop-shadow(0 8px 18px rgba(34,211,238,.3))"><img src="img/aws-ai.png" alt="AWS Certified AI Practitioner badge" style="height:86px;width:auto;display:block"></a>
-        <a href="https://www.credly.com/badges/662daad9-d713-4aa8-817a-b9252df2e283/public_url" target="_blank" rel="noopener" title="AWS Certified Cloud Practitioner — verify on Credly" style="display:inline-flex;transition:transform .18s,filter .18s" style-hover="transform:translateY(-3px) scale(1.04);filter:drop-shadow(0 8px 18px rgba(34,211,238,.3))"><img src="img/aws-cloud.png" alt="AWS Certified Cloud Practitioner badge" style="height:86px;width:auto;display:block"></a>
+        <a href="https://www.credly.com/badges/e85cae56-3a7a-4301-aa83-f7de1cb31d0c/public_url" target="_blank" rel="noopener" title="AWS Certified AI Practitioner — verify on Credly" style="display:inline-flex;transition:transform .18s,filter .18s" style-hover="transform:translateY(-3px) scale(1.04);filter:drop-shadow(0 8px 18px rgba(34,211,238,.3))"><img src="img/aws-ai.png" width="200" height="230" loading="lazy" decoding="async" alt="AWS Certified AI Practitioner badge" style="height:86px;width:auto;display:block"></a>
+        <a href="https://www.credly.com/badges/662daad9-d713-4aa8-817a-b9252df2e283/public_url" target="_blank" rel="noopener" title="AWS Certified Cloud Practitioner — verify on Credly" style="display:inline-flex;transition:transform .18s,filter .18s" style-hover="transform:translateY(-3px) scale(1.04);filter:drop-shadow(0 8px 18px rgba(34,211,238,.3))"><img src="img/aws-cloud.png" width="200" height="231" loading="lazy" decoding="async" alt="AWS Certified Cloud Practitioner badge" style="height:86px;width:auto;display:block"></a>
         <div style="display:flex;flex-direction:column;gap:9px">
           <a href="https://www.credly.com/badges/51b096fd-ad22-4fae-9a86-ce97c38016eb/public_url" target="_blank" rel="noopener" title="Google Advanced Data Analytics Certificate — verify on Credly" style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:10px;background:rgba(255,255,255,.02);border:1px solid rgba(120,200,255,.12);color:#cfdcee;font-family:'Inter',sans-serif;font-size:13px;text-decoration:none;transition:border-color .2s,color .2s,background .2s" style-hover="border-color:#22d3ee;background:rgba(34,211,238,.06);color:#eef1ff">Google Advanced Data Analytics <span style="color:#22d3ee;font-family:'JetBrains Mono',monospace;font-size:12px">&#8599;</span></a>
           <a href="https://coursera.org/verify/specialization/LZ1GJQCJIOBA" target="_blank" rel="noopener" title="Machine Learning Specialization (Stanford/DeepLearning.AI) — verify on Coursera" style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:10px;background:rgba(255,255,255,.02);border:1px solid rgba(120,200,255,.12);color:#cfdcee;font-family:'Inter',sans-serif;font-size:13px;text-decoration:none;transition:border-color .2s,color .2s,background .2s" style-hover="border-color:#22d3ee;background:rgba(34,211,238,.06);color:#eef1ff">Machine Learning Specialization <span style="color:#22d3ee;font-family:'JetBrains Mono',monospace;font-size:12px">&#8599;</span></a>
           <a href="https://coursera.org/verify/specialization/ZKSRPM9IQUVD" target="_blank" rel="noopener" title="Quantum Computing Specialization — verify on Coursera" style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:10px;background:rgba(255,255,255,.02);border:1px solid rgba(120,200,255,.12);color:#cfdcee;font-family:'Inter',sans-serif;font-size:13px;text-decoration:none;transition:border-color .2s,color .2s,background .2s" style-hover="border-color:#22d3ee;background:rgba(34,211,238,.06);color:#eef1ff">Quantum Computing <span style="color:#22d3ee;font-family:'JetBrains Mono',monospace;font-size:12px">&#8599;</span></a>
         </div>
+        <div style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:10px;background:rgba(255,255,255,.02);border:1px solid rgba(120,200,255,.12);color:#cfdcee;font-size:13px;align-self:flex-start">3× GE Aerospace Corporate Impact Award <span style="color:#9aa3c7;font-family:'JetBrains Mono',monospace;font-size:12px">2026</span></div>
       </div>
     </div>
   </div>
 </section>
 
+</main>
+
 <footer data-screen-label="Footer" style="padding:180px 0 60px;text-align:center;position:relative">
   <div style="max-width:1080px;margin:0 auto;padding:0 24px">
-    <div style="font-family:'Space Grotesk',sans-serif;line-height:1.1;letter-spacing:-.02em;font-size:clamp(30px,5vw,44px);font-weight:700;margin-bottom:6px">Let's build something.</div>
+    <h2 style="font-family:'Space Grotesk',sans-serif;line-height:1.1;letter-spacing:-.02em;font-size:clamp(30px,5vw,44px);font-weight:700;margin-bottom:6px">Let's build something.</h2>
     <div style="display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin:20px 0">
       <a href="mailto:krekeljd@mail.uc.edu" style="color:#9aa3c7;transition:color .2s;font-size:15px" style-hover="color:#22d3ee">Email</a>
-      <a href="https://www.linkedin.com/in/jaredkrekeler/" target="_blank" style="color:#9aa3c7;transition:color .2s;font-size:15px" style-hover="color:#22d3ee">LinkedIn</a>
-      <a href="https://github.com/Jkrek" target="_blank" style="color:#9aa3c7;transition:color .2s;font-size:15px" style-hover="color:#22d3ee">GitHub</a>
-      <a href="https://draft.jkrek.com" target="_blank" style="color:#9aa3c7;transition:color .2s;font-size:15px" style-hover="color:#22d3ee">DraftVision</a>
+      <a href="https://www.linkedin.com/in/jaredkrekeler/" target="_blank" rel="noopener" style="color:#9aa3c7;transition:color .2s;font-size:15px" style-hover="color:#22d3ee">LinkedIn</a>
+      <a href="https://github.com/Jkrek" target="_blank" rel="noopener" style="color:#9aa3c7;transition:color .2s;font-size:15px" style-hover="color:#22d3ee">GitHub</a>
+      <a href="https://draft.jkrek.com" target="_blank" rel="noopener" style="color:#9aa3c7;transition:color .2s;font-size:15px" style-hover="color:#22d3ee">DraftVision</a>
       <a href="https://youtube.com/@jkrek" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube" style="display:inline-flex;align-items:center;vertical-align:middle;line-height:0;transition:transform .15s,filter .15s" style-hover="transform:scale(1.12);filter:brightness(1.1)"><svg xmlns="http://www.w3.org/2000/svg" height="22" viewBox="0 0 24 24" width="22" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.11-2.12C19.5 3.56 12 3.56 12 3.56s-7.5 0-9.39.52A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.11 2.12c1.89.52 9.39.52 9.39.52s7.5 0 9.39-.52a3 3 0 0 0 2.11-2.12A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8z"/><path fill="#FFFFFF" d="M9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
     </div>
     <div style="color:#9aa3c7;font-size:13px;margin-top:14px;font-family:'JetBrains Mono',monospace">© <span id="yr"></span> Jared Krekeler · built with too much coffee</div>
@@ -282,13 +446,13 @@ body.intro-lock{overflow:hidden}
 </div>
 
 <!-- ============ VR INTRO VIDEO OVERLAY ============ -->
-<div ref="{{ sceneRef }}" onClick="{{ onEnter }}" style="position:fixed;inset:0;z-index:100;overflow:hidden;background:#05060d;cursor:pointer;opacity:1;will-change:opacity">
-  <video ref="{{ videoRef }}" src="scene.mp4" muted playsinline preload="auto" onEnded="{{ onEnter }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:32% 40%"></video>
+<div ref="{{ sceneRef }}" onClick="{{ onEnter }}" style="position:fixed;inset:0;z-index:100;overflow:hidden;background:#05060d;cursor:pointer;opacity:1">
+  <video ref="{{ videoRef }}" src="intro.mp4" poster="img/intro-poster.jpg" muted playsinline preload="none" aria-hidden="true" tabindex="-1" onEnded="{{ onEnter }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:32% 40%"></video>
   <div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(130% 105% at 40% 42%,transparent 46%,rgba(3,4,10,.5) 84%,rgba(2,3,8,.92) 100%)"></div>
 </div>
 <sc-if value="{{ showPrompt }}" hint-placeholder-val="{{ false }}">
   <div onClick="{{ onEnter }}" style="position:fixed;left:0;right:0;bottom:7%;z-index:110;display:flex;flex-direction:column;align-items:center;gap:14px;cursor:pointer">
-    <button onClick="{{ onEnter }}" style="display:inline-flex;align-items:center;gap:12px;padding:14px 28px;border-radius:999px;border:1px solid rgba(34,211,238,.55);background:rgba(8,12,24,.55);backdrop-filter:blur(10px);color:#d7f7ff;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:3px;cursor:pointer;text-transform:uppercase" style-hover="border-color:rgba(34,211,238,.95);box-shadow:0 0 34px rgba(34,211,238,.4)">Enter Portfolio <span style="font-size:14px">&#9654;</span></button>
+    <button type="button" onClick="{{ onEnter }}" style="display:inline-flex;align-items:center;gap:12px;padding:14px 28px;border-radius:999px;border:1px solid rgba(34,211,238,.55);background:rgba(8,12,24,.55);backdrop-filter:blur(10px);color:#d7f7ff;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:3px;cursor:pointer;text-transform:uppercase" style-hover="border-color:rgba(34,211,238,.95);box-shadow:0 0 34px rgba(34,211,238,.4)">Enter Portfolio <span style="font-size:14px">&#9654;</span></button>
     <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;color:#9aa3c7;text-transform:uppercase;animation:jkBob 2s ease-in-out infinite">click to launch</div>
   </div>
 </sc-if>
@@ -298,7 +462,7 @@ body.intro-lock{overflow:hidden}
   </div>
 </sc-if>
 <sc-if value="{{ showReplay }}" hint-placeholder-val="{{ false }}">
-  <button onClick="{{ onReplay }}" style="position:fixed;right:20px;bottom:82px;z-index:60;display:inline-flex;align-items:center;gap:9px;padding:9px 15px;border-radius:999px;border:1px solid rgba(37,44,73,.9);background:rgba(8,12,24,.7);backdrop-filter:blur(8px);color:#9aa3c7;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;cursor:pointer;text-transform:uppercase" style-hover="color:#d7f7ff;border-color:rgba(34,211,238,.6)">&#8635; Replay intro</button>
+  <button type="button" class="replay-fab" onClick="{{ onReplay }}" style="position:fixed;right:20px;bottom:82px;z-index:60;display:inline-flex;align-items:center;gap:9px;padding:9px 15px;border-radius:999px;border:1px solid rgba(37,44,73,.9);background:rgba(8,12,24,.7);backdrop-filter:blur(8px);color:#9aa3c7;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;cursor:pointer;text-transform:uppercase" style-hover="color:#d7f7ff;border-color:rgba(34,211,238,.6)">&#8635; Replay intro</button>
 </sc-if>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{
@@ -318,11 +482,13 @@ class Component extends DCLogic {
     this._t0 = performance.now();
     this._meteors = [];
     this._nextMeteor = 2;
+    // Visitors who ask their OS for less motion get a still background and no intro video.
+    this._reduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
     // ----- VR intro overlay -----
     let settled = false;
     try { settled = localStorage.getItem('jk_phase') === 'settled'; } catch (e) {}
-    if (settled) {
+    if (settled || this._reduced) {
       this.introTarget = 0; this.introP = 0;
       this.setState({ showReplay: true });
     } else {
@@ -330,7 +496,9 @@ class Component extends DCLogic {
       document.body.classList.add('intro-lock');
       const v = this.videoRef.current;
       if (v) { const pr = v.play(); if (pr && pr.catch) pr.catch(() => this.setState({ needsTapToPlay: true })); }
-      this._pt = setTimeout(() => { if (this.introTarget === 1) this.setState({ showPrompt: true }); }, 3200);
+      this._pt = setTimeout(() => { if (this.introTarget === 1) this.setState({ showPrompt: true }); }, 1200);
+      this._key = (e) => { if (this.introTarget === 1 && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); this.enter(); } };
+      addEventListener('keydown', this._key);
       this._wheel = (e) => { if (this.introTarget === 1 && e.deltaY > 6) this.enter(); };
       addEventListener('wheel', this._wheel, { passive: true });
     }
@@ -339,6 +507,8 @@ class Component extends DCLogic {
     this.setupTyped();
     this.setupObservers();
     this.setupTilt();
+    this.setupGitHub();
+    this.setupShots();
     const yr = document.getElementById('yr');
     if (yr) yr.textContent = new Date().getFullYear();
   }
@@ -349,8 +519,11 @@ class Component extends DCLogic {
     clearTimeout(this._typeTimer);
     clearTimeout(this._pt);
     if (this._wheel) removeEventListener('wheel', this._wheel);
+    if (this._key) removeEventListener('keydown', this._key);
+    if (this._kick) removeEventListener('scroll', this._kick);
     if (this._onMove) removeEventListener('mousemove', this._onMove);
     if (this._io) this._io.disconnect();
+    (this._shotTimers || []).forEach(clearInterval);
   }
 
   // ---------- background ----------
@@ -388,7 +561,7 @@ class Component extends DCLogic {
       this._blades = Array.from({ length: 400 }, () => Math.random());
     };
     this._onResize();
-    addEventListener('resize', this._onResize);
+    addEventListener('resize', () => { this._onResize(); if (this._kick) this._kick(); });
 
     // ----- shooting-star cursor trail -----
     this._cursorStars = [];
@@ -426,7 +599,7 @@ class Component extends DCLogic {
       }
       this._mouse = { x, y, t: now };
     };
-    addEventListener('mousemove', this._onMove, { passive: true });
+    if (!this._reduced) addEventListener('mousemove', this._onMove, { passive: true });
 
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
     const smooth = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
@@ -444,7 +617,7 @@ class Component extends DCLogic {
         _sc.style.display = (this.introP < 0.004 && this.introTarget === 0) ? 'none' : 'block';
         _sc.style.transition = 'none';
       }
-      const t = (now - this._t0) / 1000;
+      const t = this._reduced ? 0 : (now - this._t0) / 1000;
       const sy = scrollY;
       const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
       const p = clamp(sy / max, 0, 1);
@@ -491,7 +664,7 @@ class Component extends DCLogic {
       }
 
       // meteors
-      if (t > this._nextMeteor) {
+      if (!this._reduced && t > this._nextMeteor) {
         this._nextMeteor = t + 4 + Math.random() * 6;
         this._meteors.push({ x: Math.random() * W * 0.8, y: Math.random() * H * 0.35, vx: 7 + Math.random() * 5, vy: 3 + Math.random() * 3, life: 1 });
       }
@@ -788,8 +961,12 @@ class Component extends DCLogic {
         }
       }
 
-      this._raf = requestAnimationFrame(draw);
+      // Reduced motion: paint on demand (scroll, resize, intro fade) instead of every frame.
+      this._raf = 0;
+      if (!this._reduced || Math.abs(this.introTarget - this.introP) > 0.001) this._raf = requestAnimationFrame(draw);
     };
+    this._kick = () => { if (!this._raf) this._raf = requestAnimationFrame(draw); };
+    if (this._reduced) addEventListener('scroll', this._kick, { passive: true });
     this._raf = requestAnimationFrame(draw);
   }
 
@@ -798,6 +975,7 @@ class Component extends DCLogic {
     const phrases = ['ML that ships.', 'LLM agents for the real world.', 'models that move metrics.', 'DraftVision 🏈'];
     const el = document.getElementById('typed');
     if (!el) return;
+    if (this._reduced) { el.textContent = phrases[0]; return; }
     let pi = 0, ci = 0, del = false;
     const type = () => {
       const w = phrases[pi];
@@ -830,7 +1008,7 @@ class Component extends DCLogic {
           e.target.style.opacity = '1';
           e.target.style.transform = 'none';
           const num = e.target.querySelector('.stat-num');
-          if (num) count(num);
+          if (num && !this._reduced) count(num);
           this._io.unobserve(e.target);
         }
       });
@@ -840,6 +1018,8 @@ class Component extends DCLogic {
 
   // ---------- tilt ----------
   setupTilt() {
+    // Tilt only for a real mouse; touch screens and reduced-motion visitors get flat cards.
+    if (this._reduced || !(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches)) return;
     document.querySelectorAll('[data-tilt]').forEach(c => {
       c.addEventListener('mousemove', e => {
         const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
@@ -847,6 +1027,92 @@ class Component extends DCLogic {
       });
       c.addEventListener('mouseleave', () => { c.style.transform = 'none'; });
     });
+  }
+
+  // ---------- project visuals ----------
+  // Each card's README figures become a small slide viewer: dots switch slides, and the
+  // viewer advances on its own while it is on screen (never under reduced motion, and it
+  // stops for good once the visitor picks a slide themselves).
+  setupShots() {
+    const reduced = this._reduced;
+    this._shotTimers = [];
+    document.querySelectorAll('[data-shots]').forEach((box) => {
+      const imgs = [...box.querySelectorAll('.shots-view img')];
+      const dots = [...box.querySelectorAll('.shots-nav button')];
+      const cap = box.querySelector('.shots-cap');
+      if (imgs.length < 2) return;
+      let i = 0, auto = !reduced, visible = false, hover = false;
+      const show = (n) => {
+        i = (n + imgs.length) % imgs.length;
+        imgs.forEach((im, k) => im.classList.toggle('on', k === i));
+        dots.forEach((d, k) => d.setAttribute('aria-pressed', String(k === i)));
+        if (cap) cap.textContent = imgs[i].dataset.cap || '';
+      };
+      dots.forEach((d, k) => d.addEventListener('click', () => { auto = false; show(k); }));
+      // Small screens can't read a chart at card width, so a tap opens the figure full size.
+      box.querySelector('.shots-view').addEventListener('click', () => { auto = false; window.open(imgs[i].currentSrc || imgs[i].src, '_blank', 'noopener'); });
+      box.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        auto = false; show(i + (e.key === 'ArrowRight' ? 1 : -1));
+        if (dots[i]) dots[i].focus();
+        e.preventDefault();
+      });
+      box.addEventListener('mouseenter', () => { hover = true; });
+      box.addEventListener('mouseleave', () => { hover = false; });
+      if (auto && 'IntersectionObserver' in window) {
+        new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { threshold: 0.6 }).observe(box);
+        this._shotTimers.push(setInterval(() => { if (auto && visible && !hover && !document.hidden) show(i + 1); }, 4200));
+      }
+    });
+    document.querySelectorAll('[data-clip]').forEach((box) => {
+      const v = box.querySelector('video'), btn = box.querySelector('.shots-toggle');
+      if (!v || !btn) return;
+      let wanted = !reduced;   // plays by itself on screen unless the visitor pauses it
+      const sync = () => { const on = !v.paused; btn.textContent = on ? 'Pause' : 'Play'; btn.setAttribute('aria-pressed', String(on)); };
+      v.addEventListener('play', sync); v.addEventListener('pause', sync);
+      btn.addEventListener('click', () => { if (v.paused) { wanted = true; v.play().catch(() => {}); } else { wanted = false; v.pause(); } });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((es) => {
+          if (es[0].isIntersecting) { if (wanted) v.play().catch(() => {}); }
+          else if (!v.paused) v.pause();
+        }, { threshold: 0.5 }).observe(box);
+      }
+    });
+  }
+
+  // ---------- live GitHub metadata ----------
+  // One unauthenticated call (cached per tab) fills the small line under each repo link.
+  // If GitHub is unreachable or rate-limited the slots stay empty and hidden.
+  setupGitHub() {
+    const slots = [...document.querySelectorAll('[data-gh]')];
+    if (!slots.length || !window.fetch) return;
+    const paint = (repos) => {
+      const by = {};
+      for (const r of repos) by[String(r.name).toLowerCase()] = r;
+      for (const el of slots) {
+        const r = by[el.dataset.gh];
+        if (!r) continue;
+        const parts = [];
+        if (r.language) parts.push(r.language);
+        if (r.stargazers_count > 0) parts.push('★ ' + r.stargazers_count);
+        const d = new Date(r.pushed_at);
+        if (!isNaN(d)) parts.push('updated ' + d.toLocaleDateString(undefined, { month: 'short', year: 'numeric' }));
+        el.textContent = parts.join(' · ');
+      }
+    };
+    try {
+      const cached = JSON.parse(sessionStorage.getItem('jk_gh') || 'null');
+      if (Array.isArray(cached)) { paint(cached); return; }
+    } catch (e) {}
+    fetch('https://api.github.com/users/Jkrek/repos?per_page=100&sort=pushed', { headers: { Accept: 'application/vnd.github+json' } })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('GitHub ' + r.status))))
+      .then((repos) => {
+        if (!Array.isArray(repos)) return;
+        const slim = repos.map((r) => ({ name: r.name, language: r.language, stargazers_count: r.stargazers_count, pushed_at: r.pushed_at }));
+        try { sessionStorage.setItem('jk_gh', JSON.stringify(slim)); } catch (e) {}
+        paint(slim);
+      })
+      .catch(() => {});
   }
 
   enter = () => {
@@ -857,6 +1123,7 @@ class Component extends DCLogic {
     clearTimeout(this._pt);
     this.setState({ showPrompt: false, needsTapToPlay: false, showReplay: true });
     setTimeout(() => { const v = this.videoRef.current; if (v && this.introTarget === 0) v.pause(); }, 1100);
+    if (this._kick) this._kick();
   };
 
   manualPlay = () => {
@@ -873,7 +1140,9 @@ class Component extends DCLogic {
     const v = this.videoRef.current; if (v) { try { v.currentTime = 0; } catch (e) {} v.play().catch(() => this.setState({ needsTapToPlay: true })); }
     this.setState({ showReplay: false, showPrompt: false });
     clearTimeout(this._pt);
-    this._pt = setTimeout(() => { if (this.introTarget === 1) this.setState({ showPrompt: true }); }, 3000);
+    this._pt = setTimeout(() => { if (this.introTarget === 1) this.setState({ showPrompt: true }); }, 1200);
+    const menu = document.querySelector('.nav-menu[open]'); if (menu) menu.removeAttribute('open');
+    if (this._kick) this._kick();
   };
 
   renderVals() {
@@ -894,8 +1163,8 @@ class Component extends DCLogic {
 
 <!-- ============ ASK-MY-RÉSUMÉ ASSISTANT (client-side, no backend) ============ -->
 <style>#askme-dock.open{display:block !important}</style>
-<button id="askme-fab" aria-label="Ask my résumé" style="position:fixed;right:20px;bottom:20px;z-index:60;cursor:pointer;border:none;display:inline-flex;align-items:center;gap:9px;padding:13px 18px;border-radius:999px;font-weight:600;font-size:14px;color:#05060d;font-family:'Inter',sans-serif;background:linear-gradient(120deg,#8b5cf6,#22d3ee 55%,#a3e635);box-shadow:0 10px 30px -8px rgba(34,211,238,.5)">💬 Ask my résumé</button>
-<div id="askme-dock" style="position:fixed;right:20px;bottom:78px;z-index:60;width:min(400px,calc(100vw - 40px));height:min(560px,72vh);display:none"><div id="askme-mount" style="height:100%"></div></div>
+<button id="askme-fab" type="button" aria-expanded="false" aria-controls="askme-dock" style="position:fixed;right:20px;bottom:20px;z-index:60;cursor:pointer;border:none;display:inline-flex;align-items:center;gap:9px;padding:13px 18px;border-radius:999px;font-weight:600;font-size:14px;color:#05060d;font-family:'Inter',sans-serif;background:linear-gradient(120deg,#8b5cf6,#22d3ee 55%,#a3e635);box-shadow:0 10px 30px -8px rgba(34,211,238,.5)">💬 Ask my résumé</button>
+<div id="askme-dock" role="dialog" aria-label="Ask my résumé" style="position:fixed;right:20px;bottom:78px;z-index:60;width:min(400px,calc(100vw - 40px));height:min(560px,72vh);display:none"><div id="askme-mount" style="height:100%"></div></div>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   if (window.initNebula) initNebula(document.getElementById('nebula-bg'), { maxDPR: 1.5 });
@@ -903,8 +1172,20 @@ document.addEventListener('DOMContentLoaded', function () {
       dock = document.getElementById('askme-dock'), mounted = false;
   if (fab) fab.addEventListener('click', function () {
     if (!mounted && window.initAskMe) { initAskMe(document.getElementById('askme-mount')); mounted = true; }
-    dock.classList.toggle('open');
-    fab.textContent = dock.classList.contains('open') ? '✕ Close' : '💬 Ask my résumé';
+    var open = dock.classList.toggle('open');
+    fab.textContent = open ? '✕ Close' : '💬 Ask my résumé';
+    fab.setAttribute('aria-expanded', String(open));
+    if (open) { var inp = dock.querySelector('input'); if (inp) inp.focus(); }
+  });
+  // Esc closes the chat dock and the phone menu; picking a menu item closes the menu.
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (dock.classList.contains('open')) { fab.click(); fab.focus(); }
+    var m = document.querySelector('.nav-menu[open]'); if (m) m.removeAttribute('open');
+  });
+  document.addEventListener('click', function (e) {
+    var m = document.querySelector('.nav-menu[open]'); if (!m) return;
+    if (!m.contains(e.target) || (e.target.closest && e.target.closest('.nav-panel a'))) m.removeAttribute('open');
   });
 });
 </script>
