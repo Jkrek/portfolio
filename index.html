@@ -67,6 +67,15 @@ h2,h3{margin-block:0}
 .shots-toggle{flex:0 0 auto;font-family:'JetBrains Mono',monospace;font-size:11px;color:#9aa3c7;background:none;border:1px solid rgba(37,44,73,.9);border-radius:6px;padding:3px 8px;cursor:pointer}
 .shots-toggle:hover{color:#eef1ff;border-color:#22d3ee}
 
+/* Hero avatar: two portraits stacked in a circle; hover previews the helmet, click or tap keeps it. */
+.me-avatar{position:relative;display:block;width:112px;height:112px;padding:0;margin:0 0 22px;border-radius:50%;border:2px solid #05060d;background:#0c1420;cursor:pointer;overflow:hidden;box-shadow:0 0 0 2px #22d3ee,0 0 0 4px rgba(139,92,246,.55),0 10px 40px rgba(34,211,238,.25);transition:transform .15s ease-out}
+.me-avatar:active{transform:scale(.96)}
+.me-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .22s ease-out}
+.me-avatar .helm{opacity:0}
+.me-avatar[aria-pressed="true"] .helm{opacity:1}
+@media (hover:hover){.me-avatar:hover .helm{opacity:1}.me-avatar[aria-pressed="true"]:hover .helm{opacity:0}}
+@media(max-width:760px){.me-avatar{width:92px;height:92px;margin-bottom:18px}}
+
 /* Phone nav: the seven desktop links need ~600px, so below 820px they collapse into a menu. */
 .nav-menu{display:none;position:relative}
 .nav-menu summary{list-style:none;cursor:pointer;font-size:14px;color:#eef1ff;padding:8px 14px;border:1px solid rgba(37,44,73,.9);border-radius:10px;background:rgba(11,13,23,.5);min-height:40px;display:flex;align-items:center;gap:8px}
@@ -149,6 +158,10 @@ h2,h3{margin-block:0}
 <main id="main">
 <header id="top" class="hero" data-screen-label="Hero" style="padding:110px 0 80px;position:relative">
   <div style="max-width:1080px;margin:0 auto;padding:0 24px">
+    <button type="button" class="me-avatar" aria-pressed="false" aria-label="Illustrated avatar of Jared. Press to put the helmet on.">
+      <img class="face" src="img/avatar.webp" width="200" height="200" alt="" decoding="async" />
+      <img class="helm" src="img/avatar-helmet.webp" width="200" height="200" alt="" decoding="async" />
+    </button>
     <div style="display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:500;color:#c3cbe0;border:1px solid rgba(37,44,73,.9);border-radius:999px;padding:9px 20px;margin-bottom:26px;background:rgba(11,13,23,.4);backdrop-filter:blur(6px)">
       <span style="width:8px;height:8px;border-radius:50%;background:#a3e635;box-shadow:0 0 12px #a3e635;animation:pulse 2s infinite"></span>
       Applied AI Engineer @ GE Aerospace
@@ -509,6 +522,7 @@ class Component extends DCLogic {
     this.setupTilt();
     this.setupGitHub();
     this.setupShots();
+    this.setupAvatar();
     const yr = document.getElementById('yr');
     if (yr) yr.textContent = new Date().getFullYear();
   }
@@ -1026,6 +1040,17 @@ class Component extends DCLogic {
         c.style.transform = `perspective(800px) rotateX(${((y / r.height) - 0.5) * -4}deg) rotateY(${((x / r.width) - 0.5) * 4}deg)`;
       });
       c.addEventListener('mouseleave', () => { c.style.transform = 'none'; });
+    });
+  }
+
+  // ---------- hero avatar ----------
+  setupAvatar() {
+    const b = document.querySelector('.me-avatar');
+    if (!b) return;
+    b.addEventListener('click', () => {
+      const on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', String(on));
+      b.setAttribute('aria-label', on ? 'Illustrated avatar of Jared, helmet on. Press to take it off.' : 'Illustrated avatar of Jared. Press to put the helmet on.');
     });
   }
 
