@@ -9,8 +9,8 @@
  * direction of travel; the fluid carries the paint with it, keeps gliding for
  * a moment, curls at the edges of the stroke, and the paint slowly heals back.
  *
- *   velocity  — how the fluid is moving (pushed by the pointer, fades in ~1s)
- *   offset    — how far the paint has been carried from rest (heals in ~3s)
+ *   velocity  — how the fluid is moving (pushed by the pointer, fades in under 1s)
+ *   offset    — how far the paint has been carried from rest (heals in ~2s)
  *
  * Cost control: the picture is drawn at half resolution, the simulation grid is
  * about 160 cells wide, the simulation sleeps a few seconds after the pointer
@@ -47,9 +47,9 @@
     '  vec3 col=mix(white,porcelain,smoothstep(.32,.58,v));',
     '  col=mix(col,mist,smoothstep(.52,.74,v)*.85);',
     '  col=mix(col,slate,smoothstep(.70,.88,v)*.45);',
-    '  vec3 oc=mix(apricot,ember,smoothstep(.60,.74,o));',
-    '  oc=mix(oc,deep,smoothstep(.74,.88,o));',
-    '  col=mix(col,oc,smoothstep(.53,.66,o));',
+    '  vec3 oc=mix(apricot,ember,smoothstep(.58,.72,o));',
+    '  oc=mix(oc,deep,smoothstep(.73,.87,o));',
+    '  col=mix(col,oc,smoothstep(.505,.635,o));',
     '  float band=abs(fract(v*8.+o*5.)-.5);',
     '  col*=1.-(1.-smoothstep(0.,.05,band))*.06;',
     '  col+=(hash(gl_FragCoord.xy+fract(u_time*.37)*97.)-.5)*.022;',
@@ -174,8 +174,8 @@
     function bind(unit, tex) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex); return unit; }
     function draw(fbo) { gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.drawArrays(gl.TRIANGLES, 0, 6); }
 
-    var GAIN = 0.32, MAX_PUSH = 1.3, RADIUS = 0.02;   // push strength, its cap, and the size of the stroke
-    var VEL_FADE = 1.9, HEAL = 0.5, ITER = 16, IDLE_MS = 9000;
+    var GAIN = 0.2, MAX_PUSH = 0.8, RADIUS = 0.008;   // push strength, its cap, and the size of the stroke
+    var VEL_FADE = 2.8, HEAL = 0.9, ITER = 16, IDLE_MS = 9000;
 
     function step(dt) {
       var asp = innerWidth / innerHeight;
