@@ -18,8 +18,44 @@
   <meta property="og:url" content="https://portfolio.jkrek.com">
   <meta name="twitter:card" content="summary_large_image">
 <script src="./support.js"></script>
-<script defer src="./nebula.js"></script>
+<script>
+/* Theme: the visitor's saved choice, else their system setting. Set before first paint so the page never flashes. */
+(function(){try{var t=localStorage.getItem('jk_theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark';}})();
+</script>
+<script defer src="./fluid.js?v=20261220"></script>
+<script defer src="./nebula.js?v=20261220"></script>
 <script defer src="./ask.js?v=20261219"></script>
+<script>
+(function(){
+  var root=document.documentElement, fluid=null;
+  function sync(){
+    var light=root.dataset.theme==='light';
+    document.querySelectorAll('[data-theme-toggle]').forEach(function(b){
+      b.setAttribute('aria-label', light?'Switch to dark mode':'Switch to light mode');
+      b.setAttribute('aria-pressed', String(light));
+    });
+    var meta=document.querySelector('meta[name="theme-color"]'); if(meta) meta.content=light?'#f6f6f5':'#05060d';
+    if(light){
+      if(!fluid && window.initFluid){ var c=document.getElementById('fluid-bg'); if(c) fluid=initFluid(c); }
+      if(fluid) fluid.start();
+    } else if(fluid) fluid.stop();
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-theme-toggle]'); if(!b) return;
+    root.dataset.theme = root.dataset.theme==='light'?'dark':'light';
+    try{localStorage.setItem('jk_theme',root.dataset.theme);}catch(err){}
+    sync(); dispatchEvent(new Event('jk-theme'));
+  });
+  // follow the system setting until the visitor picks one
+  try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',function(m){
+    if(localStorage.getItem('jk_theme')) return;
+    root.dataset.theme=m.matches?'light':'dark'; sync(); dispatchEvent(new Event('jk-theme'));
+  });}catch(err){}
+  if(document.readyState==='complete') sync(); else addEventListener('load',sync);
+  // the page runtime re-renders the nav after load; refresh the toggle labels when it does
+  setTimeout(sync,1500);
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -71,6 +107,90 @@ h2,h3{margin-block:0}
 .me-avatar{display:block;width:112px;height:112px;margin:0 0 22px;border-radius:50%;object-fit:cover;border:2px solid #05060d;background:#0c1420;box-shadow:0 0 0 2px #22d3ee,0 0 0 4px rgba(139,92,246,.55),0 10px 40px rgba(34,211,238,.25)}
 @media(max-width:760px){.me-avatar{width:92px;height:92px;margin-bottom:18px}}
 
+/* ===================== Light theme =====================
+   Porcelain, graphite and ember orange over the marbled fluid (fluid.js).
+   The page's colours are inline styles, so each dark colour is matched by
+   value and remapped here; !important is what lets a stylesheet beat them. */
+.theme-toggle{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;border:1px solid rgba(37,44,73,.9);background:rgba(11,13,23,.5);color:#eef1ff;cursor:pointer;padding:0}
+.theme-toggle:hover{border-color:#22d3ee}
+.theme-toggle svg{width:18px;height:18px}
+.theme-toggle .sun{display:none}
+#fluid-bg{display:none;position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+
+html[data-theme="light"]{color-scheme:light}
+html[data-theme="light"] body{background:#f6f6f5;color:#17191e}
+html[data-theme="light"] #fluid-bg{display:block}
+html[data-theme="light"] #nebula-bg,html[data-theme="light"] #space-bg,html[data-theme="light"] .hud{display:none!important}
+html[data-theme="light"] .theme-toggle{background:rgba(255,255,255,.75);border-color:rgba(23,25,30,.14);color:#17191e}
+html[data-theme="light"] .theme-toggle:hover{border-color:#e8590c}
+html[data-theme="light"] .theme-toggle .sun{display:block}
+html[data-theme="light"] .theme-toggle .moon{display:none}
+html[data-theme="light"] a:hover{color:#c2410c}
+html[data-theme="light"] :focus-visible{outline-color:#e8590c}
+html[data-theme="light"] .skip-link{background:#e8590c;color:#fff}
+
+/* A white veil between the paint and the content: clear over the hero, fading in
+   as you scroll into the text so long passages never sit on strong orange. */
+#fluid-veil{display:none;position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(246,246,245,.25) 0%,rgba(246,246,245,.72) 20%,rgba(246,246,245,.72) 80%,rgba(246,246,245,.25) 100%)}
+html[data-theme="light"] #fluid-veil{display:block;opacity:.9}
+@supports (animation-timeline: scroll()){
+  html[data-theme="light"] #fluid-veil{opacity:0;animation:jkVeil linear both;animation-timeline:scroll(root);animation-range:0 85vh}
+  @keyframes jkVeil{to{opacity:1}}
+}
+@media(max-width:760px){#fluid-veil{background:rgba(246,246,245,.6)}}
+@media (prefers-reduced-motion: reduce){html[data-theme="light"] #fluid-veil{opacity:1!important}}
+
+/* text */
+html[data-theme="light"] [style^="color:#eef1ff"],html[data-theme="light"] [style*=";color:#eef1ff"],html[data-theme="light"] [style^="color: rgb(238, 241, 255)"],html[data-theme="light"] [style*="; color: rgb(238, 241, 255)"]{color:#17191e!important}
+html[data-theme="light"] [style^="color:#cfdcee"],html[data-theme="light"] [style*=";color:#cfdcee"],html[data-theme="light"] [style^="color: rgb(207, 220, 238)"],html[data-theme="light"] [style*="; color: rgb(207, 220, 238)"],html[data-theme="light"] [style^="color:#c3cbe0"],html[data-theme="light"] [style*=";color:#c3cbe0"],html[data-theme="light"] [style^="color: rgb(195, 203, 224)"],html[data-theme="light"] [style*="; color: rgb(195, 203, 224)"],html[data-theme="light"] [style^="color:#d7f7ff"],html[data-theme="light"] [style*=";color:#d7f7ff"],html[data-theme="light"] [style^="color: rgb(215, 247, 255)"],html[data-theme="light"] [style*="; color: rgb(215, 247, 255)"]{color:#2b2f37!important}
+html[data-theme="light"] [style^="color:#9aa3c7"],html[data-theme="light"] [style*=";color:#9aa3c7"],html[data-theme="light"] [style^="color: rgb(154, 163, 199)"],html[data-theme="light"] [style*="; color: rgb(154, 163, 199)"],html[data-theme="light"] [style^="color:rgba(154,163,199"],html[data-theme="light"] [style*=";color:rgba(154,163,199"],html[data-theme="light"] [style^="color: rgba(154, 163, 199"],html[data-theme="light"] [style*="; color: rgba(154, 163, 199"]{color:#4f5664!important}
+html[data-theme="light"] [style^="color:#22d3ee"],html[data-theme="light"] [style*=";color:#22d3ee"],html[data-theme="light"] [style^="color: rgb(34, 211, 238)"],html[data-theme="light"] [style*="; color: rgb(34, 211, 238)"]{color:#c2410c!important}
+html[data-theme="light"] [style^="color:#a3e635"],html[data-theme="light"] [style*=";color:#a3e635"],html[data-theme="light"] [style^="color: rgb(163, 230, 53)"],html[data-theme="light"] [style*="; color: rgb(163, 230, 53)"]{color:#4b5260!important}
+html[data-theme="light"] [style^="color:#0b0d17"],html[data-theme="light"] [style*=";color:#0b0d17"],html[data-theme="light"] [style^="color: rgb(11, 13, 23)"],html[data-theme="light"] [style*="; color: rgb(11, 13, 23)"],html[data-theme="light"] [style^="color:#05060d"],html[data-theme="light"] [style*=";color:#05060d"],html[data-theme="light"] [style^="color: rgb(5, 6, 13)"],html[data-theme="light"] [style*="; color: rgb(5, 6, 13)"],html[data-theme="light"] #askme-fab{color:#fff!important}
+/* lines */
+html[data-theme="light"] [style*="rgba(37,44,73"],html[data-theme="light"] [style*="rgba(37, 44, 73"],html[data-theme="light"] [style*="rgba(120,200,255,.12)"],html[data-theme="light"] [style*="rgba(120, 200, 255, 0.12)"]{border-color:rgba(23,25,30,.13)!important}
+html[data-theme="light"] [style*="border-color:#22d3ee"],html[data-theme="light"] [style*="border-color: rgb(34, 211, 238)"],html[data-theme="light"] [style*="border-color:#8b5cf6"],html[data-theme="light"] [style*="border-color: rgb(139, 92, 246)"],html[data-theme="light"] [style*="solid #22d3ee"],html[data-theme="light"] [style*="solid rgb(34, 211, 238)"],html[data-theme="light"] [style*="solid rgba(34,211,238"],html[data-theme="light"] [style*="solid rgba(34, 211, 238"],html[data-theme="light"] [style*="border-color:rgba(34,211,238"],html[data-theme="light"] [style*="border-color: rgba(34, 211, 238"]{border-color:#e8590c!important}
+/* surfaces: frosted white panels so text stays readable over the paint */
+html[data-theme="light"] [style*="background:rgba(15,18,35"],html[data-theme="light"] [style*="background: rgba(15, 18, 35"],html[data-theme="light"] [style*="background:rgba(11,13,23"],html[data-theme="light"] [style*="background: rgba(11, 13, 23"],html[data-theme="light"] [style*="background:rgba(255,255,255,.02)"],html[data-theme="light"] [style*="background: rgba(255, 255, 255, 0.02)"],html[data-theme="light"] .replay-fab{background:rgba(255,255,255,.76)!important;-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 12px 32px -20px rgba(23,25,30,.4)}
+html[data-theme="light"] nav[aria-label="Primary"]{background:rgba(250,250,249,.74)!important}
+html[data-theme="light"] [style*="background:rgba(34,211,238,.06)"],html[data-theme="light"] [style*="background: rgba(34, 211, 238, 0.06)"],html[data-theme="light"] [style*="background:rgba(34,211,238,.08)"],html[data-theme="light"] [style*="background: rgba(34, 211, 238, 0.08)"]{background:rgba(232,89,12,.07)!important}
+html[data-theme="light"] [style*="background:rgba(34,211,238,.16)"],html[data-theme="light"] [style*="background: rgba(34, 211, 238, 0.16)"]{background:rgba(232,89,12,.14)!important}
+html[data-theme="light"] [style*="background:#0b0d17"],html[data-theme="light"] [style*="background: rgb(11, 13, 23)"]{background:#fff!important}
+html[data-theme="light"] [style*="background:#a3e635"],html[data-theme="light"] [style*="background: rgb(163, 230, 53)"]{background:#e8590c!important;box-shadow:0 0 10px rgba(232,89,12,.55)!important}
+html[data-theme="light"] [style*="background:rgba(37,44,73,.8)"],html[data-theme="light"] [style*="background: rgba(37, 44, 73, 0.8)"]{background:rgba(23,25,30,.12)!important}
+/* the brand gradient becomes ember to deep orange */
+html[data-theme="light"] [style*="linear-gradient(120deg,#8b5cf6"],html[data-theme="light"] [style*="linear-gradient(120deg, rgb(139, 92, 246)"],html[data-theme="light"] [style*="linear-gradient(90deg,#8b5cf6"],html[data-theme="light"] [style*="linear-gradient(90deg, rgb(139, 92, 246)"]{background:linear-gradient(120deg,#ff8a3d,#e8590c 55%,#b83d06)!important}
+html[data-theme="light"] h1 [style*="linear-gradient(120deg,#8b5cf6"],html[data-theme="light"] h1 [style*="linear-gradient(120deg, rgb(139, 92, 246)"]{background:linear-gradient(115deg,#17191e 10%,#3a3f4a 48%,#e8590c 95%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+html[data-theme="light"] [style*="box-shadow:0 12px 30px -8px #8b5cf6"],html[data-theme="light"] [style*="-8px rgb(139, 92, 246)"],html[data-theme="light"] [style*="box-shadow:0 10px 30px -8px rgba(34,211,238"],html[data-theme="light"] [style*="-8px rgba(34, 211, 238"]{box-shadow:0 12px 28px -10px rgba(232,89,12,.55)!important}
+html[data-theme="light"] [style*="box-shadow:0 0 0 1px rgba(139,92,246"],html[data-theme="light"] [style*="box-shadow: rgba(139, 92, 246, 0.35)"]{box-shadow:0 0 0 1px rgba(23,25,30,.1),0 6px 16px -8px rgba(23,25,30,.3)!important}
+html[data-theme="light"] [style*="box-shadow:0 0 12px #a3e635"],html[data-theme="light"] [style*="box-shadow: rgb(163, 230, 53)"]{box-shadow:0 0 10px rgba(232,89,12,.6)!important}
+html[data-theme="light"] [style*="drop-shadow(0 8px 18px rgba(34,211,238"],html[data-theme="light"] [style*="drop-shadow(rgba(34, 211, 238"]{filter:drop-shadow(0 8px 16px rgba(23,25,30,.18))!important}
+html[data-theme="light"] [style*="repeating-linear-gradient(0deg,rgba(255,255,255"],html[data-theme="light"] [style*="repeating-linear-gradient(0deg, rgba(255, 255, 255"]{display:none!important}
+
+/* classes defined above */
+html[data-theme="light"] .me-avatar{border-color:#f6f6f5;box-shadow:0 0 0 2px #e8590c,0 0 0 5px rgba(232,89,12,.18),0 12px 34px -8px rgba(23,25,30,.35)}
+html[data-theme="light"] .nav-menu summary{color:#17191e;border-color:rgba(23,25,30,.14);background:rgba(255,255,255,.75)}
+html[data-theme="light"] .nav-menu[open] summary{border-color:#e8590c}
+html[data-theme="light"] .nav-panel{background:rgba(255,255,255,.97);border-color:rgba(23,25,30,.12);box-shadow:0 18px 40px -12px rgba(23,25,30,.3)}
+html[data-theme="light"] .nav-panel a,html[data-theme="light"] .nav-panel button{color:#2b2f37}
+html[data-theme="light"] .nav-panel a:hover,html[data-theme="light"] .nav-panel button:hover{background:rgba(232,89,12,.08);color:#17191e}
+html[data-theme="light"] .shots-view{background:#fff;border-color:rgba(23,25,30,.12)}
+html[data-theme="light"] .shots-cap,html[data-theme="light"] .gh-meta,html[data-theme="light"] .shots-toggle{color:#545b68}
+html[data-theme="light"] .shots-toggle{border-color:rgba(23,25,30,.14)}
+html[data-theme="light"] .shots-nav button::before{background:rgba(23,25,30,.22)}
+html[data-theme="light"] .shots-nav button[aria-pressed="true"]::before{background:#e8590c}
+
+/* chat */
+html[data-theme="light"] .askme{--ink:#17191e;--muted:#545b68;--cyan:#e8590c;--purple:#ff8a3d;--lime:#e8590c;--panel:rgba(255,255,255,.9);--border:rgba(23,25,30,.12);box-shadow:0 24px 60px -24px rgba(23,25,30,.45)}
+html[data-theme="light"] .askme__bub{background:#f3f3f2}
+html[data-theme="light"] .askme__row.me .askme__bub{background:rgba(232,89,12,.1);border-color:rgba(232,89,12,.25)}
+html[data-theme="light"] .askme__av{background:rgba(232,89,12,.1)}
+html[data-theme="light"] .askme__chip{color:#2b2f37;background:#fff}
+html[data-theme="light"] .askme__chip:hover{color:#17191e;background:rgba(232,89,12,.08)}
+html[data-theme="light"] .askme__in input{background:#fff}
+html[data-theme="light"] .askme__send{color:#fff;background:linear-gradient(120deg,#ff8a3d,#e8590c 55%,#b83d06)}
+
 /* Phone nav: the seven desktop links need ~600px, so below 820px they collapse into a menu. */
 .nav-menu{display:none;position:relative}
 .nav-menu summary{list-style:none;cursor:pointer;font-size:14px;color:#eef1ff;padding:8px 14px;border:1px solid rgba(37,44,73,.9);border-radius:10px;background:rgba(11,13,23,.5);min-height:40px;display:flex;align-items:center;gap:8px}
@@ -107,6 +227,8 @@ h2,h3{margin-block:0}
 <canvas id="nebula-bg" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;display:block"></canvas>
 <x-dc>
 
+<canvas id="fluid-bg" aria-hidden="true"></canvas>
+<div id="fluid-veil" aria-hidden="true"></div>
 <canvas id="space-bg" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none"></canvas>
 <div style="position:fixed;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0px,rgba(255,255,255,.012) 1px,transparent 1px,transparent 3px)"></div>
 <div style="position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 50%,transparent 60%,rgba(3,4,10,.55) 100%)"></div>
@@ -134,6 +256,7 @@ h2,h3{margin-block:0}
       <a href="resume.html" style="color:#22d3ee;transition:color .2s" style-hover="color:#eef1ff">Résumé</a>
     </div>
     <div style="display:flex;align-items:center;gap:14px">
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light mode" title="Light or dark"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2 12h2.2M19.8 12H22M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg></button>
       <a class="nav-resume-sm" href="resume.html" style="color:#22d3ee;font-size:14px;font-weight:600;min-height:40px;align-items:center">Résumé</a>
       <details class="nav-menu">
         <summary>Menu <span aria-hidden="true">☰</span></summary>
@@ -622,6 +745,13 @@ class Component extends DCLogic {
         _sc.style.display = (this.introP < 0.004 && this.introTarget === 0) ? 'none' : 'block';
         _sc.style.transition = 'none';
       }
+      // Light theme: the fluid canvas is the background, so the starfield sleeps.
+      // It keeps running only while the intro overlay is still fading.
+      if (document.documentElement.dataset.theme === 'light') {
+        cx.clearRect(0, 0, W, H);
+        this._raf = Math.abs(this.introTarget - this.introP) > 0.001 ? requestAnimationFrame(draw) : 0;
+        return;
+      }
       const t = this._reduced ? 0 : (now - this._t0) / 1000;
       const sy = scrollY;
       const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
@@ -971,6 +1101,7 @@ class Component extends DCLogic {
       if (!this._reduced || Math.abs(this.introTarget - this.introP) > 0.001) this._raf = requestAnimationFrame(draw);
     };
     this._kick = () => { if (!this._raf) this._raf = requestAnimationFrame(draw); };
+    addEventListener('jk-theme', this._kick);
     if (this._reduced) addEventListener('scroll', this._kick, { passive: true });
     this._raf = requestAnimationFrame(draw);
   }
