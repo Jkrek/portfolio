@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive résumé — Jared Krekeler</title>
+<meta name="description" content="Jared Krekeler's résumé, interactive: filter by skill, open any line for the detail behind it, or ask the résumé chatbot about it.">
+<link rel="canonical" href="https://portfolio.jkrek.com/resume.html">
+<meta name="theme-color" content="#05060d">
+<meta property="og:title" content="Jared Krekeler — Interactive résumé">
+<meta property="og:description" content="Applied AI Engineer at GE Aerospace. Filter by skill and open any line for the detail behind it.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://portfolio.jkrek.com/img/og.jpg">
+<link rel="icon" href="img/avatar.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05060d;--panel:rgba(15,18,35,.55);--panel-2:rgba(11,13,23,.8);--line:rgba(37,44,73,.9);
+  --ink:#eef1ff;--body:#c3cbe0;--muted:#9aa3c7;--faint:#7f89ad;
+  --cyan:#22d3ee;--violet:#8b5cf6;--lime:#a3e635;
+  --grad:linear-gradient(120deg,#8b5cf6,#22d3ee 55%,#a3e635);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:136px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.6;
+  background-image:radial-gradient(900px 500px at 85% -10%,rgba(139,92,246,.16),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(34,211,238,.08),transparent 60%);
+  background-attachment:fixed}
+a{color:var(--cyan);text-decoration:none}
+a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em;margin:0}
+.mono{font-family:'JetBrains Mono',monospace}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+.skip-link{position:fixed;left:12px;top:-60px;z-index:200;padding:10px 16px;border-radius:10px;background:var(--cyan);color:var(--bg);font-weight:600;font-size:14px;transition:top .15s}
+.skip-link:focus{top:12px;color:var(--bg)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:40;background:rgba(5,6,13,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;height:60px}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:var(--ink)}
+.brand b{color:var(--cyan)}
+.top-links{display:flex;align-items:center;gap:8px;font-size:14px}
+.top-links a{color:var(--muted);padding:8px 10px;border-radius:9px}
+.top-links a:hover{color:var(--ink);background:rgba(255,255,255,.03)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:11px;font:600 14px 'Inter',sans-serif;cursor:pointer;border:1px solid var(--line);background:rgba(11,13,23,.6);color:var(--ink)}
+.btn:hover{border-color:var(--cyan);color:var(--ink)}
+.btn.primary{border:none;color:var(--bg);background:var(--grad)}
+.btn.primary:hover{color:var(--bg);filter:brightness(1.08)}
+
+/* header */
+header.hero{padding:54px 0 26px}
+.hero-row{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.avatar{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:0 0 auto;border:2px solid var(--bg);box-shadow:0 0 0 2px var(--cyan),0 0 0 4px rgba(139,92,246,.55),0 10px 36px rgba(34,211,238,.22)}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.05;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{margin-top:6px;font-size:17px;color:var(--body)}
+.role .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime);margin-right:8px;vertical-align:middle}
+.meta{margin-top:4px;font-size:13px;color:var(--faint)}
+.lede{max-width:640px;color:var(--muted);font-size:16px;margin:22px 0 0}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+
+/* impact strip */
+.impact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:30px 0 6px;padding:0;list-style:none}
+.impact a{display:block;height:100%;padding:14px 14px 12px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);transition:border-color .15s,transform .15s}
+.impact a:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.impact .n{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:24px;line-height:1.1}
+.impact .l{display:block;margin-top:5px;font-size:12px;line-height:1.35;color:var(--muted)}
+
+/* filter bar */
+.filters{position:sticky;top:60px;z-index:30;background:rgba(5,6,13,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);margin-top:22px}
+.filters .wrap{display:flex;align-items:center;gap:8px;padding-top:10px;padding-bottom:10px}
+.chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px 24px 2px 2px;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font:500 13px 'Inter',sans-serif;color:var(--body);background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--cyan);color:var(--ink)}
+.chip[aria-pressed="true"]{color:var(--bg);background:var(--cyan);border-color:var(--cyan)}
+.chip .c{font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;margin-left:5px}
+.expand-all{flex:0 0 auto;font:500 12px 'JetBrains Mono',monospace;color:var(--muted);background:none;border:1px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer}
+.expand-all:hover{color:var(--ink);border-color:var(--cyan)}
+.filter-note{font-size:13px;color:var(--faint);min-height:20px;margin:12px 0 0}
+
+/* sections */
+main section{padding:34px 0 8px}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h2{font-size:clamp(26px,4vw,34px);margin:6px 0 20px}
+.job{position:relative;padding-left:26px;margin-bottom:30px;border-left:1px solid var(--line)}
+.job::before{content:"";position:absolute;left:-6px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.job-hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.job-logo{width:42px;height:42px;border-radius:10px;background:#fff;object-fit:contain;padding:5px;flex:0 0 auto}
+h3{font-size:19px;font-weight:600}
+h3 .org{color:var(--cyan)}
+.when{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--faint)}
+
+/* expandable items */
+.item{border:1px solid var(--line);border-radius:14px;background:var(--panel);margin-bottom:9px;transition:opacity .2s,border-color .2s}
+.item[open]{border-color:rgba(34,211,238,.45);background:var(--panel-2)}
+.item.dim{opacity:.28}
+.item.hit{border-color:rgba(34,211,238,.55)}
+.item.flash{animation:flash 1.4s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(34,211,238,.7)}100%{box-shadow:0 0 0 14px rgba(34,211,238,0)}}
+.item>summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:12px;padding:13px 15px;border-radius:14px}
+.item>summary::-webkit-details-marker{display:none}
+.item>summary:hover .sum{color:var(--ink)}
+.sum{flex:1;min-width:0;color:var(--body);font-size:15px}
+.sum b{color:var(--ink);font-weight:600}
+.tw{flex:0 0 auto;width:22px;height:22px;margin-top:1px;border-radius:7px;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);font-size:13px;transition:transform .2s,color .2s,border-color .2s}
+.item[open] .tw{transform:rotate(45deg);color:var(--cyan);border-color:var(--cyan)}
+.body{padding:0 15px 15px 15px;margin-left:0;color:var(--muted);font-size:14.5px}
+.body p{margin:0 0 10px}
+.body .k{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:2px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 12px}
+.tag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--lime);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.row-actions{display:flex;flex-wrap:wrap;gap:8px}
+.ask{font:600 13px 'Inter',sans-serif;color:var(--ink);background:linear-gradient(120deg,rgba(139,92,246,.22),rgba(34,211,238,.18));border:1px solid rgba(34,211,238,.4);border-radius:9px;padding:7px 12px;cursor:pointer}
+.ask:hover{border-color:var(--cyan)}
+.lnk{font-size:13px;font-weight:600;padding:7px 4px}
+.fig{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);margin:4px 0 12px;background:#0c1420}
+
+/* small grids */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:15px}
+.card .t{font-weight:600;color:var(--ink)}
+.card .s{font-size:13px;color:var(--muted);margin-top:2px}
+.skills{display:flex;flex-direction:column;gap:12px}
+.skills .grp{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.skills .gk{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--faint);min-width:96px}
+.skills .gv{display:flex;flex-wrap:wrap;gap:6px}
+.skills .gv span{font-size:13px;color:var(--body);border:1px solid var(--line);border-radius:8px;padding:3px 9px;background:rgba(255,255,255,.02)}
+
+footer{border-top:1px solid var(--line);margin-top:50px;padding:28px 0 110px;color:var(--faint);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* chat dock */
+#askme-fab{position:fixed;right:20px;bottom:20px;z-index:60;cursor:pointer;border:none;display:inline-flex;align-items:center;gap:9px;padding:13px 18px;border-radius:999px;font:600 14px 'Inter',sans-serif;color:var(--bg);background:var(--grad);box-shadow:0 10px 30px rgba(34,211,238,.25)}
+#askme-dock{position:fixed;right:20px;bottom:78px;z-index:60;width:min(400px,calc(100vw - 40px));height:min(560px,72vh);display:none}
+#askme-dock.open{display:block}
+#askme-mount{height:100%}
+
+@media(max-width:700px){
+  html{scroll-padding-top:124px}
+  .top-links .hide-sm{display:none}
+  .grid2{grid-template-columns:1fr}
+  .impact{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .impact .n{font-size:21px}
+  .job{padding-left:18px}
+  .expand-all{display:none}
+  #askme-fab{padding:11px 14px;font-size:13px}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+}
+/* Printing gives a clean, fully expanded résumé. */
+@media print{
+  body{background:#fff;color:#111}
+  .top,.filters,.hero-actions,.impact,.row-actions,#askme-fab,#askme-dock,.tw,.fig,footer,.skip-link,.filter-note{display:none!important}
+  h1{color:#111;-webkit-text-fill-color:#111;background:none}
+  .item,.card{border:none;background:none;break-inside:avoid}
+  .item.dim{opacity:1}
+  .sum,.body,.role,.lede,.card .s,.skills .gv span{color:#222}
+  .job{border-left:none;padding-left:0}.job::before{display:none}
+  h3 .org,.eyebrow,a{color:#111}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Back to the portfolio">JK<b>.</b></a>
+    <nav class="top-links" aria-label="Résumé">
+      <a href="index.html" class="hide-sm">← Portfolio</a>
+      <a href="#experience" class="hide-sm">Experience</a>
+      <a href="#projects" class="hide-sm">Projects</a>
+      <a class="btn" href="Krekeler_Jared_Resume.pdf" target="_blank" rel="noopener">PDF ↓</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <img class="avatar" src="img/avatar.webp" width="200" height="200" alt="Illustrated avatar of Jared Krekeler">
+      <div>
+        <h1>Jared Krekeler</h1>
+        <div class="role"><span class="dot" aria-hidden="true"></span>Applied AI Engineer at GE Aerospace</div>
+        <div class="meta mono">Cincinnati, OH · B.S. Computer Science, University of Cincinnati, April 2027</div>
+      </div>
+    </div>
+    <p class="lede">I build agents, MCP tools and RAG assistants that engineers use every day, and I evaluate them like production software. This is my résumé with the detail left in: filter by skill, open any line for the story behind it, or ask about it.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="Krekeler_Jared_Resume.pdf" target="_blank" rel="noopener">Download PDF</a>
+      <a class="btn" href="https://www.linkedin.com/in/jaredkrekeler/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/Jkrek" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="mailto:krekeljd@mail.uc.edu">Email</a>
+    </div>
+
+    <ul class="impact" aria-label="Headline results. Each one opens its résumé line.">
+      <li><a href="#ge-agent" data-open><span class="n">6 mo → 5 days</span><span class="l">workflow time with a long-horizon agent</span></a></li>
+      <li><a href="#ge-rag" data-open><span class="n">95%</span><span class="l">correct, production RAG assistant</span></a></li>
+      <li><a href="#ge-classify" data-open><span class="n">90%+ vs 73%</span><span class="l">agent vs human reviewers</span></a></li>
+      <li><a href="#ge-feature" data-open><span class="n">1,500+</span><span class="l">users on a feature I own</span></a></li>
+      <li><a href="#p-draftvision" data-open><span class="n">0.81 AUC</span><span class="l">DraftVision, vs 0.60 baseline</span></a></li>
+      <li><a href="#awards" ><span class="n">3×</span><span class="l">GE Aerospace Corporate Impact Award</span></a></li>
+    </ul>
+  </div>
+</header>
+
+<div class="filters">
+  <div class="wrap">
+    <div class="chips" role="group" aria-label="Filter by skill">
+      <button type="button" class="chip" data-f="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-f="agents" aria-pressed="false">Agents &amp; MCP</button>
+      <button type="button" class="chip" data-f="rag" aria-pressed="false">RAG</button>
+      <button type="button" class="chip" data-f="eval" aria-pressed="false">Evaluation</button>
+      <button type="button" class="chip" data-f="ml" aria-pressed="false">Machine learning</button>
+      <button type="button" class="chip" data-f="vision" aria-pressed="false">Computer vision</button>
+      <button type="button" class="chip" data-f="cloud" aria-pressed="false">Cloud &amp; data</button>
+      <button type="button" class="chip" data-f="product" aria-pressed="false">Shipping to users</button>
+      <button type="button" class="chip" data-f="lead" aria-pressed="false">Teaching &amp; leading</button>
+    </div>
+    <button type="button" class="expand-all" aria-pressed="false">Expand all</button>
+  </div>
+</div>
+
+<main id="main">
+<div class="wrap">
+  <p class="filter-note" aria-live="polite"></p>
+
+  <!-- ===================== EXPERIENCE ===================== -->
+  <section id="experience" aria-labelledby="exp-h">
+    <div class="eyebrow">Where I've worked</div>
+    <h2 id="exp-h">Experience</h2>
+
+    <div class="job">
+      <div class="job-hd">
+        <img class="job-logo" src="img/ge.png" width="256" height="144" alt="GE Aerospace logo" loading="lazy">
+        <div>
+          <h3><span class="org">GE Aerospace</span> — Applied AI Engineer</h3>
+          <div class="when">Dec 2025 – Present · Cincinnati, OH · Full-time</div>
+        </div>
+      </div>
+
+      <details class="item" id="ge-mcp" data-tags="agents cloud">
+        <summary><span class="sum">Helped architect the company's <b>MCP server</b> for engineering data and built <b>7 of its 30+ tools</b>.</span><span class="tw" aria-hidden="true">+</span></summary>
+        <div class="body">
+          <p><span class="k">What it is</span>An MCP server that sits on the company's engineering data, so AI agents can query it through a fixed set of tools.</p>
+          <p><span class="k">What I did</span>Helped design the server and built seven of its tools. They span several engineering data domains and run on AWS Bedrock AgentCore.</p>
+          <p><span class="k">Who uses it</span>Other teams' agents call these tools, and so do most of the company's internal Claude Code Skills.</p>
+          <div class="tags"><span class="tag">MCP</span><span class="tag">Bedrock AgentCore</span><span class="tag">Python</span><span class="tag">AWS</span></div>
+          <div class="row-actions"><button type="button" class="ask" data-q="How did you build the MCP tools and agents?">Ask about this</button></div>
+        </div>
+      </details>
+
+      <details class="item" id="ge-agent" data-tags="agents">
+        <summary><span class="sum">Built a long-horizon agent that cut a <b>6-month workflow to 5 days</b>; earned a Corporate Impact Award.</span><span class="tw" aria-hidden="true">+</span></summary>
+        <div class="body">
+          <p><span class="k">The problem</span>A multi-step simulation workflow took about six months of manual work.</p>
+          <p><span class="k">What I did</span>With a teammate, built an agent that plans and runs multi-hour mesh-morphing jobs across simulation tools and HPC. When a step fails, it falls back to test-based checks and recovers while the job is still running, instead of starting over.</p>
+          <p><span class="k">Result</span>The workflow now takes 5 days. The project earned a GE Aerospace Corporate Impact Award.</p>
+          <div class="tags"><span class="tag">Agents</span><span class="tag">HPC</span><span class="tag">Python</span><span class="tag">Error recovery</span></div>
+          <div class="row-actions"><button type="button" class="ask" data-q="Tell me about your agentic automation work">Ask about this</button></div>
+        </div>
+      </details>
+
+      <details class="item" id="ge-rag" data-tags="rag cloud product">
+        <summary><span class="sum">Designed and own a production <b>RAG assistant</b>: <b>95% correct</b>, rework lead time cut <b>50%</b>.</span><span class="tw" aria-hidden="true">+</span></summary>
+        <div class="body">
+          <p><span class="k">What it is</span>An assistant that answers engineers' questions from engineering drawings and inspection documents.</p>
+          <p><span class="k">How I built it</span>Scoped it with the engineers who use it, then built it on AWS Bedrock, OpenSearch and S3.</p>
+          <p><span class="k">Result</span>95% correct across thousands of test-user questions, and rework lead time cut in half.</p>
+          <div class="tags"><span class="tag">RAG</span><span class="tag">Bedrock</span><span class="tag">OpenSearch</span><span class="tag">S3</span></div>
+          <div class="row-actions"><button type="button" class="ask" data-q="How does your RAG assistant work?">Ask about this</button><a class="lnk" href="https://github.com/Jkrek/rag-evaluation-lab" target="_blank" rel="noopener">Public RAG evaluation lab ↗</a></div>
+        </div>
+      </details>
+
+      <details class="item" id="ge-classify" data-tags="agents eval">
+        <summary><span class="sum">Built an agent that classifies documents by regulatory status: <b>90%+ accuracy vs 73%</b> for human reviewers.</span><span class="tw" aria-hidden="true">+</span></summary>
+        <div class="body">
+          <p><span class="k">What it does</span>Classifies software and documents by regulatory status. A memory tool lets it look up how it tagged earlier, similar documents.</p>
+          <p><span class="k">How it was measured</span>On a 500-document sample, its accuracy was above 90% at the Clopper-Pearson lower bound, a conservative interval for a small sample. Human reviewers scored 73% on the same task.</p>
+          <div class="tags"><span class="tag">Agents</span><span class="tag">Memory tools</span><span class="tag">Statistical validation</span></div>
+          <div class="row-actions"><button type="button" class="ask" data-q="How do you evaluate your AI agents?">Ask about this</button></div>
+        </div>
+      </details>
+
+      <details class="item" id="ge-eval" data-tags="eval rag">
+        <summary><span class="sum">Run every prompt, model and retrieval change through <b>version-controlled regression tests</b>.</span><span class="tw" aria-hidden="true">+</span></summary>
+        <div class="body">
+          <p><span class="k">How</span>The RAG assistant and the classifier both run against fixed, version-controlled test sets with automated grading for retrieval accuracy, faithfulness and classification.</p>
+          <p><span class="k">Why it matters</span>Any change to a prompt, model or retriever reruns the suite before it ships. Those results are what let us move to a smaller, faster and cheaper model with confidence.</p>
+          <div class="tags"><span class="tag">LLM evaluation</span><span class="tag">Regression testing</span><span class="tag">Faithfulness</span></div>
+          <div class="row-actions"><button type="button" class="ask" data-q="How do you check retrieval and answers in RAG?">Ask about this</button></div>
+        </div>
+      </details>
+
+      <details class="item" id="ge-feature" data-tags="product cloud">
+        <summary><span class="sum">Built and own a process-control feature with <b>1,500+ users</b> and <b>300+ tests</b> in CI/CD.</span><span class="tw" aria-hidden="true">+</span></summary>
+        <div class="body">
+          <p><span class="k">What it is</span>A feature in the company's AI assistant that helps manufacturing teams tell whether a process is in control.</p>
+          <p><span class="k">Stack</span>Python, SQL, AWS Lambda and Vue, with 300+ tests running in CI/CD.</p>
+          <p><span class="k">Running it</span>I run agents in production with logging, tracing and monitoring, and have fixed production failures from them.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Lambda</span><span class="tag">Vue</span><span class="tag">CI/CD</span></div>
+          <div class="row-actions"><button type="button" class="ask" data-q="What production tools do you own and how many users?">Ask about this</button></div>
+        </div>
+      </details>
+
+      <details class="item" id="ge-teach" data-tags="lead agents">
+        <summary><span class="sum">Onboarded <b>30+ engineers</b> to Claude Code and presented agentic workflows to <b>200+ engineers and executives</b>.</span><span class="tw" aria-hidden="true">+</span></summary>
+        <div class="body">
+          <p><span class="k">Building</span>Wrote Claude Code Skills, sub-agents and plugins used across the company, including its most-used Skill.</p>
+          <p><span class="k">Teaching</span>Worked on site with shop engineers and ran hackathons where they designed agents for their own domains, connected to simulation tools and HPC.</p>
+          <div class="tags"><span class="tag">Claude Code</span><span class="tag">Skills</span><span class="tag">Workshops</span><span class="tag">Hackathons</span></div>
+          <div class="row-actions"><button type="button" class="ask" data-q="How do you onboard engineers to Claude Code?">Ask about this</button></div>
+        </div>
+      </details>
+    </div>
+
+    <div class="job">
+      <div class="job-hd">
+        <img class="job-logo" src="img/pg.png" width="320" height="148" alt="P&amp;G logo" loading="lazy">
+        <div>
+          <h3><span class="org">P&amp;G Digital Accelerator</span> — Data Science Intern</h3>
+          <div class="when">Aug 2025 – Dec 2025 · Cincinnati, OH</div>
+        </div>
+      </div>
+
+      <details class="item" id="pg-vision" data-tags="vision ml">
+        <summary><span class="sum">Built a computer-vision pipeline that made KPI prediction <b>30% faster</b> and cut downtime <b>15%</b>.</span><span class="tw" aria-hidden="true">+</span></summary>
+        <div class="body">
+          <p><span class="k">What I did</span>Turned production-line video into inputs for a surrogate neural network running inside Plant Simulation, so the line's KPIs could be predicted without running the full simulation.</p>
+          <p><span class="k">Result</span>KPI prediction 30% faster. The 15% downtime reduction was measured on the line, not in simulation.</p>
+          <div class="tags"><span class="tag">Computer vision</span><span class="tag">Surrogate models</span><span class="tag">Plant Simulation</span></div>
+          <div class="row-actions"><button type="button" class="ask" data-q="What did you do at P&amp;G?">Ask about this</button></div>
+        </div>
+      </details>
+
+      <details class="item" id="pg-heeds" data-tags="cloud">
+        <summary><span class="sum">Connected HEEDS and JMP to cut manual simulation setup <b>50%</b>.</span><span class="tw" aria-hidden="true">+</span></summary>
+        <div class="body">
+          <p>Integrated two engineering tools so simulation runs and design-space exploration were set up automatically instead of by hand.</p>
+          <div class="tags"><span class="tag">HEEDS</span><span class="tag">JMP</span><span class="tag">Automation</span></div>
+          <div class="row-actions"><button type="button" class="ask" data-q="What did you do at P&amp;G?">Ask about this</button></div>
+        </div>
+      </details>
+
+      <details class="item" id="pg-agents" data-tags="agents">
+        <summary><span class="sum">AI-agent workflows that saved <b>~10 hours a week</b> and lifted throughput <b>18%</b>.</span><span class="tw" aria-hidden="true">+</span></summary>
+        <div class="body">
+          <p>Agent-driven simulation workflows that took repetitive setup and analysis off the team's plate.</p>
+          <div class="tags"><span class="tag">Agents</span><span class="tag">Simulation</span></div>
+          <div class="row-actions"><button type="button" class="ask" data-q="What did you do at P&amp;G?">Ask about this</button></div>
+        </div>
+      </details>
+    </div>
+
+    <div class="job">
+      <div class="job-hd">
+        <img class="job-logo" src="img/tql.png" width="256" height="103" alt="TQL logo" loading="lazy">
+        <div>
+          <h3><span class="org">TQL</span> — Data Science &amp; Analytics Intern</h3>
+          <div class="when">Jan 2025 – Aug 2025 · Cincinnati, OH</div>
+        </div>
+      </div>
+
+      <details class="item" id="tql-pricing" data-tags="ml cloud product">
+        <summary><span class="sum">Fine-tuned a real-time <b>XGBoost pricing model</b>, cutting error <b>8%</b> (relative).</span><span class="tw" aria-hidden="true">+</span></summary>
+        <div class="body">
+          <p><span class="k">What it is</span>A production model that reads a live Kafka feed and serves rate recommendations in real time.</p>
+          <p><span class="k">Who uses it</span>Brokers use its output when they quote loads to customers.</p>
+          <div class="tags"><span class="tag">XGBoost</span><span class="tag">Kafka</span><span class="tag">Python</span></div>
+          <div class="row-actions"><button type="button" class="ask" data-q="What did you do at TQL?">Ask about this</button></div>
+        </div>
+      </details>
+
+      <details class="item" id="tql-data" data-tags="cloud">
+        <summary><span class="sum">Migrated legacy workflows to <b>Databricks on Azure</b> and built a Power BI dashboard Sales VPs use for coaching.</span><span class="tw" aria-hidden="true">+</span></summary>
+        <div class="body">
+          <div class="tags"><span class="tag">Databricks</span><span class="tag">Azure</span><span class="tag">Power BI</span><span class="tag">SQL</span></div>
+          <div class="row-actions"><button type="button" class="ask" data-q="What did you do at TQL?">Ask about this</button></div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===================== PROJECTS ===================== -->
+  <section id="projects" aria-labelledby="proj-h">
+    <div class="eyebrow">What I've built</div>
+    <h2 id="proj-h">Projects</h2>
+
+    <details class="item" id="p-draftvision" data-tags="ml product cloud">
+      <summary><span class="sum"><b>DraftVision</b>: predicts NFL success for college players at <b>0.81 AUC</b>, vs 0.60 for a rules-based baseline.</span><span class="tw" aria-hidden="true">+</span></summary>
+      <div class="body">
+        <img class="fig" src="img/draftvision.webp" width="760" height="475" alt="DraftVision prospect leaderboard" loading="lazy">
+        <p><span class="k">Question</span>How well can college performance predict an NFL career?</p>
+        <p><span class="k">Result</span>0.81 AUC on two held-out draft classes, versus 0.60 for a rules-based baseline and 0.64 for the previous model. 65% draft-grade accuracy across 733 players from the 2019 and 2020 drafts. Live predictions cover 15,000 college players.</p>
+        <p><span class="k">How it stays current</span>A multi-agent pipeline takes in new player and team performances and updates the predictions.</p>
+        <div class="tags"><span class="tag">XGBoost</span><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">React</span><span class="tag">Auth0</span><span class="tag">Docker</span><span class="tag">Fly.io</span></div>
+        <div class="row-actions"><button type="button" class="ask" data-q="Tell me about DraftVision">Ask about this</button><a class="lnk" href="https://draft.jkrek.com" target="_blank" rel="noopener">Open draft.jkrek.com ↗</a><a class="lnk" href="https://draft.jkrek.com/backtest" target="_blank" rel="noopener">See the backtest ↗</a></div>
+      </div>
+    </details>
+
+    <details class="item" id="p-quantum" data-tags="ml">
+      <summary><span class="sum"><b>Quantum Macro Portfolio Optimizer</b>: raised QAOA's chance of finding the optimal portfolio from <b>5% to 41%</b>.</span><span class="tw" aria-hidden="true">+</span></summary>
+      <div class="body">
+        <img class="fig" src="img/work/quantum-hero.webp" width="1400" height="644" alt="Bar chart: probability of sampling the optimal portfolio rises from 5% to 41%" loading="lazy">
+        <p><span class="k">What it does</span>Reads macro data, detects the economic regime with a hidden Markov model, and picks a portfolio, solved both by QAOA in Qiskit and by classical solvers side by side.</p>
+        <p><span class="k">Results</span>A constraint-preserving mixer and a CVaR objective raised the optimal-portfolio sample rate 8×, from 5% to 41%, in simulation. Never shown recession dates, the regime model placed all 36 NBER recession months in its Inflationary or Stress regimes. 118 tests cover the project.</p>
+        <div class="tags"><span class="tag">Qiskit</span><span class="tag">QAOA</span><span class="tag">QUBO</span><span class="tag">HMM</span></div>
+        <div class="row-actions"><a class="lnk" href="https://github.com/Jkrek/quantum-macro-portfolio" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+      </div>
+    </details>
+
+    <details class="item" id="p-fog" data-tags="vision ml eval">
+      <summary><span class="sum"><b>Synthetic Fog, Real Fog</b>: tested whether detector robustness on synthetic fog carries over to real fog.</span><span class="tw" aria-hidden="true">+</span></summary>
+      <div class="body">
+        <img class="fig" src="img/work/fog-severity.webp" width="1400" height="568" alt="AP against synthetic fog severity for four detectors" loading="lazy" style="background:#fff">
+        <p><span class="k">Findings</span>Four detectors kept the same ranking on clean, synthetic-fog and real-fog images, but the robustness gap did not transfer: on real fog all four kept only 65–67% of their clean score.</p>
+        <p><span class="k">What helped</span>Fine-tuning YOLOv8s with half its training images fogged added 1.6 AP on real fog (95% interval 0.5 to 2.8), at a cost of 0.5 AP on clean images.</p>
+        <div class="tags"><span class="tag">PyTorch</span><span class="tag">YOLO</span><span class="tag">Robustness</span></div>
+        <div class="row-actions"><a class="lnk" href="https://github.com/Jkrek/synthetic-fog-real-fog" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+      </div>
+    </details>
+
+    <details class="item" id="p-defect" data-tags="vision ml">
+      <summary><span class="sum"><b>Industrial Defect Inspection</b>: <b>0.993 AUROC</b> on MVTec bottles and 0.986 on hazelnuts.</span><span class="tw" aria-hidden="true">+</span></summary>
+      <div class="body">
+        <img class="fig" src="img/work/defect-2.webp" width="900" height="350" alt="Panel with a visible scratch flagged for review, with its heatmap" loading="lazy">
+        <p><span class="k">Question</span>How small a scratch can a detector trained only on normal parts catch?</p>
+        <p><span class="k">Honest result</span>A PatchCore variant ranked defects well, but at a threshold set from 20 calibration images it missed 14 of 70 defective hazelnuts and 1 of 63 bottles. A threshold picked on a small sample needs more validation before it is trusted.</p>
+        <div class="tags"><span class="tag">PatchCore</span><span class="tag">Anomaly detection</span><span class="tag">Docker</span></div>
+        <div class="row-actions"><a class="lnk" href="https://github.com/Jkrek/industrial-defect-inspection" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+      </div>
+    </details>
+
+    <details class="item" id="p-rag" data-tags="rag eval">
+      <summary><span class="sum"><b>RAG Evaluation Lab</b>: traces a wrong answer back to retrieval or to generation.</span><span class="tw" aria-hidden="true">+</span></summary>
+      <div class="body">
+        <img class="fig" src="img/work/rag-3.webp" width="900" height="350" alt="A two-source question where both sources are retrieved but only one is quoted" loading="lazy">
+        <p><span class="k">Why</span>When a RAG answer is wrong, the fix depends on whether the retriever missed the evidence or the generator left it out. This suite checks the two separately.</p>
+        <p><span class="k">Results</span>On 100 SQuAD questions over 500 passages, BM25 and hybrid search both found the source in the top two 87% of the time, and FLAN-T5 Small answered exactly 50% of the time.</p>
+        <div class="tags"><span class="tag">BM25</span><span class="tag">Hybrid search</span><span class="tag">Python</span></div>
+        <div class="row-actions"><button type="button" class="ask" data-q="How do you check retrieval and answers in RAG?">Ask about this</button><a class="lnk" href="https://github.com/Jkrek/rag-evaluation-lab" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+      </div>
+    </details>
+
+    <details class="item" id="p-rl" data-tags="ml eval">
+      <summary><span class="sum"><b>RL Football Play Caller</b>: a DQN trained on <b>34,902 real plays</b>, and an honest look at where it lost.</span><span class="tw" aria-hidden="true">+</span></summary>
+      <div class="body">
+        <img class="fig" src="img/work/playcaller-poster.webp" width="776" height="232" alt="A simulated drive from the training run" loading="lazy">
+        <p><span class="k">Question</span>When is a field goal worth more than going for a first down?</p>
+        <p><span class="k">Honest result</span>Over the same 1,000 seeds, a simple situational rule put points on the board in 64.1% of drives versus 51.5% for the trained DQN. The DQN was rewarded for first downs and touchdowns; the rule takes field goals when in range. The gap is about what the reward measures.</p>
+        <div class="tags"><span class="tag">DQN</span><span class="tag">PyTorch</span><span class="tag">Gymnasium</span></div>
+        <div class="row-actions"><button type="button" class="ask" data-q="Tell me about the reinforcement learning play caller">Ask about this</button><a class="lnk" href="https://github.com/Jkrek/rl-football-play-caller" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ===================== SKILLS ===================== -->
+  <section id="skills" aria-labelledby="skills-h">
+    <div class="eyebrow">Toolkit</div>
+    <h2 id="skills-h">Skills</h2>
+    <div class="skills card">
+      <div class="grp"><span class="gk">AI agents</span><span class="gv"><span>MCP servers and tools</span><span>AWS Bedrock AgentCore</span><span>Claude Code (Skills, sub-agents, plugins)</span><span>RAG</span><span>LLM evaluation</span></span></div>
+      <div class="grp"><span class="gk">ML</span><span class="gv"><span>PyTorch</span><span>XGBoost</span><span>CatBoost</span><span>Computer vision</span><span>Reinforcement learning</span></span></div>
+      <div class="grp"><span class="gk">Languages</span><span class="gv"><span>Python</span><span>SQL</span><span>TypeScript</span><span>JavaScript</span><span>C++</span><span>R</span></span></div>
+      <div class="grp"><span class="gk">Cloud &amp; tools</span><span class="gv"><span>AWS (Bedrock, Lambda, S3, OpenSearch)</span><span>Docker</span><span>CI/CD</span><span>Git</span><span>Kafka</span><span>Databricks</span><span>Azure</span></span></div>
+    </div>
+  </section>
+
+  <!-- ===================== EDUCATION + AWARDS ===================== -->
+  <section id="awards" aria-labelledby="ed-h">
+    <div class="eyebrow">Background</div>
+    <h2 id="ed-h">Education &amp; awards</h2>
+    <div class="grid2">
+      <div class="card"><div class="t">University of Cincinnati</div><div class="s">B.S. Computer Science, minor in Statistics · Expected April 2027</div></div>
+      <div class="card"><div class="t">3× GE Aerospace Corporate Impact Award</div><div class="s">2026</div></div>
+      <div class="card"><div class="t">AWS Certified AI Practitioner · AWS Certified Cloud Practitioner</div><div class="s">2025</div></div>
+      <div class="card"><div class="t">Machine Learning Specialization (Stanford / DeepLearning.AI) · Google Advanced Data Analytics</div><div class="s">2024 – 2025</div></div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Jared Krekeler · <a href="index.html">Back to the portfolio</a></span>
+    <span class="mono">Print this page for a clean copy, or <a href="Krekeler_Jared_Resume.pdf" target="_blank" rel="noopener">download the PDF</a>.</span>
+  </div>
+</footer>
+
+<button id="askme-fab" type="button" aria-expanded="false" aria-controls="askme-dock">💬 Ask my résumé</button>
+<div id="askme-dock" role="dialog" aria-label="Ask my résumé"><div id="askme-mount"></div></div>
+
+<script src="./ask.js?v=20261219"></script>
+<script>
+(function () {
+  'use strict';
+  var items = [].slice.call(document.querySelectorAll('.item'));
+  var chips = [].slice.call(document.querySelectorAll('.chip'));
+  var note = document.querySelector('.filter-note');
+  var expandBtn = document.querySelector('.expand-all');
+  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- skill counts on each chip
+  chips.forEach(function (c) {
+    var f = c.dataset.f, n = f === 'all' ? items.length : items.filter(function (i) { return (' ' + i.dataset.tags + ' ').indexOf(' ' + f + ' ') > -1; }).length;
+    var s = document.createElement('span'); s.className = 'c'; s.textContent = n; c.appendChild(s);
+  });
+
+  // ---- filter: matching lines are highlighted, the rest fade but stay readable
+  function setFilter(f, fromHash) {
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.f === f)); });
+    var hits = 0;
+    items.forEach(function (i) {
+      var on = f === 'all' || (' ' + i.dataset.tags + ' ').indexOf(' ' + f + ' ') > -1;
+      i.classList.toggle('dim', !on);
+      i.classList.toggle('hit', on && f !== 'all');
+      if (on) hits++;
+    });
+    if (f === 'all') { note.textContent = ''; }
+    else {
+      var label = chips.filter(function (c) { return c.dataset.f === f; })[0];
+      note.textContent = hits + ' of ' + items.length + ' lines involve ' + label.firstChild.textContent.trim() + '.';
+    }
+    if (!fromHash) {
+      try { history.replaceState(null, '', f === 'all' ? location.pathname : '#skill=' + f); } catch (e) {}
+    }
+  }
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      var f = c.getAttribute('aria-pressed') === 'true' && c.dataset.f !== 'all' ? 'all' : c.dataset.f;
+      setFilter(f);
+      if (f !== 'all') {
+        var first = items.filter(function (i) { return !i.classList.contains('dim'); })[0];
+        if (first) first.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // ---- expand / collapse all
+  function syncExpand() {
+    var all = items.every(function (i) { return i.open; });
+    expandBtn.textContent = all ? 'Collapse all' : 'Expand all';
+    expandBtn.setAttribute('aria-pressed', String(all));
+  }
+  expandBtn.addEventListener('click', function () {
+    var open = expandBtn.getAttribute('aria-pressed') !== 'true';
+    items.forEach(function (i) { i.open = open; });
+    syncExpand();
+  });
+  items.forEach(function (i) {
+    i.addEventListener('toggle', function () {
+      syncExpand();
+      if (i.open) { try { history.replaceState(null, '', '#' + i.id); } catch (e) {} }
+    });
+  });
+
+  // ---- open a line by id (impact tiles and shared links)
+  function openItem(id) {
+    var el = document.getElementById(id);
+    if (!el || !el.classList.contains('item')) return false;
+    el.open = true;
+    el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+    var s = el.querySelector('summary'); if (s) s.focus({ preventScroll: true });
+    return true;
+  }
+  document.querySelectorAll('[data-open]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href').slice(1);
+      if (openItem(id)) e.preventDefault();
+    });
+  });
+  function fromHash() {
+    var h = decodeURIComponent(location.hash.slice(1));
+    if (!h) return;
+    if (h.indexOf('skill=') === 0) setFilter(h.slice(6), true);
+    else openItem(h);
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+
+  // ---- printing shows every line
+  window.addEventListener('beforeprint', function () { items.forEach(function (i) { i.dataset.was = i.open ? '1' : ''; i.open = true; }); });
+  window.addEventListener('afterprint', function () { items.forEach(function (i) { i.open = !!i.dataset.was; }); });
+
+  // ---- chat: the floating button, plus "Ask about this" on every line
+  var fab = document.getElementById('askme-fab'), dock = document.getElementById('askme-dock'), api = null;
+  function mount() { if (!api && window.initAskMe) api = initAskMe(document.getElementById('askme-mount')); return api; }
+  function setOpen(open) {
+    if (open) mount();
+    dock.classList.toggle('open', open);
+    fab.textContent = open ? '✕ Close' : '💬 Ask my résumé';
+    fab.setAttribute('aria-expanded', String(open));
+  }
+  fab.addEventListener('click', function () {
+    var open = !dock.classList.contains('open');
+    setOpen(open);
+    if (open) { var inp = dock.querySelector('input'); if (inp) inp.focus(); }
+  });
+  document.querySelectorAll('.ask').forEach(function (b) {
+    b.addEventListener('click', function () {
+      setOpen(true);
+      if (api) api.ask(b.dataset.q);
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && dock.classList.contains('open')) { setOpen(false); fab.focus(); }
+  });
+})();
+</script>
+</body>
+</html>

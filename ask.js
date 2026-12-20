@@ -52,6 +52,12 @@
         "I helped architect an MCP server over engineering data and built 7 of its 30+ tools. With a teammate I built a long-horizon agent that runs multi-hour simulation jobs on HPC and recovers when a step fails. It cut a 6-month workflow to 5 days.",
     },
     {
+      id: 'eval',
+      keywords: ['evaluate', 'evaluation', 'evaluating', 'eval', 'evals', 'test', 'tests', 'testing', 'regression', 'accuracy', 'classify', 'classifier', 'classification', 'regulatory', 'faithfulness', 'measure', 'validate'],
+      answer:
+        "I evaluate agents and RAG like production software: fixed, version-controlled test sets with automated grading for retrieval accuracy, faithfulness and classification, rerun on every prompt, model or retrieval change. A document-classification agent I built scored above 90% on a 500-document sample (Clopper-Pearson lower bound), versus 73% for human reviewers, and those test results let us move to a smaller, faster and cheaper model.",
+    },
+    {
       id: 'tools',
       keywords: ['production', 'users', 'tool', 'spc', 'process', 'sentry', 'monitoring', 'adoption', 'claude', 'onboard', 'mentor'],
       answer:
@@ -302,7 +308,7 @@
     function relatedChips(related) {
       const map = { ge: 'GE Aerospace work', draftvision: 'DraftVision', skills: 'Skills',
         contact: 'Contact', awards: 'Awards', tql: 'TQL', pg: 'P&G', looking: 'Roles I want',
-        toolkit: 'RAG toolkit', agents: 'Agentic automation', rl: 'RL play caller', projects: 'Projects',
+        toolkit: 'RAG toolkit', agents: 'Agentic automation', eval: 'How I evaluate', tools: 'Production tools', rl: 'RL play caller', projects: 'Projects',
         education: 'Education', certs: 'Certifications', about: 'About me', why: 'Why hire me' };
       return (related || []).filter(Boolean).map((e) => ({ label: map[e.id] || e.id, q: 'tell me about ' + e.id }));
     }

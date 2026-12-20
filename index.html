@@ -67,13 +67,8 @@ h2,h3{margin-block:0}
 .shots-toggle{flex:0 0 auto;font-family:'JetBrains Mono',monospace;font-size:11px;color:#9aa3c7;background:none;border:1px solid rgba(37,44,73,.9);border-radius:6px;padding:3px 8px;cursor:pointer}
 .shots-toggle:hover{color:#eef1ff;border-color:#22d3ee}
 
-/* Hero avatar: two portraits stacked in a circle; hover previews the helmet, click or tap keeps it. */
-.me-avatar{position:relative;display:block;width:112px;height:112px;padding:0;margin:0 0 22px;border-radius:50%;border:2px solid #05060d;background:#0c1420;cursor:pointer;overflow:hidden;box-shadow:0 0 0 2px #22d3ee,0 0 0 4px rgba(139,92,246,.55),0 10px 40px rgba(34,211,238,.25);transition:transform .15s ease-out}
-.me-avatar:active{transform:scale(.96)}
-.me-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .22s ease-out}
-.me-avatar .helm{opacity:0}
-.me-avatar[aria-pressed="true"] .helm{opacity:1}
-@media (hover:hover){.me-avatar:hover .helm{opacity:1}.me-avatar[aria-pressed="true"]:hover .helm{opacity:0}}
+/* Hero avatar */
+.me-avatar{display:block;width:112px;height:112px;margin:0 0 22px;border-radius:50%;object-fit:cover;border:2px solid #05060d;background:#0c1420;box-shadow:0 0 0 2px #22d3ee,0 0 0 4px rgba(139,92,246,.55),0 10px 40px rgba(34,211,238,.25)}
 @media(max-width:760px){.me-avatar{width:92px;height:92px;margin-bottom:18px}}
 
 /* Phone nav: the seven desktop links need ~600px, so below 820px they collapse into a menu. */
@@ -136,10 +131,10 @@ h2,h3{margin-block:0}
       <button type="button" onClick="{{ onReplay }}" title="Replay the intro" style="background:none;border:none;padding:0;color:#9aa3c7;font-family:'Inter',sans-serif;font-size:14px;cursor:pointer;transition:color .2s" style-hover="color:#eef1ff">↺ Intro</button>
       <a href="https://draft.jkrek.com" target="_blank" rel="noopener" style="color:#9aa3c7;transition:color .2s" style-hover="color:#eef1ff">DraftVision ↗</a>
       <a href="coursework.html" style="color:#9aa3c7;transition:color .2s" style-hover="color:#eef1ff">Coursework</a>
-      <a href="Krekeler_Jared_Resume.pdf" target="_blank" rel="noopener" style="color:#22d3ee;transition:color .2s" style-hover="color:#eef1ff">Résumé ↗</a>
+      <a href="resume.html" style="color:#22d3ee;transition:color .2s" style-hover="color:#eef1ff">Résumé</a>
     </div>
     <div style="display:flex;align-items:center;gap:14px">
-      <a class="nav-resume-sm" href="Krekeler_Jared_Resume.pdf" target="_blank" rel="noopener" style="color:#22d3ee;font-size:14px;font-weight:600;min-height:40px;align-items:center">Résumé ↗</a>
+      <a class="nav-resume-sm" href="resume.html" style="color:#22d3ee;font-size:14px;font-weight:600;min-height:40px;align-items:center">Résumé</a>
       <details class="nav-menu">
         <summary>Menu <span aria-hidden="true">☰</span></summary>
         <div class="nav-panel">
@@ -158,10 +153,7 @@ h2,h3{margin-block:0}
 <main id="main">
 <header id="top" class="hero" data-screen-label="Hero" style="padding:110px 0 80px;position:relative">
   <div style="max-width:1080px;margin:0 auto;padding:0 24px">
-    <button type="button" class="me-avatar" aria-pressed="false" aria-label="Illustrated avatar of Jared. Press to put the helmet on.">
-      <img class="face" src="img/avatar.webp" width="200" height="200" alt="" decoding="async" />
-      <img class="helm" src="img/avatar-helmet.webp" width="200" height="200" alt="" decoding="async" />
-    </button>
+    <img class="me-avatar" src="img/avatar.webp" width="200" height="200" alt="Illustrated avatar of Jared Krekeler" decoding="async" />
     <div style="display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:500;color:#c3cbe0;border:1px solid rgba(37,44,73,.9);border-radius:999px;padding:9px 20px;margin-bottom:26px;background:rgba(11,13,23,.4);backdrop-filter:blur(6px)">
       <span style="width:8px;height:8px;border-radius:50%;background:#a3e635;box-shadow:0 0 12px #a3e635;animation:pulse 2s infinite"></span>
       Applied AI Engineer @ GE Aerospace
@@ -522,7 +514,6 @@ class Component extends DCLogic {
     this.setupTilt();
     this.setupGitHub();
     this.setupShots();
-    this.setupAvatar();
     const yr = document.getElementById('yr');
     if (yr) yr.textContent = new Date().getFullYear();
   }
@@ -1040,17 +1031,6 @@ class Component extends DCLogic {
         c.style.transform = `perspective(800px) rotateX(${((y / r.height) - 0.5) * -4}deg) rotateY(${((x / r.width) - 0.5) * 4}deg)`;
       });
       c.addEventListener('mouseleave', () => { c.style.transform = 'none'; });
-    });
-  }
-
-  // ---------- hero avatar ----------
-  setupAvatar() {
-    const b = document.querySelector('.me-avatar');
-    if (!b) return;
-    b.addEventListener('click', () => {
-      const on = b.getAttribute('aria-pressed') !== 'true';
-      b.setAttribute('aria-pressed', String(on));
-      b.setAttribute('aria-label', on ? 'Illustrated avatar of Jared, helmet on. Press to take it off.' : 'Illustrated avatar of Jared. Press to put the helmet on.');
     });
   }
 
