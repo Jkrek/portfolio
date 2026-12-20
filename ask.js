@@ -31,7 +31,7 @@
       id: 'ge',
       keywords: ['ge', 'aerospace', 'current', 'job', 'work', 'metrology', 'applied', 'ai', 'engineer', 'intern', 'fulltime', 'full', 'title', 'position', 'now'],
       answer:
-        "I\u2019m an Applied AI Engineer at GE Aerospace. I joined as an intern in December 2025 and now work there full-time. I build agents, MCP tools and RAG assistants for engineers: one agent cut a 6-month workflow to 5 days, and a process-control feature I built has 1,500+ users.",
+        "I\u2019m a full-time Applied AI Engineer at GE Aerospace, where I\u2019ve worked since December 2025. I build agents, MCP tools and RAG assistants for engineers: one agent cut a 6-month workflow to 5 days, and a process-control feature I built has 1,500+ users.",
     },
     {
       id: 'awards',
