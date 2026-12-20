@@ -173,6 +173,7 @@
 
     function frame(now) {
       if (!running) return;
+      if (document.documentElement.dataset.theme === 'light') { running = false; return; }  // the light theme uses fluid.js
       const t = (now - start) / 1000;
       mouse.x += (mouse.tx - mouse.x) * 0.05;
       mouse.y += (mouse.ty - mouse.y) * 0.05;
@@ -199,6 +200,10 @@
       else if (!reduced && !running) { running = true; raf = requestAnimationFrame(frame); }
     };
     document.addEventListener('visibilitychange', onVis);
+    const onTheme = () => {
+      if (document.documentElement.dataset.theme !== 'light' && !reduced && !running && !document.hidden) { running = true; raf = requestAnimationFrame(frame); }
+    };
+    addEventListener('jk-theme', onTheme);
 
     return {
       destroy() {
