@@ -12,8 +12,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>
-/* Theme: the visitor's saved choice, else their system setting. */
-(function(){var t;try{t=localStorage.getItem('jk_theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.dataset.theme=t})();
+/* Theme: light unless the visitor has chosen dark. */
+(function(){var t;try{t=localStorage.getItem('jk_theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='light'}document.documentElement.dataset.theme=t})();
 </script>
 <style>
   :root{
@@ -102,9 +102,9 @@
   footer{margin-top:56px; text-align:center; color:var(--muted); font-size:13px; font-family:'JetBrains Mono',monospace}
   footer a{color:var(--cyan); text-decoration:none}
 </style>
-<link rel="stylesheet" href="./coursework-theme.css?v=20261221">
-<script defer src="./fluid.js?v=20261221"></script>
-<script defer src="./site.js?v=20261221"></script>
+<link rel="stylesheet" href="./coursework-theme.css?v=20261221b">
+<script defer src="./fluid.js?v=20261221b"></script>
+<script defer src="./site.js?v=20261221b"></script>
 </head>
 <body>
 <canvas id="fluid-bg" aria-hidden="true"></canvas>
