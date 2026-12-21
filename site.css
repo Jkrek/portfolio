@@ -31,7 +31,7 @@
   --lift:none;
   --fig-bg:#0c1420;
   --display:'Space Grotesk',system-ui,sans-serif;
-  --text:'Inter',system-ui,sans-serif;
+  --text:'Figtree','Inter',system-ui,sans-serif;   /* rounder and more open than Inter: easier going for paragraphs */
   --mono:'JetBrains Mono',ui-monospace,monospace;
 }
 html[data-theme="light"]{
@@ -368,12 +368,48 @@ html[data-theme="light"] .home header.hero .wrap::before{
   content:"";position:absolute;z-index:-1;inset:-56px -8vw -24px -8vw;pointer-events:none;
   background:
     radial-gradient(ellipse 62% 78% at 30% 46%,rgba(246,246,245,.94) 0%,rgba(246,246,245,.86) 42%,rgba(246,246,245,.5) 68%,rgba(246,246,245,0) 100%);
+  /* The ellipse is taller than this box, so without a fade its top and bottom
+     edges showed as a faint pale line when the page scrolled. */
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 78%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 78%,transparent 100%);
 }
 html[data-theme="light"] .home .lede{color:var(--body);font-weight:450}
 html[data-theme="light"] .home .tagline b{color:#9a3412}
 html[data-theme="light"] .home .impact .l{color:var(--body)}
 @media(max-width:700px){
-  html[data-theme="light"] .home header.hero .wrap::before{inset:-40px 0 -16px 0;background:rgba(246,246,245,.86)}
+  html[data-theme="light"] .home header.hero .wrap::before{inset:-40px -20px -40px -20px;background:rgba(246,246,245,.86)}
 }
 /* the wash is wider than the text column on purpose; keep it from widening the page */
 html[data-theme="light"] .home header.hero{overflow-x:clip}
+
+/* ── Front page reading sizes ────────────────────────────────────────────────
+   The detail text on the home page (intro, project notes, experience points,
+   About) was 15–17px, with 11–12px captions. It is larger throughout, and the
+   small captions use the text face instead of the monospace one. */
+.home .pill{font-size:16px}
+.home .lede{font-size:clamp(18px,1.6vw,20px);line-height:1.6;max-width:640px}
+.home .impact .n{font-size:26px}
+.home .impact .l{font-size:14.5px;line-height:1.4}
+.home .section-note{font-size:18px}
+.home .proj h3{font-size:23px}
+.home .proj p{font-size:17.5px;line-height:1.62}
+.home .proj .links{font-size:15.5px}
+.home .tag{font-size:12.5px;padding:3px 8px}
+.home .shots-cap,.home .gh-meta,.home .when{font-family:var(--text)}
+.home .shots-cap{font-size:14px}
+.home .gh-meta{font-size:13px}
+.home .when{font-size:14.5px}
+.home .job h3{font-size:21px}
+.home .points{font-size:17.5px;line-height:1.62}
+.home .points li{margin-bottom:8px}
+.home .more{font-size:16px}
+.home .about-text p{font-size:18.5px;line-height:1.65}
+.home .cert-list{font-size:16px}
+.home footer.contact p{font-size:18px}
+.home .btn.big{font-size:16px}
+@media(max-width:700px){
+  .home .proj p,.home .points{font-size:17px}
+  .home .about-text p{font-size:17.5px}
+  .home .impact .n{font-size:22px}
+  .home .impact .l{font-size:13.5px}
+}
