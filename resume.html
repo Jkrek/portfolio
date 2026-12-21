@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./site.css?v=20261221f">
+<link rel="stylesheet" href="./site.css?v=20261221g">
 <script defer src="./fluid.js?v=20261221b"></script>
 <script defer src="./ask.js?v=20261221b"></script>
 <script defer src="./site.js?v=20261221f"></script>
@@ -331,7 +331,7 @@
     <details class="item" id="p-rl" data-tags="ml eval">
       <summary><span class="sum"><b>RL Football Play Caller</b>: a DQN trained on <b>34,902 real plays</b>, and an honest look at where it lost.</span><span class="tw" aria-hidden="true">+</span></summary>
       <div class="body">
-        <img class="fig" src="img/work/playcaller-poster.webp" width="776" height="232" alt="A simulated drive from the training run" loading="lazy">
+        <img class="fig" src="img/work/playcaller-3d-poster.webp" width="720" height="380" alt="A frame from the 3D drive replay: the offense lined up at midfield, with the agent's expected reward for each of the five plays listed beside the field" loading="lazy">
         <p><span class="k">Question</span>When is a field goal worth more than going for a first down?</p>
         <p><span class="k">Honest result</span>Over the same 1,000 seeds, a simple situational rule put points on the board in 64.1% of drives versus 51.5% for the trained DQN. The DQN was rewarded for first downs and touchdowns; the rule takes field goals when in range. The gap is about what the reward measures.</p>
         <div class="tags"><span class="tag">DQN</span><span class="tag">PyTorch</span><span class="tag">Gymnasium</span></div>
