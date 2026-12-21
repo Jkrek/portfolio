@@ -79,30 +79,60 @@
   });
 
   // ---------- figure viewers ----------
+  // Panels move on their own only while they are on screen, never when the
+  // visitor has asked for reduced motion, and never again once the visitor
+  // has taken control of that panel.
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function whenVisible(el, fn) {
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (es) { fn(es[0].isIntersecting); }, { threshold: 0.55 }).observe(el);
+  }
+
   $$('[data-shots]').forEach(function (box) {
     var view = $('.shots-view', box), imgs = $$('img', view), dots = $$('.shots-nav button', box), cap = $('.shots-cap', box), i = 0;
+    var timer = null, visible = false, held = false, manual = false;
     function show(n) {
       i = (n + imgs.length) % imgs.length;
       imgs.forEach(function (im, k) { im.classList.toggle('on', k === i); });
       dots.forEach(function (d, k) { d.setAttribute('aria-pressed', String(k === i)); });
       if (cap) cap.textContent = imgs[i].dataset.cap || '';
     }
-    dots.forEach(function (d, k) { d.addEventListener('click', function () { show(k); }); });
+    function tick() {
+      clearTimeout(timer);
+      if (calm || manual || !visible || held || imgs.length < 2) return;
+      timer = setTimeout(function () { show(i + 1); tick(); }, 4200);
+    }
+    function takeOver() { manual = true; clearTimeout(timer); }
+    dots.forEach(function (d, k) { d.addEventListener('click', function () { takeOver(); show(k); }); });
     box.addEventListener('keydown', function (e) {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      takeOver();
       show(i + (e.key === 'ArrowRight' ? 1 : -1));
       if (dots[i]) dots[i].focus();
       e.preventDefault();
     });
+    box.addEventListener('mouseenter', function () { held = true; tick(); });
+    box.addEventListener('mouseleave', function () { held = false; tick(); });
+    box.addEventListener('focusin', function () { held = true; tick(); });
+    box.addEventListener('focusout', function () { held = false; tick(); });
+    whenVisible(box, function (on) { visible = on; tick(); });
     // charts are too small to read at card width on a phone, so a click opens the figure full size
     view.addEventListener('click', function () { window.open(imgs[i].currentSrc || imgs[i].src, '_blank', 'noopener'); });
   });
   $$('[data-clip]').forEach(function (box) {
     var v = $('video', box), btn = $('.shots-toggle', box);
     if (!v || !btn) return;
+    var stopped = false;   // the visitor pressed Pause: leave it paused
     function sync() { var on = !v.paused; btn.textContent = on ? 'Pause' : 'Play'; btn.setAttribute('aria-pressed', String(on)); }
     v.addEventListener('play', sync); v.addEventListener('pause', sync);
-    btn.addEventListener('click', function () { if (v.paused) v.play().catch(function () {}); else v.pause(); });
+    btn.addEventListener('click', function () {
+      if (v.paused) { stopped = false; v.play().catch(function () {}); } else { stopped = true; v.pause(); }
+    });
+    if (calm) return;
+    whenVisible(box, function (on) {
+      if (on && !stopped) v.play().catch(function () {});
+      else if (!on && !v.paused) v.pause();
+    });
   });
 
   // ---------- GitHub metadata ----------

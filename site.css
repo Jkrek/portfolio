@@ -413,3 +413,12 @@ html[data-theme="light"] .home header.hero{overflow-x:clip}
   .home .impact .n{font-size:22px}
   .home .impact .l{font-size:13.5px}
 }
+
+/* ── Project clips ───────────────────────────────────────────────────────────
+   Recordings of the projects running. They play only while on screen
+   (site.js) and each has a Pause button. */
+.shots-view.clip.wide{aspect-ratio:900/350}
+.shots-view.clip.dv{aspect-ratio:960/600}
+.proj.feature .shot.shots{margin:0}
+.shots-view img{transition:opacity .5s ease}
+.home .shots-toggle{font:500 13px var(--text);padding:4px 12px}
