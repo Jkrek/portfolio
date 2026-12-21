@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./site.css?v=20261221b">
+<link rel="stylesheet" href="./site.css?v=20261221d">
 <script defer src="./fluid.js?v=20261221b"></script>
 <script defer src="./nebula.js?v=20261221b"></script>
 <script defer src="./ask.js?v=20261221b"></script>
@@ -92,12 +92,13 @@
   <div class="wrap wide">
     <p class="eyebrow">Selected work</p>
     <h2 id="work-h">Projects and research</h2>
+    <p class="section-note">Why I built each one. The results and the method are a click away.</p>
     <div class="work-grid">
       <article class="proj feature">
         <div>
           <div class="tags"><span class="tag">Python</span><span class="tag">React</span><span class="tag">XGBoost</span><span class="tag">CatBoost</span><span class="tag">Docker</span></div>
           <h3>DraftVision, an NFL draft prediction platform</h3>
-          <p>DraftVision scores <b>15,000+ college prospects</b> weekly. Its XGBoost and CatBoost ensemble reached <b>0.81 ROC AUC</b> for NFL success, against 0.60 for a rules-based baseline and 0.64 for the prior model, and <b>65% draft-grade accuracy</b> across 733 players from the 2019 and 2020 drafts.</p>
+          <p>I built DraftVision to fill a gap I saw in football analytics: people who follow prospects had nowhere to go for predictions. It blends the two things I'm most passionate about, sports and machine learning, and it's the project I'm proudest of. It now grades more than 15,000 college players every week.</p>
           <div class="links"><a href="case-draftvision.html">Read the case study</a><a href="https://draft.jkrek.com" target="_blank" rel="noopener">Open draft.jkrek.com ↗</a><a href="https://draft.jkrek.com/backtest" target="_blank" rel="noopener">Explore the backtest ↗</a></div>
         </div>
         <a class="shot" href="https://draft.jkrek.com" target="_blank" rel="noopener" title="Open DraftVision">
@@ -116,7 +117,7 @@
         </div>
         <div class="tags"><span class="tag">DQN</span><span class="tag">Gymnasium</span><span class="tag">PyTorch</span></div>
         <h3>NFL play caller</h3>
-        <p>I compared a trained policy with four baselines over 1,000 simulated drives each, using 2024 NFL plays. A simple situational rule scored more often than my DQN, 64.1% against 51.5%.</p>
+        <p>As a football fan I wanted to know when a field goal is worth more than going for it, so I trained a model to call plays and put it up against a few simple rules. One of the simple rules beat it. The case study explains why.</p>
         <div class="links"><a href="case-play-caller.html">Read the case study</a><a href="https://github.com/Jkrek/rl-football-play-caller" target="_blank" rel="noopener">View on GitHub ↗</a></div>
         <span class="gh-meta" data-gh="rl-football-play-caller"></span>
       </article>
@@ -138,8 +139,8 @@
         </div>
         <div class="tags"><span class="tag">Python</span><span class="tag">BM25</span><span class="tag">Evaluation</span></div>
         <h3>RAG evaluation lab</h3>
-        <p>Traces a wrong answer back to retrieval or to generation. On 100 SQuAD questions, both search methods retrieved the source in the top two 87% of the time, and FLAN-T5 Small answered 50% exactly.</p>
-        <div class="links"><a href="https://github.com/Jkrek/rag-evaluation-lab" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <p>I built this to understand where RAG is strong and where it breaks, as I got deeper into knowledge graphs and ontologies. It also ties into my interest in world models. When an answer comes back wrong, it shows whether the search or the model was at fault.</p>
+        <div class="links"><a href="resume.html#p-rag">Results and method</a><a href="https://github.com/Jkrek/rag-evaluation-lab" target="_blank" rel="noopener">View on GitHub ↗</a></div>
         <span class="gh-meta" data-gh="rag-evaluation-lab"></span>
       </article>
       <article class="proj">
@@ -160,8 +161,8 @@
         </div>
         <div class="tags"><span class="tag">Qiskit</span><span class="tag">QAOA</span><span class="tag">QUBO</span></div>
         <h3>Quantum macro portfolio optimizer</h3>
-        <p>I compared QAOA with exact and simulated-annealing solvers. A revised formulation raised the probability of sampling the optimal portfolio from 5% to 41% in simulation. <b>118 tests</b> cover the project, including transaction costs and checks for future data in the walk-forward evaluation.</p>
-        <div class="links"><a href="https://github.com/Jkrek/quantum-macro-portfolio" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <p>I've always been interested in quantum computing, and I wondered why it isn't used more widely in finance. I built this to explore that question: let a quantum algorithm pick a portfolio and see how it does against classical methods.</p>
+        <div class="links"><a href="resume.html#p-quantum">Results and method</a><a href="https://github.com/Jkrek/quantum-macro-portfolio" target="_blank" rel="noopener">View on GitHub ↗</a></div>
         <span class="gh-meta" data-gh="quantum-macro-portfolio"></span>
       </article>
       <article class="proj">
@@ -186,8 +187,8 @@
         </div>
         <div class="tags"><span class="tag">PyTorch</span><span class="tag">YOLO</span><span class="tag">Robustness</span></div>
         <h3>Synthetic fog, real fog</h3>
-        <p>Four detectors kept the same ranking in synthetic and real fog. On real images, all four retained just 65–67% of their clean scores. Training with fog improved YOLOv8s by 1.6 AP on real fog.</p>
-        <div class="links"><a href="https://github.com/Jkrek/synthetic-fog-real-fog" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <p>My Deep Learning final project, built in a team of three. I picked the topic because it is a hard computer-vision problem, and I did all of the model training and evaluation. We asked whether testing a detector on fake fog tells you how it will do in real fog.</p>
+        <div class="links"><a href="resume.html#p-fog">Results and method</a><a href="https://github.com/Jkrek/synthetic-fog-real-fog" target="_blank" rel="noopener">View on GitHub ↗</a></div>
         <span class="gh-meta" data-gh="synthetic-fog-real-fog"></span>
       </article>
       <article class="proj">
@@ -208,8 +209,8 @@
         </div>
         <div class="tags"><span class="tag">Vision</span><span class="tag">PatchCore</span><span class="tag">Docker</span></div>
         <h3>Industrial defect inspection</h3>
-        <p>On 193 MVTec images, a PatchCore variant achieved 0.993 AUROC for bottles and 0.986 for hazelnuts. The dashboard shows how a faint scratch can slip below the review threshold.</p>
-        <div class="links"><a href="https://github.com/Jkrek/industrial-defect-inspection" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <p>This one came out of my work at GE Aerospace, where I spend most of my time on AI for manufacturing. I wanted a project of my own to explore ideas outside of work, starting with one question: how small a scratch can a model catch?</p>
+        <div class="links"><a href="resume.html#p-defect">Results and method</a><a href="https://github.com/Jkrek/industrial-defect-inspection" target="_blank" rel="noopener">View on GitHub ↗</a></div>
         <span class="gh-meta" data-gh="industrial-defect-inspection"></span>
       </article>
     </div>
