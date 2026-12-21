@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A simple rule beat my reinforcement-learning play caller — Jared Krekeler</title>
+<meta name="description" content="I trained a DQN to call NFL plays and tested it against four baselines on 34,902 plays from 2024. A situational rule scored more often, and the reason was my reward.">
+<link rel="canonical" href="https://portfolio.jkrek.com/case-play-caller.html">
+<meta name="theme-color" content="#05060d">
+<link rel="icon" href="favicon.ico">
+<meta property="og:title" content="A simple rule beat my reinforcement-learning play caller — Jared Krekeler">
+<meta property="og:description" content="I trained a DQN to call NFL plays and tested it against four baselines on 34,902 plays from 2024. A situational rule scored more often, and the reason was my reward.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://portfolio.jkrek.com/case-play-caller.html">
+<meta property="og:image" content="https://portfolio.jkrek.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+/* Theme: the visitor's saved choice, else their system setting. Inline so the page never flashes the wrong theme. */
+(function(){var t;try{t=localStorage.getItem('jk_theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.dataset.theme=t})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./site.css?v=20261221">
+<script defer src="./fluid.js?v=20261221"></script>
+<script defer src="./ask.js?v=20261221"></script>
+<script defer src="./site.js?v=20261221"></script>
+</head>
+<body class="case">
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="fluid-bg" aria-hidden="true"></canvas>
+<div id="fluid-veil" aria-hidden="true"></div>
+
+<div class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Jared Krekeler, home">JK<b>.</b></a>
+    <nav class="top-links" aria-label="Primary">
+      <a href="index.html">Portfolio</a>
+      <a href="index.html#work">Work</a>
+      <a href="resume.html">Résumé</a>
+    </nav>
+    <div class="top-tools">
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light mode" title="Light or dark"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2 12h2.2M19.8 12H22M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg></button>
+      <details class="nav-menu">
+        <summary>Menu</summary>
+        <div class="nav-panel">
+          <a href="index.html">Portfolio</a>
+          <a href="index.html#work">Work</a>
+          <a href="resume.html">Résumé</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Case study</p>
+    <h1>A simple rule beat my reinforcement-learning play caller</h1>
+    <p class="standfirst">I trained a DQN to call plays, tested it on a season it had never seen, and lost to a simple rule. Here is why.</p>
+    <ul class="facts">
+      <li><span class="n">51.5%</span><span class="l">of drives scored with my trained DQN</span></li>
+      <li><span class="n">64.1%</span><span class="l">of drives scored with a situational rule</span></li>
+      <li><span class="n">34,902</span><span class="l">plays from the 2024 season in the test</span></li>
+      <li><span class="n">1,000</span><span class="l">simulated drives per policy, same seeds</span></li>
+    </ul>
+  </div>
+</header>
+<div class="wrap">
+  <div class="prose">
+    <h2>The question</h2>
+    <p>When is a field goal worth more than another attempt at a first down? I trained a Deep Q-Network to call a play on every down, then checked whether it called a drive better than a few simple rules. It did not, and this page explains why.</p>
+    <figure data-clip>
+      <video src="img/work/playcaller.mp4" poster="img/work/playcaller-poster.webp" width="776" height="232" muted loop playsinline controls preload="none" aria-label="A simulated drive from the training run"></video>
+      <figcaption>A simulated drive from the training run. The line of scrimmage moves downfield play by play.</figcaption>
+    </figure>
+
+    <h2>The setup</h2>
+    <ul>
+      <li><b>Environment:</b> a Gymnasium simulation of one offensive drive. The state is down, distance, field position and score. Each drive starts at the offense's own 20 and stops after 30 plays.</li>
+      <li><b>Yardage:</b> every run or pass gains what a real play gained in a similar situation, sampled from NFL play-by-play data.</li>
+      <li><b>Reward:</b> +1 for a first down, +6 for a touchdown, −3 for a turnover on downs, −0.5 for a punt.</li>
+      <li><b>Training and testing:</b> the DQN trained on 2020 to 2023 plays. I then froze it and evaluated it on <b>34,902 plays from the 2024 season</b>, which it had never seen.</li>
+    </ul>
+
+    <h2>What happened</h2>
+    <p>Each policy faced the same 1,000 random seeds, so every one of them got the same luck.</p>
+    <table class="table">
+      <thead><tr><th>Policy</th><th class="num">Mean reward</th><th class="num">Drives with points</th></tr></thead>
+      <tbody>
+        <tr><td>Always run</td><td class="num">5.660</td><td class="num">51.6%</td></tr>
+        <tr><td>Trained DQN</td><td class="num">5.498</td><td class="num">51.5%</td></tr>
+        <tr class="hl"><td>Situational rule</td><td class="num">4.640</td><td class="num">64.1%</td></tr>
+        <tr><td>Always pass</td><td class="num">3.297</td><td class="num">38.3%</td></tr>
+        <tr><td>Uniform random</td><td class="num">0.250</td><td class="num">3.1%</td></tr>
+      </tbody>
+    </table>
+    <p>The situational rule kicks on fourth down when in range, passes when it needs more than three yards and runs when it needs less. It put points on the board in 64.1% of drives. My DQN managed 51.5%, a gap of 12.6 percentage points. The DQN also finished just behind "always run" on the reward it was trained to maximize.</p>
+
+    <h2>Why the rule won</h2>
+    <p>The two columns in that table measure different things. I rewarded the DQN for first downs and touchdowns, so it learned to keep drives alive. Nothing in its reward paid it for a field goal. The situational rule takes the three points whenever it is in range on fourth down, so it scores more often while earning less of my reward.</p>
+    <p>The DQN did what I asked for. I had asked for the wrong thing. The reward was a stand-in for scoring, and the policy optimized the stand-in.</p>
+
+    <h2>What the simulator leaves out</h2>
+    <ul>
+      <li>There is no clock, no opposing possession and no defense that adjusts.</li>
+      <li>A field goal always succeeds from within 40 yards of the goal line, which flatters any policy that kicks.</li>
+      <li>Both pass actions draw from the same distribution, so the agent can't really choose between a short and a deep pass.</li>
+      <li>These percentages describe simulated drives. They are not estimates of real NFL outcomes.</li>
+    </ul>
+
+    <h2>What I'd change</h2>
+    <ul>
+      <li>Estimate kick success by distance and reward expected points, so the reward and the scoreboard agree.</li>
+      <li>Split short and deep pass samples so the two pass actions differ.</li>
+      <li>Reserve a full season for simulation, and compare several training seeds against the situational rule.</li>
+    </ul>
+  </div>
+  <div class="case-nav">
+    <a class="btn primary" href="https://github.com/Jkrek/rl-football-play-caller" target="_blank" rel="noopener">View the code on GitHub ↗</a>
+    <a class="btn" href="case-draftvision.html">Next case study: DraftVision</a>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Jared Krekeler</span>
+    <span><a href="index.html#work">More work</a></span>
+  </div>
+</footer>
+
+<button id="askme-fab" type="button" aria-expanded="false" aria-controls="askme-dock">💬 Ask my résumé</button>
+<div id="askme-dock" role="dialog" aria-label="Ask my résumé"><div id="askme-mount"></div></div>
+</body>
+</html>

@@ -61,7 +61,13 @@
       id: 'tools',
       keywords: ['production', 'users', 'tool', 'spc', 'process', 'sentry', 'monitoring', 'adoption', 'claude', 'onboard', 'mentor'],
       answer:
-        "I built and own a process-control feature in the company\u2019s AI assistant, with 1,500+ users and 300+ tests in CI/CD. I\u2019ve also onboarded 30+ engineers to Claude Code and presented agentic workflows to 200+ engineers and executives.",
+        "I built and own a process-control feature in the company\u2019s AI assistant, with 1,500+ users and 300+ tests in CI/CD. I rebuilt its control chart around the data engineers said they needed to act on. I\u2019ve also onboarded 30+ engineers to Claude Code.",
+    },
+    {
+      id: 'teaching',
+      keywords: ['teach', 'teaching', 'taught', 'coach', 'coaching', 'coached', 'bootcamp', 'bootcamps', 'train', 'training', 'present', 'presented', 'presentation', 'executive', 'executives', 'directors', 'shop', 'floor', 'hackathon', 'hackathons', 'workshop'],
+      answer:
+        "I coached teams at 5 AI bootcamps that reached 2,000+ engineers, presented in person to 200+ people on AI, Claude Code and MCP, and coach executive directors on AI one to one. I scope agents on the shop floor with the engineers who will use them, mapping their workflow before I build, and I wrote the standard-work documents teams follow for agent use.",
     },
     {
       id: 'pg',
@@ -115,7 +121,7 @@
       id: 'contact',
       keywords: ['contact', 'email', 'reach', 'linkedin', 'github', 'connect', 'hire', 'resume', 'cv', 'phone', 'link', 'links'],
       answer:
-        "You can reach me at krekeljd@mail.uc.edu, connect on LinkedIn (/in/jaredkrekeler), or see my code on GitHub (/Jkrek). My resume is linked in the nav.",
+        "You can reach me at jkrek830@gmail.com, connect on LinkedIn (/in/jaredkrekeler), or see my code on GitHub (/Jkrek). My r\u00e9sum\u00e9 is linked at the top of the page.",
     },
     {
       id: 'looking',

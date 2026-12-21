@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DraftVision: can college performance predict an NFL career? — Jared Krekeler</title>
+<meta name="description" content="How I built and tested DraftVision, an NFL draft prediction platform that reached 0.81 AUC on two held-out draft classes.">
+<link rel="canonical" href="https://portfolio.jkrek.com/case-draftvision.html">
+<meta name="theme-color" content="#05060d">
+<link rel="icon" href="favicon.ico">
+<meta property="og:title" content="DraftVision: can college performance predict an NFL career? — Jared Krekeler">
+<meta property="og:description" content="How I built and tested DraftVision, an NFL draft prediction platform that reached 0.81 AUC on two held-out draft classes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://portfolio.jkrek.com/case-draftvision.html">
+<meta property="og:image" content="https://portfolio.jkrek.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+/* Theme: the visitor's saved choice, else their system setting. Inline so the page never flashes the wrong theme. */
+(function(){var t;try{t=localStorage.getItem('jk_theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.dataset.theme=t})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./site.css?v=20261221">
+<script defer src="./fluid.js?v=20261221"></script>
+<script defer src="./ask.js?v=20261221"></script>
+<script defer src="./site.js?v=20261221"></script>
+</head>
+<body class="case">
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="fluid-bg" aria-hidden="true"></canvas>
+<div id="fluid-veil" aria-hidden="true"></div>
+
+<div class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Jared Krekeler, home">JK<b>.</b></a>
+    <nav class="top-links" aria-label="Primary">
+      <a href="index.html">Portfolio</a>
+      <a href="index.html#work">Work</a>
+      <a href="resume.html">Résumé</a>
+    </nav>
+    <div class="top-tools">
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light mode" title="Light or dark"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2 12h2.2M19.8 12H22M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg></button>
+      <details class="nav-menu">
+        <summary>Menu</summary>
+        <div class="nav-panel">
+          <a href="index.html">Portfolio</a>
+          <a href="index.html#work">Work</a>
+          <a href="resume.html">Résumé</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Case study</p>
+    <h1>DraftVision: can college performance predict an NFL career?</h1>
+    <p class="standfirst">I built a model that scores 15,000 college players on their chance of NFL success, then tested it on two draft classes it had never seen.</p>
+    <ul class="facts">
+      <li><span class="n">0.81</span><span class="l">ROC AUC on two held-out draft classes</span></li>
+      <li><span class="n">0.60</span><span class="l">the rules-based baseline it beat</span></li>
+      <li><span class="n">733</span><span class="l">players in the backtest, 2019 and 2020</span></li>
+      <li><span class="n">15,000</span><span class="l">college players scored on the live site</span></li>
+    </ul>
+  </div>
+</header>
+<div class="wrap">
+  <div class="prose">
+    <h2>The question</h2>
+    <p>I'm a football fan, and I wanted to know how much of an NFL career you can see coming from what a player did in college. DraftVision is my attempt to measure that. It grew out of an earlier project of mine, Future NFL Star Forecaster, and became my senior design project at the University of Cincinnati.</p>
+
+    <h2>What it does</h2>
+    <p>DraftVision takes a college player's performance, statistics and context and returns a probability of NFL success and a draft grade. The data comes from the ESPN and College Football Data APIs. The model is an ensemble of XGBoost and CatBoost. It scores about 15,000 college players and the predictions are public at <a href="https://draft.jkrek.com" target="_blank" rel="noopener">draft.jkrek.com ↗</a>.</p>
+    <figure>
+      <img src="img/draftvision.webp" width="760" height="475" alt="DraftVision prospect leaderboard" loading="lazy">
+      <figcaption>The prospect leaderboard on the live site.</figcaption>
+    </figure>
+
+    <h2>How I tested it</h2>
+    <p>I held out two whole draft classes, 2019 and 2020, which is 733 players. Those classes are old enough that their NFL careers can be judged. The model never saw them during training, and I scored it against two other ways of making the same call.</p>
+    <table class="table">
+      <thead><tr><th>Approach</th><th class="num">ROC AUC on the held-out classes</th></tr></thead>
+      <tbody>
+        <tr><td>Rules-based baseline</td><td class="num">0.60</td></tr>
+        <tr><td>The model DraftVision used before</td><td class="num">0.64</td></tr>
+        <tr class="hl"><td>Current XGBoost and CatBoost ensemble</td><td class="num">0.81</td></tr>
+      </tbody>
+    </table>
+    <p>An AUC of 0.81 means that if you pick one player who succeeded and one who didn't, the model ranks the successful one higher 81% of the time. A coin flip scores 0.50. The draft grades it assigns matched the outcome for 65% of those 733 players. The full breakdown is on the <a href="https://draft.jkrek.com/backtest" target="_blank" rel="noopener">backtest page ↗</a>.</p>
+
+    <h2>Keeping it current</h2>
+    <p>A model like this goes stale as new games are played. I added a multi-agent pipeline that takes in new player and team performances and updates the predictions.</p>
+
+    <h2>How it's built</h2>
+    <ul>
+      <li><b>Model:</b> Python, XGBoost and CatBoost.</li>
+      <li><b>App:</b> a React single-page app with Auth0 sign-in, on a Flask API.</li>
+      <li><b>Deployment:</b> Docker, hosted on Fly.io.</li>
+    </ul>
+
+    <h2>What the numbers don't say</h2>
+    <ul>
+      <li><b>Two draft classes is a small test.</b> 733 players is enough to separate 0.81 from 0.60, but one unusual class could move the result.</li>
+      <li><b>A 65% grade accuracy means about one grade in three is wrong.</b> The model is better at ranking players against each other than at putting an exact grade on one player.</li>
+      <li><b>It sees what happened on the field.</b> It can't see an injury that hasn't happened, the team a player lands on, or the coaching he gets there.</li>
+    </ul>
+  </div>
+  <div class="case-nav">
+    <a class="btn primary" href="https://draft.jkrek.com" target="_blank" rel="noopener">Open DraftVision ↗</a>
+    <a class="btn" href="https://draft.jkrek.com/backtest" target="_blank" rel="noopener">Explore the backtest ↗</a>
+    <a class="btn" href="case-play-caller.html">Next case study: the play caller</a>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Jared Krekeler</span>
+    <span><a href="index.html#work">More work</a></span>
+  </div>
+</footer>
+
+<button id="askme-fab" type="button" aria-expanded="false" aria-controls="askme-dock">💬 Ask my résumé</button>
+<div id="askme-dock" role="dialog" aria-label="Ask my résumé"><div id="askme-mount"></div></div>
+</body>
+</html>
