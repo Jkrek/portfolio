@@ -375,3 +375,5 @@ html[data-theme="light"] .home .impact .l{color:var(--body)}
 @media(max-width:700px){
   html[data-theme="light"] .home header.hero .wrap::before{inset:-40px 0 -16px 0;background:rgba(246,246,245,.86)}
 }
+/* the wash is wider than the text column on purpose; keep it from widening the page */
+html[data-theme="light"] .home header.hero{overflow-x:clip}
