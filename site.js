@@ -44,12 +44,6 @@
   document.addEventListener('click', function (e) {
     if (e.target.closest('[data-theme-toggle]')) setTheme(root.dataset.theme === 'light' ? 'dark' : 'light', true);
   });
-  try {   // follow the system setting until the visitor picks a theme
-    matchMedia('(prefers-color-scheme: light)').addEventListener('change', function (m) {
-      var saved = null; try { saved = localStorage.getItem('jk_theme'); } catch (e) {}
-      if (!saved) setTheme(m.matches ? 'light' : 'dark', false);
-    });
-  } catch (e) {}
   syncTheme();
 
   // ---------- phone menu ----------
