@@ -357,3 +357,21 @@ dialog.intro button{font:600 13px var(--text);color:#fff;background:rgba(0,0,0,.
   .job{border-left:none;padding-left:0}.job::before{display:none}
   h3 .org,.eyebrow,a{color:#111}
 }
+
+/* ── Hero legibility over the fluid (light theme) ────────────────────────────
+   The fluid can pool orange right behind the hero copy, where the grey lede
+   and the orange tagline then had almost nothing to stand against. A soft
+   porcelain wash sits behind the text column only, so the fluid still shows
+   at the edges and below, and the copy itself is set darker. */
+html[data-theme="light"] .home header.hero .wrap{position:relative;isolation:isolate}
+html[data-theme="light"] .home header.hero .wrap::before{
+  content:"";position:absolute;z-index:-1;inset:-56px -8vw -24px -8vw;pointer-events:none;
+  background:
+    radial-gradient(ellipse 62% 78% at 30% 46%,rgba(246,246,245,.94) 0%,rgba(246,246,245,.86) 42%,rgba(246,246,245,.5) 68%,rgba(246,246,245,0) 100%);
+}
+html[data-theme="light"] .home .lede{color:var(--body);font-weight:450}
+html[data-theme="light"] .home .tagline b{color:#9a3412}
+html[data-theme="light"] .home .impact .l{color:var(--body)}
+@media(max-width:700px){
+  html[data-theme="light"] .home header.hero .wrap::before{inset:-40px 0 -16px 0;background:rgba(246,246,245,.86)}
+}
