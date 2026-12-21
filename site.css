@@ -422,3 +422,6 @@ html[data-theme="light"] .home header.hero{overflow-x:clip}
 .proj.feature .shot.shots{margin:0}
 .shots-view img{transition:opacity .5s ease}
 .home .shots-toggle{font:500 13px var(--text);padding:4px 12px}
+
+/* 3D drive replay clip */
+.shots-view.clip.replay{aspect-ratio:720/380}

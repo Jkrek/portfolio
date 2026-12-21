@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./site.css?v=20261221f">
+<link rel="stylesheet" href="./site.css?v=20261221g">
 <script defer src="./fluid.js?v=20261221b"></script>
 <script defer src="./ask.js?v=20261221b"></script>
 <script defer src="./site.js?v=20261221f"></script>
@@ -74,8 +74,8 @@
     <h2>The question</h2>
     <p>When is a field goal worth more than another attempt at a first down? I trained a Deep Q-Network to call a play on every down, then checked whether it called a drive better than a few simple rules. It did not, and this page explains why.</p>
     <figure data-clip>
-      <video src="img/work/playcaller.mp4" poster="img/work/playcaller-poster.webp" width="776" height="232" muted loop playsinline controls preload="none" aria-label="A simulated drive from the training run"></video>
-      <figcaption>A simulated drive from the training run. The line of scrimmage moves downfield play by play.</figcaption>
+      <video src="img/work/playcaller-3d.mp4" poster="img/work/playcaller-3d-poster.webp" width="720" height="380" muted loop playsinline controls preload="none" aria-label="A 3D replay of the trained agent calling a touchdown drive, with its expected reward for each of the five plays shown before every snap"></video>
+      <figcaption>The trained agent calling a touchdown drive. The panel shows its expected reward for all five plays before each snap. <a href="replay/">Open the interactive 3D replay</a> to step through three drives, change the camera and compare the agent with the situational rule on the same seeds.</figcaption>
     </figure>
 
     <h2>The setup</h2>
