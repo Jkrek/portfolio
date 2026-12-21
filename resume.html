@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="resume">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,214 +7,26 @@
 <meta name="description" content="Jared Krekeler's résumé, interactive: filter by skill, open any line for the detail behind it, or ask the résumé chatbot about it.">
 <link rel="canonical" href="https://portfolio.jkrek.com/resume.html">
 <meta name="theme-color" content="#05060d">
-<meta property="og:title" content="Jared Krekeler — Interactive résumé">
-<meta property="og:description" content="Applied AI Engineer at GE Aerospace. Filter by skill and open any line for the detail behind it.">
+<link rel="icon" href="favicon.ico">
+<meta property="og:title" content="Interactive résumé — Jared Krekeler">
+<meta property="og:description" content="Jared Krekeler's résumé, interactive: filter by skill, open any line for the detail behind it, or ask the résumé chatbot about it.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://portfolio.jkrek.com/resume.html">
 <meta property="og:image" content="https://portfolio.jkrek.com/img/og.jpg">
-<link rel="icon" href="img/avatar.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <script>
-/* Theme: the visitor's saved choice, else their system setting. Set before first paint so the page never flashes. */
-(function(){try{var t=localStorage.getItem('jk_theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark';}})();
+/* Theme: the visitor's saved choice, else their system setting. Inline so the page never flashes the wrong theme. */
+(function(){var t;try{t=localStorage.getItem('jk_theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.dataset.theme=t})();
 </script>
-<script defer src="./fluid.js?v=20261220c"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#05060d;--panel:rgba(15,18,35,.55);--panel-2:rgba(11,13,23,.8);--line:rgba(37,44,73,.9);
-  --ink:#eef1ff;--body:#c3cbe0;--muted:#9aa3c7;--faint:#7f89ad;
-  --cyan:#22d3ee;--violet:#8b5cf6;--lime:#a3e635;
-  --grad:linear-gradient(120deg,#8b5cf6,#22d3ee 55%,#a3e635);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:136px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.6;
-  background-image:radial-gradient(900px 500px at 85% -10%,rgba(139,92,246,.16),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(34,211,238,.08),transparent 60%);
-  background-attachment:fixed}
-a{color:var(--cyan);text-decoration:none}
-a:hover{color:var(--ink)}
-:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
-h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em;margin:0}
-.mono{font-family:'JetBrains Mono',monospace}
-.wrap{max-width:920px;margin:0 auto;padding:0 22px}
-.skip-link{position:fixed;left:12px;top:-60px;z-index:200;padding:10px 16px;border-radius:10px;background:var(--cyan);color:var(--bg);font-weight:600;font-size:14px;transition:top .15s}
-.skip-link:focus{top:12px;color:var(--bg)}
-
-/* top bar */
-.top{position:sticky;top:0;z-index:40;background:rgba(5,6,13,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;height:60px}
-.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:var(--ink)}
-.brand b{color:var(--cyan)}
-.top-links{display:flex;align-items:center;gap:8px;font-size:14px}
-.top-links a{color:var(--muted);padding:8px 10px;border-radius:9px}
-.top-links a:hover{color:var(--ink);background:rgba(255,255,255,.03)}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:11px;font:600 14px 'Inter',sans-serif;cursor:pointer;border:1px solid var(--line);background:rgba(11,13,23,.6);color:var(--ink)}
-.btn:hover{border-color:var(--cyan);color:var(--ink)}
-.btn.primary{border:none;color:var(--bg);background:var(--grad)}
-.btn.primary:hover{color:var(--bg);filter:brightness(1.08)}
-
-/* header */
-header.hero{padding:54px 0 26px}
-.hero-row{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-.avatar{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:0 0 auto;border:2px solid var(--bg);box-shadow:0 0 0 2px var(--cyan),0 0 0 4px rgba(139,92,246,.55),0 10px 36px rgba(34,211,238,.22)}
-h1{font-size:clamp(34px,6vw,54px);line-height:1.05;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.role{margin-top:6px;font-size:17px;color:var(--body)}
-.role .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime);margin-right:8px;vertical-align:middle}
-.meta{margin-top:4px;font-size:13px;color:var(--faint)}
-.lede{max-width:640px;color:var(--muted);font-size:16px;margin:22px 0 0}
-.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-
-/* impact strip */
-.impact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:30px 0 6px;padding:0;list-style:none}
-.impact a{display:block;height:100%;padding:14px 14px 12px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);transition:border-color .15s,transform .15s}
-.impact a:hover{border-color:var(--cyan);transform:translateY(-2px)}
-.impact .n{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:24px;line-height:1.1}
-.impact .l{display:block;margin-top:5px;font-size:12px;line-height:1.35;color:var(--muted)}
-
-/* filter bar */
-.filters{position:sticky;top:60px;z-index:30;background:rgba(5,6,13,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);margin-top:22px}
-.filters .wrap{display:flex;align-items:center;gap:8px;padding-top:10px;padding-bottom:10px}
-.chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px 24px 2px 2px;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;font:500 13px 'Inter',sans-serif;color:var(--body);background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;white-space:nowrap}
-.chip:hover{border-color:var(--cyan);color:var(--ink)}
-.chip[aria-pressed="true"]{color:var(--bg);background:var(--cyan);border-color:var(--cyan)}
-.chip .c{font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;margin-left:5px}
-.expand-all{flex:0 0 auto;font:500 12px 'JetBrains Mono',monospace;color:var(--muted);background:none;border:1px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer}
-.expand-all:hover{color:var(--ink);border-color:var(--cyan)}
-.filter-note{font-size:13px;color:var(--faint);min-height:20px;margin:12px 0 0}
-
-/* sections */
-main section{padding:34px 0 8px}
-.eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
-h2{font-size:clamp(26px,4vw,34px);margin:6px 0 20px}
-.job{position:relative;padding-left:26px;margin-bottom:30px;border-left:1px solid var(--line)}
-.job::before{content:"";position:absolute;left:-6px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
-.job-hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.job-logo{width:42px;height:42px;border-radius:10px;background:#fff;object-fit:contain;padding:5px;flex:0 0 auto}
-h3{font-size:19px;font-weight:600}
-h3 .org{color:var(--cyan)}
-.when{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--faint)}
-
-/* expandable items */
-.item{border:1px solid var(--line);border-radius:14px;background:var(--panel);margin-bottom:9px;transition:opacity .2s,border-color .2s}
-.item[open]{border-color:rgba(34,211,238,.45);background:var(--panel-2)}
-.item.dim{opacity:.28}
-.item.hit{border-color:rgba(34,211,238,.55)}
-.item.flash{animation:flash 1.4s ease-out}
-@keyframes flash{0%{box-shadow:0 0 0 0 rgba(34,211,238,.7)}100%{box-shadow:0 0 0 14px rgba(34,211,238,0)}}
-.item>summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:12px;padding:13px 15px;border-radius:14px}
-.item>summary::-webkit-details-marker{display:none}
-.item>summary:hover .sum{color:var(--ink)}
-.sum{flex:1;min-width:0;color:var(--body);font-size:15px}
-.sum b{color:var(--ink);font-weight:600}
-.tw{flex:0 0 auto;width:22px;height:22px;margin-top:1px;border-radius:7px;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);font-size:13px;transition:transform .2s,color .2s,border-color .2s}
-.item[open] .tw{transform:rotate(45deg);color:var(--cyan);border-color:var(--cyan)}
-.body{padding:0 15px 15px 15px;margin-left:0;color:var(--muted);font-size:14.5px}
-.body p{margin:0 0 10px}
-.body .k{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:2px}
-.tags{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 12px}
-.tag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--lime);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
-.row-actions{display:flex;flex-wrap:wrap;gap:8px}
-.ask{font:600 13px 'Inter',sans-serif;color:var(--ink);background:linear-gradient(120deg,rgba(139,92,246,.22),rgba(34,211,238,.18));border:1px solid rgba(34,211,238,.4);border-radius:9px;padding:7px 12px;cursor:pointer}
-.ask:hover{border-color:var(--cyan)}
-.lnk{font-size:13px;font-weight:600;padding:7px 4px}
-.fig{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);margin:4px 0 12px;background:#0c1420}
-
-/* small grids */
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.card{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:15px}
-.card .t{font-weight:600;color:var(--ink)}
-.card .s{font-size:13px;color:var(--muted);margin-top:2px}
-.skills{display:flex;flex-direction:column;gap:12px}
-.skills .grp{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
-.skills .gk{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--faint);min-width:96px}
-.skills .gv{display:flex;flex-wrap:wrap;gap:6px}
-.skills .gv span{font-size:13px;color:var(--body);border:1px solid var(--line);border-radius:8px;padding:3px 9px;background:rgba(255,255,255,.02)}
-
-footer{border-top:1px solid var(--line);margin-top:50px;padding:28px 0 110px;color:var(--faint);font-size:13px}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-
-/* ===================== Light theme ===================== */
-.theme-toggle{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:rgba(11,13,23,.5);color:var(--ink);cursor:pointer;padding:0}
-.theme-toggle:hover{border-color:var(--cyan)}
-.theme-toggle svg{width:18px;height:18px}
-.theme-toggle .sun{display:none}
-#fluid-bg,#fluid-veil{display:none;position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none}
-#fluid-bg{z-index:-2}
-#fluid-veil{z-index:-1;background:linear-gradient(90deg,rgba(246,246,245,.3) 0%,rgba(246,246,245,.74) 22%,rgba(246,246,245,.74) 78%,rgba(246,246,245,.3) 100%)}
-html[data-theme="light"]{color-scheme:light;
-  --bg:#f6f6f5;--panel:rgba(255,255,255,.76);--panel-2:rgba(255,255,255,.93);--line:rgba(23,25,30,.13);
-  --ink:#17191e;--body:#2b2f37;--muted:#4f5664;--faint:#646b78;
-  --cyan:#c2410c;--violet:#ff8a3d;--lime:#4b5260;--grad:linear-gradient(120deg,#ff8a3d,#e8590c 55%,#b83d06)}
-html[data-theme="light"] body{background:#f6f6f5;background-image:none}
-html[data-theme="light"] #fluid-bg,html[data-theme="light"] #fluid-veil{display:block}
-html[data-theme="light"] .theme-toggle{background:rgba(255,255,255,.75)}
-html[data-theme="light"] .theme-toggle .sun{display:block}
-html[data-theme="light"] .theme-toggle .moon{display:none}
-html[data-theme="light"] .top,html[data-theme="light"] .filters{background:rgba(250,250,249,.8)}
-html[data-theme="light"] h1{background:linear-gradient(115deg,#17191e 10%,#3a3f4a 48%,#e8590c 95%);-webkit-background-clip:text;background-clip:text}
-html[data-theme="light"] .btn.primary,html[data-theme="light"] #askme-fab,html[data-theme="light"] .skip-link{color:#fff}
-html[data-theme="light"] .btn{background:rgba(255,255,255,.8)}
-html[data-theme="light"] .btn.primary{background:var(--grad)}
-html[data-theme="light"] .btn:hover{border-color:#e8590c}
-html[data-theme="light"] .chip{background:rgba(255,255,255,.8)}
-html[data-theme="light"] .chip[aria-pressed="true"]{color:#fff;background:#e8590c;border-color:#e8590c}
-html[data-theme="light"] .chip:hover,html[data-theme="light"] .expand-all:hover,html[data-theme="light"] .impact a:hover{border-color:#e8590c}
-html[data-theme="light"] .role .dot,html[data-theme="light"] .job::before{background:#e8590c;box-shadow:0 0 10px rgba(232,89,12,.5)}
-html[data-theme="light"] .avatar{border-color:#f6f6f5;box-shadow:0 0 0 2px #e8590c,0 0 0 5px rgba(232,89,12,.18),0 12px 34px -8px rgba(23,25,30,.35)}
-html[data-theme="light"] .item,html[data-theme="light"] .card,html[data-theme="light"] .impact a{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 30px -22px rgba(23,25,30,.4)}
-html[data-theme="light"] .item[open],html[data-theme="light"] .item.hit{border-color:rgba(232,89,12,.45)}
-html[data-theme="light"] .item[open] .tw{color:#e8590c;border-color:#e8590c}
-html[data-theme="light"] .ask{background:rgba(232,89,12,.08);border-color:rgba(232,89,12,.4)}
-html[data-theme="light"] .ask:hover{border-color:#e8590c}
-html[data-theme="light"] .fig{background:#fff}
-html[data-theme="light"] .skills .gv span{background:rgba(255,255,255,.8)}
-html[data-theme="light"] :focus-visible{outline-color:#e8590c}
-@media(max-width:700px){#fluid-veil{background:rgba(246,246,245,.66)}}
-html[data-theme="light"] .askme{--ink:#17191e;--muted:#545b68;--cyan:#e8590c;--purple:#ff8a3d;--lime:#e8590c;--panel:rgba(255,255,255,.9);--border:rgba(23,25,30,.12);box-shadow:0 24px 60px -24px rgba(23,25,30,.45)}
-html[data-theme="light"] .askme__bub{background:#f3f3f2}
-html[data-theme="light"] .askme__row.me .askme__bub{background:rgba(232,89,12,.1);border-color:rgba(232,89,12,.25)}
-html[data-theme="light"] .askme__av{background:rgba(232,89,12,.1)}
-html[data-theme="light"] .askme__chip{color:#2b2f37;background:#fff}
-html[data-theme="light"] .askme__chip:hover{color:#17191e;background:rgba(232,89,12,.08)}
-html[data-theme="light"] .askme__in input{background:#fff}
-html[data-theme="light"] .askme__send{color:#fff;background:linear-gradient(120deg,#ff8a3d,#e8590c 55%,#b83d06)}
-
-
-/* chat dock */
-#askme-fab{position:fixed;right:20px;bottom:20px;z-index:60;cursor:pointer;border:none;display:inline-flex;align-items:center;gap:9px;padding:13px 18px;border-radius:999px;font:600 14px 'Inter',sans-serif;color:var(--bg);background:var(--grad);box-shadow:0 10px 30px rgba(34,211,238,.25)}
-#askme-dock{position:fixed;right:20px;bottom:78px;z-index:60;width:min(400px,calc(100vw - 40px));height:min(560px,72vh);display:none}
-#askme-dock.open{display:block}
-#askme-mount{height:100%}
-
-@media(max-width:700px){
-  html{scroll-padding-top:124px}
-  .top-links .hide-sm{display:none}
-  .grid2{grid-template-columns:1fr}
-  .impact{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .impact .n{font-size:21px}
-  .job{padding-left:18px}
-  .expand-all{display:none}
-  #askme-fab{padding:11px 14px;font-size:13px}
-}
-@media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
-}
-/* Printing gives a clean, fully expanded résumé. */
-@media print{
-  body{background:#fff;color:#111}
-  .top,.filters,.hero-actions,.impact,.row-actions,#askme-fab,#askme-dock,.tw,.fig,footer,.skip-link,.filter-note{display:none!important}
-  h1{color:#111;-webkit-text-fill-color:#111;background:none}
-  .item,.card{border:none;background:none;break-inside:avoid}
-  .item.dim{opacity:1}
-  .sum,.body,.role,.lede,.card .s,.skills .gv span{color:#222}
-  .job{border-left:none;padding-left:0}.job::before{display:none}
-  h3 .org,.eyebrow,a{color:#111}
-}
-</style>
+<link rel="stylesheet" href="./site.css?v=20261221">
+<script defer src="./fluid.js?v=20261221"></script>
+<script defer src="./ask.js?v=20261221"></script>
+<script defer src="./site.js?v=20261221"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -223,21 +35,32 @@ html[data-theme="light"] .askme__send{color:#fff;background:linear-gradient(120d
 
 <div class="top">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="Back to the portfolio">JK<b>.</b></a>
-    <nav class="top-links" aria-label="Résumé">
-      <a href="index.html" class="hide-sm">← Portfolio</a>
-      <a href="#experience" class="hide-sm">Experience</a>
-      <a href="#projects" class="hide-sm">Projects</a>
-      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light mode" title="Light or dark"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2 12h2.2M19.8 12H22M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg></button>
-      <a class="btn" href="Krekeler_Jared_Resume.pdf" target="_blank" rel="noopener">PDF ↓</a>
+    <a class="brand" href="index.html" aria-label="Jared Krekeler, home">JK<b>.</b></a>
+    <nav class="top-links" aria-label="Primary">
+      <a href="index.html">Portfolio</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
     </nav>
+    <div class="top-tools">
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light mode" title="Light or dark"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2 12h2.2M19.8 12H22M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg></button><a class="btn" href="Krekeler_Jared_Resume.pdf" target="_blank" rel="noopener">PDF</a>
+      <details class="nav-menu">
+        <summary>Menu</summary>
+        <div class="nav-panel">
+          <a href="index.html">Portfolio</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+        </div>
+      </details>
+    </div>
   </div>
 </div>
 
 <header class="hero">
   <div class="wrap">
     <div class="hero-row">
-      <img class="avatar" src="img/avatar.webp" width="200" height="200" alt="Illustrated avatar of Jared Krekeler">
+      <span class="avatar"><img class="on-dark" src="img/avatar.webp" width="200" height="200" alt="Illustrated avatar of Jared Krekeler"><img class="on-light" src="img/avatar-photo.webp" width="320" height="320" alt="Jared Krekeler"></span>
       <div>
         <h1>Jared Krekeler</h1>
         <div class="role"><span class="dot" aria-hidden="true"></span>Applied AI Engineer at GE Aerospace</div>
@@ -249,7 +72,7 @@ html[data-theme="light"] .askme__send{color:#fff;background:linear-gradient(120d
       <a class="btn primary" href="Krekeler_Jared_Resume.pdf" target="_blank" rel="noopener">Download PDF</a>
       <a class="btn" href="https://www.linkedin.com/in/jaredkrekeler/" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn" href="https://github.com/Jkrek" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="mailto:krekeljd@mail.uc.edu">Email</a>
+      <a class="btn" href="mailto:jkrek830@gmail.com">Email</a>
     </div>
 
     <ul class="impact" aria-label="Headline results. Each one opens its résumé line.">
@@ -304,6 +127,7 @@ html[data-theme="light"] .askme__send{color:#fff;background:linear-gradient(120d
           <p><span class="k">What it is</span>An MCP server that sits on the company's engineering data, so AI agents can query it through a fixed set of tools.</p>
           <p><span class="k">What I did</span>Helped design the server and built seven of its tools. They span several engineering data domains and run on AWS Bedrock AgentCore.</p>
           <p><span class="k">Who uses it</span>Other teams' agents call these tools, and so do most of the company's internal Claude Code Skills.</p>
+          <p><span class="k">Connecting the data</span>I demoed the key normalization that connected 8 domain datasets.</p>
           <div class="tags"><span class="tag">MCP</span><span class="tag">Bedrock AgentCore</span><span class="tag">Python</span><span class="tag">AWS</span></div>
           <div class="row-actions"><button type="button" class="ask" data-q="How did you build the MCP tools and agents?">Ask about this</button></div>
         </div>
@@ -356,6 +180,7 @@ html[data-theme="light"] .askme__send{color:#fff;background:linear-gradient(120d
         <div class="body">
           <p><span class="k">What it is</span>A feature in the company's AI assistant that helps manufacturing teams tell whether a process is in control.</p>
           <p><span class="k">Stack</span>Python, SQL, AWS Lambda and Vue, with 300+ tests running in CI/CD.</p>
+          <p><span class="k">Built with its users</span>I rebuilt its control chart around the data engineers said they needed to act on.</p>
           <p><span class="k">Running it</span>I run agents in production with logging, tracing and monitoring, and have fixed production failures from them.</p>
           <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Lambda</span><span class="tag">Vue</span><span class="tag">CI/CD</span></div>
           <div class="row-actions"><button type="button" class="ask" data-q="What production tools do you own and how many users?">Ask about this</button></div>
@@ -363,10 +188,12 @@ html[data-theme="light"] .askme__send{color:#fff;background:linear-gradient(120d
       </details>
 
       <details class="item" id="ge-teach" data-tags="lead agents">
-        <summary><span class="sum">Onboarded <b>30+ engineers</b> to Claude Code and presented agentic workflows to <b>200+ engineers and executives</b>.</span><span class="tw" aria-hidden="true">+</span></summary>
+        <summary><span class="sum">Coached teams at <b>5 AI bootcamps reaching 2,000+ engineers</b> and onboarded <b>30+ engineers</b> to Claude Code.</span><span class="tw" aria-hidden="true">+</span></summary>
         <div class="body">
           <p><span class="k">Building</span>Wrote Claude Code Skills, sub-agents and plugins used across the company, including its most-used Skill.</p>
-          <p><span class="k">Teaching</span>Worked on site with shop engineers and ran hackathons where they designed agents for their own domains, connected to simulation tools and HPC.</p>
+          <p><span class="k">Teaching</span>Coached teams at 5 AI bootcamps that reached 2,000+ engineers, presented in person to 200+ people on AI, Claude Code and MCP, and coach executive directors on AI one to one.</p>
+          <p><span class="k">On the shop floor</span>I scope agents with the engineers who will use them, mapping their workflow before building, and ran hackathons where they designed agents for their own domains.</p>
+          <p><span class="k">Standards</span>Wrote the standard-work documents teams follow for agent use.</p>
           <div class="tags"><span class="tag">Claude Code</span><span class="tag">Skills</span><span class="tag">Workshops</span><span class="tag">Hackathons</span></div>
           <div class="row-actions"><button type="button" class="ask" data-q="How do you onboard engineers to Claude Code?">Ask about this</button></div>
         </div>
@@ -453,7 +280,7 @@ html[data-theme="light"] .askme__send{color:#fff;background:linear-gradient(120d
         <p><span class="k">Result</span>0.81 AUC on two held-out draft classes, versus 0.60 for a rules-based baseline and 0.64 for the previous model. 65% draft-grade accuracy across 733 players from the 2019 and 2020 drafts. Live predictions cover 15,000 college players.</p>
         <p><span class="k">How it stays current</span>A multi-agent pipeline takes in new player and team performances and updates the predictions.</p>
         <div class="tags"><span class="tag">XGBoost</span><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">React</span><span class="tag">Auth0</span><span class="tag">Docker</span><span class="tag">Fly.io</span></div>
-        <div class="row-actions"><button type="button" class="ask" data-q="Tell me about DraftVision">Ask about this</button><a class="lnk" href="https://draft.jkrek.com" target="_blank" rel="noopener">Open draft.jkrek.com ↗</a><a class="lnk" href="https://draft.jkrek.com/backtest" target="_blank" rel="noopener">See the backtest ↗</a></div>
+        <div class="row-actions"><button type="button" class="ask" data-q="Tell me about DraftVision">Ask about this</button><a class="lnk" href="case-draftvision.html">Read the case study</a><a class="lnk" href="https://draft.jkrek.com" target="_blank" rel="noopener">Open draft.jkrek.com ↗</a><a class="lnk" href="https://draft.jkrek.com/backtest" target="_blank" rel="noopener">See the backtest ↗</a></div>
       </div>
     </details>
 
@@ -471,7 +298,7 @@ html[data-theme="light"] .askme__send{color:#fff;background:linear-gradient(120d
     <details class="item" id="p-fog" data-tags="vision ml eval">
       <summary><span class="sum"><b>Synthetic Fog, Real Fog</b>: tested whether detector robustness on synthetic fog carries over to real fog.</span><span class="tw" aria-hidden="true">+</span></summary>
       <div class="body">
-        <img class="fig" src="img/work/fog-severity.webp" width="1400" height="568" alt="AP against synthetic fog severity for four detectors" loading="lazy" style="background:#fff">
+        <img class="fig paper" src="img/work/fog-severity.webp" width="1400" height="568" alt="AP against synthetic fog severity for four detectors" loading="lazy">
         <p><span class="k">Findings</span>Four detectors kept the same ranking on clean, synthetic-fog and real-fog images, but the robustness gap did not transfer: on real fog all four kept only 65–67% of their clean score.</p>
         <p><span class="k">What helped</span>Fine-tuning YOLOv8s with half its training images fogged added 1.6 AP on real fog (95% interval 0.5 to 2.8), at a cost of 0.5 AP on clean images.</p>
         <div class="tags"><span class="tag">PyTorch</span><span class="tag">YOLO</span><span class="tag">Robustness</span></div>
@@ -508,7 +335,7 @@ html[data-theme="light"] .askme__send{color:#fff;background:linear-gradient(120d
         <p><span class="k">Question</span>When is a field goal worth more than going for a first down?</p>
         <p><span class="k">Honest result</span>Over the same 1,000 seeds, a simple situational rule put points on the board in 64.1% of drives versus 51.5% for the trained DQN. The DQN was rewarded for first downs and touchdowns; the rule takes field goals when in range. The gap is about what the reward measures.</p>
         <div class="tags"><span class="tag">DQN</span><span class="tag">PyTorch</span><span class="tag">Gymnasium</span></div>
-        <div class="row-actions"><button type="button" class="ask" data-q="Tell me about the reinforcement learning play caller">Ask about this</button><a class="lnk" href="https://github.com/Jkrek/rl-football-play-caller" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="row-actions"><button type="button" class="ask" data-q="Tell me about the reinforcement learning play caller">Ask about this</button><a class="lnk" href="case-play-caller.html">Read the case study</a><a class="lnk" href="https://github.com/Jkrek/rl-football-play-caller" target="_blank" rel="noopener">View on GitHub ↗</a></div>
       </div>
     </details>
   </section>
@@ -549,38 +376,6 @@ html[data-theme="light"] .askme__send{color:#fff;background:linear-gradient(120d
 <button id="askme-fab" type="button" aria-expanded="false" aria-controls="askme-dock">💬 Ask my résumé</button>
 <div id="askme-dock" role="dialog" aria-label="Ask my résumé"><div id="askme-mount"></div></div>
 
-<script src="./ask.js?v=20261219"></script>
-<script>
-(function(){
-  var root=document.documentElement, fluid=null;
-  function sync(){
-    var light=root.dataset.theme==='light';
-    document.querySelectorAll('[data-theme-toggle]').forEach(function(b){
-      b.setAttribute('aria-label', light?'Switch to dark mode':'Switch to light mode');
-      b.setAttribute('aria-pressed', String(light));
-    });
-    var meta=document.querySelector('meta[name="theme-color"]'); if(meta) meta.content=light?'#f6f6f5':'#05060d';
-    if(light){
-      if(!fluid && window.initFluid){ var c=document.getElementById('fluid-bg'); if(c) fluid=initFluid(c); }
-      if(fluid) fluid.start();
-    } else if(fluid) fluid.stop();
-  }
-  document.addEventListener('click',function(e){
-    var b=e.target.closest&&e.target.closest('[data-theme-toggle]'); if(!b) return;
-    root.dataset.theme = root.dataset.theme==='light'?'dark':'light';
-    try{localStorage.setItem('jk_theme',root.dataset.theme);}catch(err){}
-    sync(); dispatchEvent(new Event('jk-theme'));
-  });
-  // follow the system setting until the visitor picks one
-  try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',function(m){
-    if(localStorage.getItem('jk_theme')) return;
-    root.dataset.theme=m.matches?'light':'dark'; sync(); dispatchEvent(new Event('jk-theme'));
-  });}catch(err){}
-  if(document.readyState==='complete') sync(); else addEventListener('load',sync);
-  // the page runtime re-renders the nav after load; refresh the toggle labels when it does
-  setTimeout(sync,1500);
-})();
-</script>
 <script>
 (function () {
   'use strict';
@@ -673,29 +468,6 @@ html[data-theme="light"] .askme__send{color:#fff;background:linear-gradient(120d
   window.addEventListener('beforeprint', function () { items.forEach(function (i) { i.dataset.was = i.open ? '1' : ''; i.open = true; }); });
   window.addEventListener('afterprint', function () { items.forEach(function (i) { i.open = !!i.dataset.was; }); });
 
-  // ---- chat: the floating button, plus "Ask about this" on every line
-  var fab = document.getElementById('askme-fab'), dock = document.getElementById('askme-dock'), api = null;
-  function mount() { if (!api && window.initAskMe) api = initAskMe(document.getElementById('askme-mount')); return api; }
-  function setOpen(open) {
-    if (open) mount();
-    dock.classList.toggle('open', open);
-    fab.textContent = open ? '✕ Close' : '💬 Ask my résumé';
-    fab.setAttribute('aria-expanded', String(open));
-  }
-  fab.addEventListener('click', function () {
-    var open = !dock.classList.contains('open');
-    setOpen(open);
-    if (open) { var inp = dock.querySelector('input'); if (inp) inp.focus(); }
-  });
-  document.querySelectorAll('.ask').forEach(function (b) {
-    b.addEventListener('click', function () {
-      setOpen(true);
-      if (api) api.ask(b.dataset.q);
-    });
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && dock.classList.contains('open')) { setOpen(false); fab.focus(); }
-  });
 })();
 </script>
 </body>

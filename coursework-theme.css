@@ -1,0 +1,33 @@
+/* Light theme and the theme switch for the coursework pages (coursework.html, cg-project1.html, cg-project2.html).
+   Those pages keep their own layout styles; this file only re-colours them so they match the rest of the site. */
+#fluid-bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:none;pointer-events:none}
+.theme-toggle{display:inline-grid;place-items:center;width:36px;height:36px;margin-left:18px;border-radius:10px;cursor:pointer;
+  border:1px solid var(--border);background:transparent;color:var(--muted);vertical-align:middle}
+.theme-toggle:hover{color:var(--ink);border-color:var(--cyan)}
+.theme-toggle:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.theme-toggle svg{width:17px;height:17px}
+.theme-toggle .sun{display:none}
+
+html[data-theme="light"]{
+  --bg:#f4f2ee; --panel:rgba(255,255,255,.82); --border:rgba(30,34,44,.16);
+  --ink:#17191e; --muted:#565c69; --cyan:#c2410c; --purple:#e8590c; --lime:#b45309; --gold:#a16207;
+  color-scheme:light;
+}
+html[data-theme="light"] body{background-image:none}
+html[data-theme="light"] #fluid-bg{display:block;opacity:.55}
+html[data-theme="light"] .stars{display:none}
+html[data-theme="light"] .theme-toggle .sun{display:block}
+html[data-theme="light"] .theme-toggle .moon{display:none}
+html[data-theme="light"] .btn{background:rgba(255,255,255,.85)}
+html[data-theme="light"] .btn.primary{background:linear-gradient(135deg,#f97316,#e8590c);color:#fff}
+html[data-theme="light"] code{background:rgba(232,89,12,.09)}
+html[data-theme="light"] kbd{background:#fff}
+html[data-theme="light"] .formula{background:rgba(232,89,12,.07)}
+html[data-theme="light"] .tag,html[data-theme="light"] .chip{background:rgba(232,89,12,.07)}
+html[data-theme="light"] .todo{border-color:rgba(161,98,7,.6);background:rgba(161,98,7,.06)}
+/* Diagrams, code and screenshots were drawn for a dark ground, so they keep one. */
+html[data-theme="light"] svg.sketch{background:#0b0f1c;border-radius:12px}
+html[data-theme="light"] pre code{background:none;color:inherit}
+html[data-theme="light"] .thumb .badge,html[data-theme="light"] .badge{color:#7dd3fc}
+/* Wide tables scroll inside themselves on a phone instead of widening the page. */
+@media(max-width:700px){ table{display:block;max-width:100%;overflow-x:auto} }
