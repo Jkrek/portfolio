@@ -25,7 +25,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./site.css?v=20261221g">
 <script defer src="./fluid.js?v=20261221b"></script>
-<script defer src="./ask.js?v=20261221b"></script>
+<script defer src="./ask.js?v=20261222a"></script>
 <script defer src="./site.js?v=20261221f"></script>
 </head>
 <body class="case">
@@ -60,9 +60,9 @@
   <div class="wrap">
     <p class="eyebrow">Case study</p>
     <h1>A simple rule beat my reinforcement-learning play caller</h1>
-    <p class="standfirst">I trained a DQN to call plays, tested it on a season it had never seen, and lost to a simple rule. Here is why.</p>
+    <p class="standfirst">I trained a DQN to call plays, tested it on a season it had never seen, and lost to a simple rule. Here is why, and what happened when I rebuilt it.</p>
     <ul class="facts">
-      <li><span class="n">51.5%</span><span class="l">of drives scored with my trained DQN</span></li>
+      <li><span class="n">51.5%</span><span class="l">of drives scored with my first DQN</span></li>
       <li><span class="n">64.1%</span><span class="l">of drives scored with a situational rule</span></li>
       <li><span class="n">34,902</span><span class="l">plays from the 2024 season in the test</span></li>
       <li><span class="n">1,000</span><span class="l">simulated drives per policy, same seeds</span></li>
@@ -72,13 +72,13 @@
 <div class="wrap">
   <div class="prose">
     <h2>The question</h2>
-    <p>When is a field goal worth more than another attempt at a first down? I trained a Deep Q-Network to call a play on every down, then checked whether it called a drive better than a few simple rules. It did not, and this page explains why.</p>
+    <p>When is a field goal worth more than another attempt at a first down? I trained a Deep Q-Network to call a play on every down, then checked whether it called a drive better than a few simple rules. The first version did not. This page explains why, and what changed in the second.</p>
     <figure data-clip>
-      <video src="img/work/playcaller-3d.mp4" poster="img/work/playcaller-3d-poster.webp" width="720" height="380" muted loop playsinline controls preload="none" aria-label="A 3D replay of the trained agent calling a touchdown drive, with its expected reward for each of the five plays shown before every snap"></video>
-      <figcaption>The trained agent calling a touchdown drive. The panel shows its expected reward for all five plays before each snap. <a href="replay/">Open the interactive 3D replay</a> to step through three drives, change the camera and compare the agent with the situational rule on the same seeds.</figcaption>
+      <video src="img/work/playcaller-3d.mp4?v=20261222a" poster="img/work/playcaller-3d-poster.webp?v=20261222a" width="960" height="506" muted loop playsinline controls preload="none" aria-label="A 3D replay of the rebuilt agent calling a touchdown drive under a galaxy sky, with its expected points for each of the five plays shown before every snap"></video>
+      <figcaption>The rebuilt agent calling a touchdown drive. The panel shows the expected points for all five plays before each snap. <a href="replay/">Open the interactive 3D replay</a> to step through four drives, change the camera and compare it with my first agent and real coaches' calls on the same luck.</figcaption>
     </figure>
 
-    <h2>The setup</h2>
+    <h2>The first version</h2>
     <ul>
       <li><b>Environment:</b> a Gymnasium simulation of one offensive drive. The state is down, distance, field position and score. Each drive starts at the offense's own 20 and stops after 30 plays.</li>
       <li><b>Yardage:</b> every run or pass gains what a real play gained in a similar situation, sampled from NFL play-by-play data.</li>
@@ -104,20 +104,37 @@
     <p>The two columns in that table measure different things. I rewarded the DQN for first downs and touchdowns, so it learned to keep drives alive. Nothing in its reward paid it for a field goal. The situational rule takes the three points whenever it is in range on fourth down, so it scores more often while earning less of my reward.</p>
     <p>The DQN did what I asked for. I had asked for the wrong thing. The reward was a stand-in for scoring, and the policy optimized the stand-in.</p>
 
-    <h2>What the simulator leaves out</h2>
+    <h2>What the first simulator left out</h2>
     <ul>
-      <li>There is no clock, no opposing possession and no defense that adjusts.</li>
-      <li>A field goal always succeeds from within 40 yards of the goal line, which flatters any policy that kicks.</li>
-      <li>Both pass actions draw from the same distribution, so the agent can't really choose between a short and a deep pass.</li>
-      <li>These percentages describe simulated drives. They are not estimates of real NFL outcomes.</li>
+      <li>There was no clock, no opposing possession and no defense that adjusts.</li>
+      <li>A field goal always succeeded from within 40 yards of the goal line, which flattered any policy that kicked.</li>
+      <li>Both pass actions drew from the same distribution, so the agent couldn't really choose between a short and a deep pass.</li>
+      <li>The percentages above describe simulated drives. They are not estimates of real NFL outcomes.</li>
     </ul>
 
-    <h2>What I'd change</h2>
+    <h2>The second version</h2>
+    <p>I rebuilt the simulator around those problems, using 135,271 plays from 2020 to 2023, and trained a new agent in it.</p>
     <ul>
-      <li>Estimate kick success by distance and reward expected points, so the reward and the scoreboard agree.</li>
-      <li>Split short and deep pass samples so the two pass actions differ.</li>
-      <li>Reserve a full season for simulation, and compare several training seeds against the situational rule.</li>
+      <li><b>Kicks:</b> field goals succeed at real rates by distance, 96% from 30 yards and 47% from 60. Punts land where real punts land.</li>
+      <li><b>Passes and turnovers:</b> short and deep passes have their own outcomes, and drives can end in interceptions and fumbles.</li>
+      <li><b>Reward:</b> net expected points, meaning points scored minus what the other team can expect from where it takes over. The reward and the scoreboard now agree.</li>
+      <li><b>Caution:</b> the agent pays a small penalty for drifting from what coaches call, because past plays can't show how a defense would respond.</li>
+      <li><b>Testing:</b> every policy is graded in a second simulator fit only to the 2024 season.</li>
     </ul>
+    <table class="table">
+      <thead><tr><th>Policy</th><th class="num">Net points per drive, 2024</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td>New agent</td><td class="num">1.25</td></tr>
+        <tr><td>Real coaches' calls</td><td class="num">0.96</td></tr>
+        <tr><td>Situational rule</td><td class="num">0.90</td></tr>
+        <tr><td>First DQN</td><td class="num">0.40</td></tr>
+        <tr><td>Always run</td><td class="num">−0.02</td></tr>
+      </tbody>
+    </table>
+    <p>The new agent beats the rule that beat the first one. Treat its lead as an upper bound: it comes mostly from more deep passes and fewer punts, and real defenses would adjust to that. There is still no clock or score.</p>
+
+    <h2>How the players move</h2>
+    <p>The simulator has no players of its own. On passes, the quarterback, receivers and coverage in the replay follow a small neural network trained on 10,305 plays of NFL tracking data. While the ball is in the air it is off by 0.66 yards on weeks it never saw, against 1.58 for the best simple guess. Blocking, runs and tackles are animated to match the result.</p>
   </div>
   <div class="case-nav">
     <a class="btn primary" href="https://github.com/Jkrek/rl-football-play-caller" target="_blank" rel="noopener">View the code on GitHub ↗</a>
