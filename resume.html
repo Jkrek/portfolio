@@ -331,7 +331,7 @@
     <details class="item" id="p-rl" data-tags="ml eval">
       <summary><span class="sum"><b>RL Football Play Caller</b>: a DQN trained on <b>135,271 real plays</b>, and an honest look at where the first version lost.</span><span class="tw" aria-hidden="true">+</span></summary>
       <div class="body">
-        <img class="fig" src="img/work/playcaller-3d-poster.webp?v=20261222a" width="960" height="506" alt="A frame from the 3D drive replay: the two teams on the field under a galaxy sky, with the agent's expected points for each of the five plays listed beside the field" loading="lazy">
+        <img class="fig" src="img/work/playcaller-3d-poster.webp?v=20261222b" width="960" height="506" alt="A frame from the 3D drive replay: the agent goes for it on 4th and 2, with its hidden units and what it thinks each of the five plays is worth shown beside the field" loading="lazy">
         <p><span class="k">Question</span>When is a field goal worth more than going for a first down?</p>
         <p><span class="k">Honest result</span>Over the same 1,000 seeds, a simple situational rule put points on the board in 64.1% of drives versus 51.5% for my first DQN. The DQN was rewarded for first downs and touchdowns; the rule takes field goals when in range. The gap is about what the reward measures.</p>
         <p><span class="k">Second version</span>I rebuilt the simulator with real kick rates, turnovers and expected points. On a 2024 test, the new agent earns 1.25 net points per simulated drive, against 0.96 for real coaches' calls and 0.90 for the rule. Real defenses would adjust, so that lead is an upper bound.</p>
