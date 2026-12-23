@@ -97,7 +97,7 @@
       id: 'rl',
       keywords: ['reinforcement', 'rl', 'dqn', 'gymnasium', 'pytorch', 'world', 'playcaller', 'playcalling', 'bot'],
       answer:
-        "I tested a football DQN against four baselines on simulated drives using 2024 NFL play distributions. A situational rule scored on 64.1% of drives versus 51.5% for the DQN. I then rebuilt the simulator around expected points, and the new agent earns 1.25 net points per simulated drive on a 2024 test, against 0.90 for the rule and 0.96 for real coaches' calls.",
+        "I tested a football DQN against four baselines on simulated drives using 2024 NFL play distributions. A situational rule scored on 64.1% of drives versus 51.5% for the DQN. I then rebuilt the simulator around expected points and added a defense that adjusts, which erased most of the agent's lead. Retrained against it, the final agent earns 1.03 net points per simulated drive on a 2024 test, against 0.92 for real coaches' calls. Most of that edge is going for it more on fourth down.",
     },
     {
       id: 'skills',
