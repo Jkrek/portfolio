@@ -25,7 +25,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./site.css?v=20261221g">
 <script defer src="./fluid.js?v=20261221b"></script>
-<script defer src="./ask.js?v=20261222b"></script>
+<script defer src="./ask.js?v=20261223a"></script>
 <script defer src="./site.js?v=20261221f"></script>
 </head>
 <body class="case">
@@ -74,8 +74,8 @@
     <h2>The question</h2>
     <p>When is a field goal worth more than another attempt at a first down? I trained a Deep Q-Network to call a play on every down, then checked whether it called a drive better than a few simple rules. The first version did not. This page explains why, and what changed in the second.</p>
     <figure data-clip>
-      <video src="img/work/playcaller-3d.mp4?v=20261222d" poster="img/work/playcaller-3d-poster.webp?v=20261222d" width="960" height="506" muted loop playsinline controls preload="none" aria-label="A 3D replay of the rebuilt agent going for it on 4th and 2, where NFL coaches usually punt, then finishing the drive with a touchdown. A panel shows its hidden units lighting up, what it thinks each of the five plays is worth, and how often coaches make each choice."></video>
-      <figcaption>The rebuilt agent goes for it on 4th and 2, where coaches usually punt. The panel shows the network’s hidden units, what it thinks each play is worth and what coaches do. <a href="replay/">Open the interactive 3D replay</a> to set up your own down, make the call yourself or see every fourth down on one map.</figcaption>
+      <video src="img/work/playcaller-3d.mp4?v=20261223a" poster="img/work/playcaller-3d-poster.webp?v=20261223a" width="960" height="506" muted loop playsinline controls preload="none" aria-label="A 3D replay of the rebuilt agent going for it on 4th and 4 while down 10 with six minutes left, then finishing the drive with a touchdown. A panel shows its hidden units lighting up, its chance of winning with each of the five plays, and how often coaches make each choice."></video>
+      <figcaption>Down 10 with six minutes left, the rebuilt agent goes for it on 4th and 4. The panel shows the network’s hidden units, its chance of winning with each play and what coaches do. <a href="replay/">Open the interactive 3D replay</a> to set the score, clock and down yourself, make the call or see every fourth down on one map.</figcaption>
     </figure>
 
     <h2>The first version</h2>
@@ -144,7 +144,22 @@
         <tr><td>Real coaches' calls</td><td class="num">0.92</td><td class="num"></td></tr>
       </tbody>
     </table>
-    <p>Most of the second agent's lead was the missing defense. Going for it more on fourth down held up, and it accounts for most of what the third agent gains. The least certain number is how fast a call wears out. The third agent stays ahead of coaches even if that happens three times as fast as I measured. There is still no clock or score.</p>
+    <p>Most of the second agent's lead was the missing defense. Going for it more on fourth down held up, and it accounts for most of what the third agent gains. The least certain number is how fast a call wears out. The third agent stays ahead of coaches even if that happens three times as fast as I measured. But it still couldn't see the score or the clock.</p>
+
+    <h2>Playing to win</h2>
+    <p>Points per drive is another stand-in. Nobody wins a game on points per drive, and down 4 with two minutes left a field goal is close to worthless. So I added the score, the clock and an opponent, and trained a fourth agent whose only reward is winning. It practiced on 82 million simulated downs.</p>
+    <p>I also solved the game exactly, by working back from the final whistle through 1.2 billion situations. That gives the best result an agent could get under the same rules, which include staying fairly close to what coaches call. Its win chances predicted 38,432 plays from 2024 as well as nflverse's own win probability model, without ever being shown who won.</p>
+    <table class="table">
+      <thead><tr><th>Against real coaches' calls, with equal teams</th><th class="num">Games won, 2020–2023</th><th class="num">Games won, 2024 test</th></tr></thead>
+      <tbody>
+        <tr><td>Best possible</td><td class="num">55.3%</td><td class="num"></td></tr>
+        <tr class="hl"><td>Fourth agent</td><td class="num">54.8%</td><td class="num">55.6%</td></tr>
+        <tr><td>Coaches with its fourth-down calls</td><td class="num">52.6%</td><td class="num">53.3%</td></tr>
+        <tr><td>Third agent</td><td class="num">47.8%</td><td class="num"></td></tr>
+      </tbody>
+    </table>
+    <p>The third agent beat coaches on points per drive and loses to them over a full game. It can't tell when it is behind, so down 7 with three minutes left it still runs 44% of the time. It is the same mistake as my first reward, one level up.</p>
+    <p>These are simulated games. The simulator leaves out timeouts, onside kicks, penalties and differences between teams, and the size of the edge depends on how fast calls wear out: 52.4% if that happens three times as fast as I measured.</p>
 
     <h2>How the players move</h2>
     <p>The simulator has no players of its own. On passes, the quarterback, receivers and coverage in the replay follow a small neural network trained on 10,305 plays of NFL tracking data. While the ball is in the air it is off by 0.66 yards per axis on weeks it never saw, against 1.58 for the best simple guess. Blocking, runs and tackles are animated to match the result.</p>
