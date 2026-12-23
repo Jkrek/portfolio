@@ -25,7 +25,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./site.css?v=20261221g">
 <script defer src="./fluid.js?v=20261221b"></script>
-<script defer src="./ask.js?v=20261222b"></script>
+<script defer src="./ask.js?v=20261223a"></script>
 <script defer src="./site.js?v=20261221f"></script>
 </head>
 <body>
@@ -331,10 +331,10 @@
     <details class="item" id="p-rl" data-tags="ml eval">
       <summary><span class="sum"><b>RL Football Play Caller</b>: a DQN trained on <b>135,271 real plays</b>, and an honest look at where the first version lost.</span><span class="tw" aria-hidden="true">+</span></summary>
       <div class="body">
-        <img class="fig" src="img/work/playcaller-3d-poster.webp?v=20261222d" width="960" height="506" alt="A frame from the 3D drive replay: the agent goes for it on 4th and 2, with its hidden units and what it thinks each of the five plays is worth shown beside the field" loading="lazy">
+        <img class="fig" src="img/work/playcaller-3d-poster.webp?v=20261223a" width="960" height="506" alt="A frame from the 3D drive replay: the agent goes for it on 4th and 4 while down 10, with its hidden units and its chance of winning with each of the five plays shown beside the field" loading="lazy">
         <p><span class="k">Question</span>When is a field goal worth more than going for a first down?</p>
         <p><span class="k">Honest result</span>Over the same 1,000 seeds, a simple situational rule put points on the board in 64.1% of drives versus 51.5% for my first DQN. The DQN was rewarded for first downs and touchdowns; the rule takes field goals when in range. The gap is about what the reward measures.</p>
-        <p><span class="k">Later versions</span>I rebuilt the simulator with real kick rates, turnovers and expected points. Then I built a defense that adjusts, found it erased most of the agent's lead, and retrained against it. On a 2024 test, the final agent earns 1.03 net points per simulated drive, against 0.92 for real coaches' calls.</p>
+        <p><span class="k">Later versions</span>I rebuilt the simulator with real kick rates, turnovers and expected points. Then I built a defense that adjusts, found it erased most of the agent's lead, and retrained against it. The final agent also knows the score and the clock and trains only on winning. It beats real coaches' calls in 55.6% of simulated games on a 2024 test. On the training seasons it wins 54.8%, against 55.3% for the best possible policy, which I solved exactly.</p>
         <div class="tags"><span class="tag">DQN</span><span class="tag">PyTorch</span><span class="tag">Gymnasium</span></div>
         <div class="row-actions"><button type="button" class="ask" data-q="Tell me about the reinforcement learning play caller">Ask about this</button><a class="lnk" href="case-play-caller.html">Read the case study</a><a class="lnk" href="https://github.com/Jkrek/rl-football-play-caller" target="_blank" rel="noopener">View on GitHub ↗</a></div>
       </div>
