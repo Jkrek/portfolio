@@ -25,7 +25,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./site.css?v=20261221g">
 <script defer src="./fluid.js?v=20261221b"></script>
-<script defer src="./ask.js?v=20261222a"></script>
+<script defer src="./ask.js?v=20261222b"></script>
 <script defer src="./site.js?v=20261221f"></script>
 </head>
 <body class="case">
@@ -74,7 +74,7 @@
     <h2>The question</h2>
     <p>When is a field goal worth more than another attempt at a first down? I trained a Deep Q-Network to call a play on every down, then checked whether it called a drive better than a few simple rules. The first version did not. This page explains why, and what changed in the second.</p>
     <figure data-clip>
-      <video src="img/work/playcaller-3d.mp4?v=20261222c" poster="img/work/playcaller-3d-poster.webp?v=20261222c" width="960" height="506" muted loop playsinline controls preload="none" aria-label="A 3D replay of the rebuilt agent going for it on 4th and 2, where NFL coaches usually punt, then finishing the drive with a touchdown. A panel shows its hidden units lighting up, what it thinks each of the five plays is worth, and how often coaches make each choice."></video>
+      <video src="img/work/playcaller-3d.mp4?v=20261222d" poster="img/work/playcaller-3d-poster.webp?v=20261222d" width="960" height="506" muted loop playsinline controls preload="none" aria-label="A 3D replay of the rebuilt agent going for it on 4th and 2, where NFL coaches usually punt, then finishing the drive with a touchdown. A panel shows its hidden units lighting up, what it thinks each of the five plays is worth, and how often coaches make each choice."></video>
       <figcaption>The rebuilt agent goes for it on 4th and 2, where coaches usually punt. The panel shows the network’s hidden units, what it thinks each play is worth and what coaches do. <a href="replay/">Open the interactive 3D replay</a> to set up your own down, make the call yourself or see every fourth down on one map.</figcaption>
     </figure>
 
@@ -118,20 +118,33 @@
       <li><b>Kicks:</b> field goals succeed at real rates by distance, 96% from 30 yards and 47% from 60. Punts land where real punts land.</li>
       <li><b>Passes and turnovers:</b> short and deep passes have their own outcomes, and drives can end in interceptions and fumbles.</li>
       <li><b>Reward:</b> net expected points, meaning points scored minus what the other team can expect from where it takes over. The reward and the scoreboard now agree.</li>
-      <li><b>Caution:</b> the agent pays a small penalty for drifting from what coaches call, because past plays can't show how a defense would respond.</li>
+      <li><b>Caution:</b> the agent pays a small penalty for drifting from what coaches call, because the data runs thin that far from real play calling.</li>
       <li><b>Testing:</b> every policy is graded in a second simulator fit only to the 2024 season.</li>
     </ul>
     <table class="table">
       <thead><tr><th>Policy</th><th class="num">Net points per drive, 2024</th></tr></thead>
       <tbody>
-        <tr class="hl"><td>New agent</td><td class="num">1.25</td></tr>
+        <tr class="hl"><td>Second agent</td><td class="num">1.25</td></tr>
         <tr><td>Real coaches' calls</td><td class="num">0.96</td></tr>
         <tr><td>Situational rule</td><td class="num">0.90</td></tr>
         <tr><td>First DQN</td><td class="num">0.40</td></tr>
         <tr><td>Always run</td><td class="num">−0.02</td></tr>
       </tbody>
     </table>
-    <p>The new agent beats the rule that beat the first one. Treat its lead as an upper bound: it comes mostly from more deep passes and fewer punts, and real defenses would adjust to that. There is still no clock or score.</p>
+    <p>The second agent beats the rule that beat the first one. But its lead came mostly from throwing deep twice as often as coaches do, against a defense that never reacted. I didn't trust that.</p>
+
+    <h2>What happens when the defense adjusts</h2>
+    <p>So I built a defense that does, from how real ones behave. It picks the alignment that hurts an offense most, using how 124,000 plays turned out. It also studies film: a call loses value when it is used more than coaches use it, at a rate measured from real teams' last four games. Then I trained a third agent against it.</p>
+    <table class="table">
+      <thead><tr><th>Against a defense that adjusts</th><th class="num">Net points per drive, 2024</th><th class="num">Lead over coaches (90% range)</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td>Third agent, trained against it</td><td class="num">1.03</td><td class="num">+0.09 to +0.13</td></tr>
+        <tr><td>Coaches with the second agent's fourth-down calls</td><td class="num">1.02</td><td class="num">+0.08 to +0.11</td></tr>
+        <tr><td>Second agent</td><td class="num">0.93</td><td class="num">−0.23 to +0.16</td></tr>
+        <tr><td>Real coaches' calls</td><td class="num">0.92</td><td class="num"></td></tr>
+      </tbody>
+    </table>
+    <p>Most of the second agent's lead was the missing defense. Going for it more on fourth down held up, and it accounts for most of what the third agent gains. The least certain number is how fast a call wears out. The third agent stays ahead of coaches even if that happens three times as fast as I measured. There is still no clock or score.</p>
 
     <h2>How the players move</h2>
     <p>The simulator has no players of its own. On passes, the quarterback, receivers and coverage in the replay follow a small neural network trained on 10,305 plays of NFL tracking data. While the ball is in the air it is off by 0.66 yards per axis on weeks it never saw, against 1.58 for the best simple guess. Blocking, runs and tackles are animated to match the result.</p>
