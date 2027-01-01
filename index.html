@@ -23,11 +23,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./site.css?v=20261221g">
+<link rel="stylesheet" href="./site.css?v=20261230a">
 <script defer src="./fluid.js?v=20261221b"></script>
 <script defer src="./nebula.js?v=20261221b"></script>
 <script defer src="./ask.js?v=20261223a"></script>
-<script defer src="./site.js?v=20261221f"></script>
+<script defer src="./site.js?v=20261230a"></script>
+<script defer src="./previews.js?v=20261230a"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Jared Krekeler","jobTitle":"Applied AI Engineer","worksFor":{"@type":"Organization","name":"GE Aerospace"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Cincinnati"},"url":"https://portfolio.jkrek.com/","image":"https://portfolio.jkrek.com/img/jared.jpg","sameAs":["https://github.com/Jkrek","https://www.linkedin.com/in/jaredkrekeler/","https://youtube.com/@jkrek"]}
 </script>
@@ -101,13 +102,13 @@
           <p>I built DraftVision to fill a gap I saw in football analytics: people who follow prospects had nowhere to go for predictions. It blends the two things I'm most passionate about, sports and machine learning, and it's the project I'm proudest of. It now grades more than 15,000 college players every week.</p>
           <div class="links"><a href="case-draftvision.html">Read the case study</a><a href="https://draft.jkrek.com" target="_blank" rel="noopener">Open draft.jkrek.com ↗</a><a href="https://draft.jkrek.com/backtest" target="_blank" rel="noopener">Explore the backtest ↗</a></div>
         </div>
-        <div class="shot shots" data-clip>
-          <div class="shots-view clip dv">
-            <video src="img/work/draftvision-predict.mp4" poster="img/work/draftvision-predict-poster.webp" width="960" height="600" muted loop playsinline preload="none" aria-label="A prediction being run on DraftVision: a player is typed in, the model runs, and the report shows his success probability, the factors behind it and similar past players"></video>
-          </div>
-          <div class="shots-bar">
-            <span class="shots-cap">A real prediction, recorded on the live site</span>
-            <button type="button" class="shots-toggle" aria-pressed="false">Play</button>
+        <div class="shot shots live" data-preview="field">
+          <canvas class="live-field" role="img" aria-label="A football field with the 2027 draft class on it. Each player stands on the yard line that matches his chance of NFL success."></canvas>
+          <p class="live-say" data-say aria-live="polite">Each player stands on the yard line that matches his chance of NFL success.</p>
+          <div class="live-bar">
+            <button type="button" class="shots-toggle" data-next hidden>Next player</button>
+            <a data-open href="https://draft.jkrek.com" target="_blank" rel="noopener" hidden>Open his page ↗</a>
+            <span class="shots-cap">The 2027 class on December 30, 2026</span>
           </div>
         </div>
       </article>
@@ -197,21 +198,24 @@
         <div class="links"><a href="resume.html#p-fog">Results and method</a><a href="https://github.com/Jkrek/synthetic-fog-real-fog" target="_blank" rel="noopener">View on GitHub ↗</a></div>
         <span class="gh-meta" data-gh="synthetic-fog-real-fog"></span>
       </article>
-      <article class="proj">
-        <div class="shots" data-clip>
-          <div class="shots-view clip wide">
-            <video src="img/work/defect-demo.mp4" poster="img/work/defect-demo-poster.webp" width="900" height="350" muted loop playsinline preload="none" aria-label="The inspection dashboard scoring three panels: a clean one passes, a scratched one is flagged for review, and a faint scratch stays under the threshold and is missed"></video>
-          </div>
-          <div class="shots-bar">
-            <span class="shots-cap">The dashboard scoring a clean, a scratched and a faintly scratched panel</span>
-            <button type="button" class="shots-toggle" aria-pressed="false">Play</button>
-          </div>
+      <article class="proj feature">
+        <div>
+          <div class="tags"><span class="tag">Vision</span><span class="tag">PatchCore</span><span class="tag">Docker</span></div>
+          <h3>Industrial defect inspection</h3>
+          <p>This one came out of my work at GE Aerospace, where I spend most of my time on AI for manufacturing. I wanted a project of my own to explore ideas outside of work, starting with one question: how small a scratch can a model catch?</p>
+          <div class="links"><a href="resume.html#p-defect">Results and method</a><a href="https://github.com/Jkrek/industrial-defect-inspection" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+          <span class="gh-meta" data-gh="industrial-defect-inspection"></span>
         </div>
-        <div class="tags"><span class="tag">Vision</span><span class="tag">PatchCore</span><span class="tag">Docker</span></div>
-        <h3>Industrial defect inspection</h3>
-        <p>This one came out of my work at GE Aerospace, where I spend most of my time on AI for manufacturing. I wanted a project of my own to explore ideas outside of work, starting with one question: how small a scratch can a model catch?</p>
-        <div class="links"><a href="resume.html#p-defect">Results and method</a><a href="https://github.com/Jkrek/industrial-defect-inspection" target="_blank" rel="noopener">View on GitHub ↗</a></div>
-        <span class="gh-meta" data-gh="industrial-defect-inspection"></span>
+        <div class="shot shots live" data-preview="scratch">
+          <canvas class="live-panel" aria-label="A brushed metal panel. Drag across it to scratch it."></canvas>
+          <p class="live-say" data-say aria-live="polite">Drag across the metal to scratch it.</p>
+          <div class="live-bar">
+            <label class="live-depth">Faint <input type="range" min="3" max="45" value="26" aria-label="How deep the scratch is" disabled> Deep</label>
+            <button type="button" class="shots-toggle" data-add disabled>Scratch it</button>
+            <button type="button" class="shots-toggle" data-clean disabled>New panel</button>
+          </div>
+          <p class="shots-cap">A small version of the method, running in your browser. It only ever saw clean metal. Try a faint scratch along the grain: those are the hardest to catch.</p>
+        </div>
       </article>
     </div>
   </div>

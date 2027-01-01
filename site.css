@@ -425,3 +425,34 @@ html[data-theme="light"] .home header.hero{overflow-x:clip}
 
 /* 3D drive replay clip */
 .shots-view.clip.replay{aspect-ratio:720/380}
+
+/* ── Previews you can use (previews.js) ──────────────────────────────────────
+   DraftVision's field and the scratch detector. */
+.live canvas{display:block;width:100%;border-radius:12px;border:1px solid var(--line)}
+.live-field{aspect-ratio:16/9;background:#191b20;cursor:pointer}
+.live-panel{aspect-ratio:330/150;background:#969696;cursor:crosshair;touch-action:pan-y}
+.live[data-result="caught"] .live-panel{outline:3px solid #e8590c;outline-offset:-3px}
+.home .proj .live-say{margin-top:12px;min-height:3.1em;font-size:16px;line-height:1.5;font-weight:600;color:var(--ink)}
+.live-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:8px;font-size:15px;font-weight:600}
+.home .live .shots-toggle{min-height:40px;padding:6px 14px;font-size:14.5px;color:var(--ink)}
+.home .live .shots-cap{flex:1 1 180px;font-size:14px;line-height:1.5;margin:0}
+.home .live p.shots-cap{margin-top:12px}
+.live-depth{display:flex;align-items:center;gap:8px;flex:1 1 200px;color:var(--muted);font-weight:500}
+.live-depth input{flex:1;min-width:80px;height:40px;margin:0;accent-color:var(--accent)}
+
+/* ── Motion that follows you ─────────────────────────────────────────────────
+   The menu marks the section on screen, the experience line draws itself as you
+   scroll, and pages fade into each other. All off with reduced motion. */
+.top-links{position:relative}
+.top-links .here{position:absolute;left:0;bottom:-11px;height:3px;border-radius:3px 3px 0 0;background:var(--accent);opacity:0;pointer-events:none}
+.top-links .here.on{opacity:1}
+.home .top-links a.is-here{color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .top-links .here{transition:transform .32s cubic-bezier(.3,.8,.2,1),width .32s cubic-bezier(.3,.8,.2,1),opacity .2s}
+  @supports (animation-timeline:view()){
+    .home .job{border-left-color:transparent}
+    .home .job::after{content:"";position:absolute;left:-1px;top:6px;bottom:0;width:2px;background:var(--accent);opacity:.55;transform-origin:50% 0;animation:draw linear both;animation-timeline:view();animation-range:entry 35% exit 5%}
+    @keyframes draw{from{transform:scaleY(0)}}
+  }
+}

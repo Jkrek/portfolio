@@ -4,6 +4,7 @@
  *
  *   theme      light/dark toggle, remembered; starts the right background
  *   menu       the phone nav closes on Escape, outside click, or picking a link
+ *   sections   the marker in the top bar slides to the section on screen
  *   chat       "Ask my résumé" dock, plus any [data-q] button that asks a question
  *   figures    dot-switched figure viewers and the play/pause clip on project cards
  *   github     language, stars and last-updated under each repo link
@@ -51,6 +52,30 @@
     var m = $('.nav-menu[open]');
     if (m && (!m.contains(e.target) || e.target.closest('.nav-panel a'))) m.removeAttribute('open');
   });
+
+  // ---------- section marker ----------
+  var links = $$('.top-links a[href^="#"]'), row = $('.top-links');
+  if (links.length && row && 'IntersectionObserver' in window) {
+    var mark = document.createElement('i'), current = null;
+    mark.className = 'here'; mark.setAttribute('aria-hidden', 'true'); row.appendChild(mark);
+    var moveMark = function () {
+      links.forEach(function (a) {
+        a.classList.toggle('is-here', a === current);
+        if (a === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+      mark.classList.toggle('on', Boolean(current));
+      if (current) { mark.style.width = (current.offsetWidth - 20) + 'px'; mark.style.transform = 'translateX(' + (current.offsetLeft + 10) + 'px)'; }
+    };
+    var watch = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var a = links.filter(function (l) { return l.hash === '#' + e.target.id; })[0];
+        if (e.isIntersecting) current = a; else if (current === a) current = null;
+      });
+      moveMark();
+    }, { rootMargin: '-45% 0px -54% 0px' });   // a thin line across the middle of the screen
+    links.forEach(function (a) { var t = $(a.hash); if (t) watch.observe(t); });
+    window.addEventListener('resize', moveMark);
+  }
 
   // ---------- chat ----------
   var fab = $('#askme-fab'), dock = $('#askme-dock'), chat = null;
